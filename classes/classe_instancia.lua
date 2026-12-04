@@ -3405,9 +3405,16 @@ function _detalhes:envia_relatorio (linhas, custom)
 	local is_btag = to_who:find ("REALID")
 	
 	local send_report_channel = function (timerObject)
-		_SendChatMessage (timerObject.Arg1, timerObject.Arg2, timerObject.Arg3, timerObject.Arg4)
+		local line, chatType, target = timerObject.Arg1, timerObject.Arg2, timerObject.Arg4
+		if type(line) ~= "string" or line == "" then return end
+		if chatType == "CHANNEL" or chatType == "WHISPER" then
+			if type(target) ~= "string" or target == "" then return end
+			_SendChatMessage(line, chatType, GetDefaultLanguage("player"), target)
+		else
+			_SendChatMessage(line, chatType)
+		end
 	end
-	
+
 	local send_report_bnet = function (timerObject)
 		if BNSendWhisper then BNSendWhisper(timerObject.Arg1, timerObject.Arg2) end
 	end
@@ -3418,19 +3425,20 @@ function _detalhes:envia_relatorio (linhas, custom)
 		
 		channel = to_who:gsub ((".*|"), "")
 
-		for i = 1, #linhas do 
-			if (channel == "Trade") then
-				channel = "Trade - City"
-			end
-			
-			local channelName = GetChannelName (channel)
-			local timer = C_Timer.NewTimer (i * delay / 1000, send_report_channel)
+		if channel == "Trade" then channel = "Trade - City" end
+		local channelId = tonumber(_GetChannelName(channel))
+		if not channelId or channelId < 1 then
+			_detalhes:Msg("Report channel is no longer available.")
+			return
+		end
+
+		for i = 1, #linhas do
+			local timer = C_Timer.NewTimer(i * delay / 1000, send_report_channel)
 			timer.Arg1 = linhas[i]
 			timer.Arg2 = "CHANNEL"
-			timer.Arg3 = nil
-			timer.Arg4 = channelName
+			timer.Arg4 = tostring(channelId)
 		end
-		
+
 		return
 		
 	elseif (is_btag) then
@@ -3459,7 +3467,6 @@ function _detalhes:envia_relatorio (linhas, custom)
 			local timer = C_Timer.NewTimer (i * delay / 1000, send_report_channel)
 			timer.Arg1 = linhas[i]
 			timer.Arg2 = to_who
-			timer.Arg3 = nil
 			timer.Arg4 = alvo
 		end
 		return
@@ -3488,25 +3495,16 @@ function _detalhes:envia_relatorio (linhas, custom)
 			local timer = C_Timer.NewTimer (i * delay / 1000, send_report_channel)
 			timer.Arg1 = linhas[i]
 			timer.Arg2 = to_who
-			timer.Arg3 = nil
 			timer.Arg4 = alvo
 		end
 
 		return
 	end
 	
-	if (to_who == "RAID" or to_who == "PARTY") then
-		if LE_PARTY_CATEGORY_INSTANCE and GetNumGroupMembers(LE_PARTY_CATEGORY_INSTANCE) > 0 then
-			to_who = "INSTANCE_CHAT"
-		end
-	end
-	
 	for i = 1, #linhas do 
 		local timer = C_Timer.NewTimer (i * delay / 1000, send_report_channel)
 		timer.Arg1 = linhas[i]
 		timer.Arg2 = to_who
-		timer.Arg3 = nil
-		timer.Arg4 = nil
 		
 	end
 	

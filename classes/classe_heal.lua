@@ -301,13 +301,9 @@ function atributo_heal:RefreshWindow (instancia, tabela_do_combate, forcar, expo
 				return _detalhes:EsconderBarrasNaoUsadas (instancia, showing), "", 0, 0
 			end
 		
-			_detalhes:ContainerSortHeal (conteudo, nil, keyName)
-		
-			if (conteudo[1][keyName] < 1) then
-				amount = 0
-			else
+			amount = _detalhes:ContainerSortHeal (conteudo, #conteudo, keyName)
+			if amount > 0 then
 				instancia.top = conteudo[1][keyName]
-				amount = #conteudo
 			end
 			
 			for i = 1, amount do 
@@ -368,7 +364,10 @@ function atributo_heal:RefreshWindow (instancia, tabela_do_combate, forcar, expo
 	local bars_separator = instancia:GetBarSeparator()
 	local baseframe = instancia.baseframe
 	
-	local use_animations = _detalhes.is_using_row_animations and (not baseframe.isStretching and not forcar and not baseframe.isResizing)
+	local liveHealingDone = instancia.atributo == class_type and sub_atributo == 1
+		and instancia.segmento == 0 and _detalhes.in_combat
+	local use_animations = not liveHealingDone and _detalhes.is_using_row_animations
+		and not baseframe.isStretching and not forcar and not baseframe.isResizing
  	
 	if (total == 0) then
 		total = 0.00000001
@@ -808,7 +807,18 @@ function atributo_heal:AtualizaBarra (instancia, barras_container, qual_barra, l
 	end
 
 	actor_class_color_r, actor_class_color_g, actor_class_color_b = self:GetBarColor()
-	
+
+	if instancia.atributo == class_type and sub_atributo == 1 and instancia.segmento == 0 and _detalhes.in_combat then
+		if esta_barra.tem_animacao then
+			esta_barra.tem_animacao = false
+			esta_barra:SetScript("OnUpdate", nil)
+		end
+		esta_barra:SetValue(esta_porcentagem)
+		esta_barra.last_value = esta_porcentagem
+		esta_barra.animacao_fim = esta_porcentagem
+		esta_barra.animacao_fim2 = esta_porcentagem
+	end
+
 	return self:RefreshBarra2 (esta_barra, instancia, tabela_anterior, forcar, esta_porcentagem, qual_barra, barras_container, use_animations)	
 end
 

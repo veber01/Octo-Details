@@ -379,6 +379,18 @@ local ReportSingleDeathFunc = function (IsCurrent, IsReverse, AmtLines)
 	
 end
 
+local function GetDeathReportSpellText(spell, useLink, isDamage)
+	local spellId = tonumber(spell)
+	if useLink and spellId then
+		local linkId = isDamage and spellId == 1 and 6603 or spellId
+		if not isDamage or linkId > 10 then
+			local link = GetSpellLink(linkId)
+			if link then return link end
+		end
+	end
+	return _GetSpellInfo(spellId or spell) or tostring(spell or UNKNOWN or "Unknown")
+end
+
 function atributo_misc:ReportSingleDeadLine (morte, instancia)
 
 	local barra = instancia.barras [morte.minha_barra]
@@ -405,17 +417,8 @@ function atributo_misc:ReportSingleDeadLine (morte, instancia)
 		if (evento [1] and type (evento [1]) == "boolean") then --> damage
 			if (evento [3]) then
 				local elapsed = _cstr ("%.1f", evento [4] - time_of_death) .."s"
-				local spellname, _, spellicon = _GetSpellInfo (evento [2])
-				local spelllink
-				
-				if (evento [2] == 1) then
-					spelllink = GetSpellLink (6603)
-				elseif (evento [2] > 10) then
-					spelllink = GetSpellLink (evento [2])
-				else
-					spelllink = spellname
-				end
-				
+				local spelllink = GetDeathReportSpellText(evento[2], true, true)
+
 				local source = _detalhes:GetOnlyName (evento [6])
 				local amount = evento [3]
 				local hp = _math_floor (evento [5] / max_health * 100)
@@ -432,9 +435,9 @@ function atributo_misc:ReportSingleDeadLine (morte, instancia)
 			
 			if (amount > _detalhes.deathlog_healingdone_min) then
 				local elapsed = _cstr ("%.1f", evento [4] - time_of_death) .."s"
-				local spelllink = GetSpellLink (evento [2])
+				local spelllink = GetDeathReportSpellText(evento[2], true)
 				local source = _detalhes:GetOnlyName (evento [6])
-				local spellname, _, spellicon = _GetSpellInfo (evento [2])
+				local spellname = GetDeathReportSpellText(evento[2], false)
 				
 				local hp = _math_floor (evento [5] / max_health * 100)
 				if (hp > 100) then 
@@ -451,9 +454,8 @@ function atributo_misc:ReportSingleDeadLine (morte, instancia)
 		elseif (type (evento [1]) == "number" and evento [1] == 4) then --> debuff
 			
 			local elapsed = _cstr ("%.1f", evento [4] - time_of_death) .."s"
-			local spelllink = GetSpellLink (evento [2])
+			local spelllink = GetDeathReportSpellText(evento[2], true)
 			local source = _detalhes:GetOnlyName (evento [6])
-			local spellname, _, spellicon = _GetSpellInfo (evento [2])
 			local stacks = evento [3]
 			local hp = _math_floor (evento [5] / max_health * 100)
 			if (hp > 100) then 
