@@ -1,4 +1,4 @@
-local L = LibStub("AceLocale-3.0"):NewLocale("Details", "itIT") 
+local L = DetailsOctoLibStub("AceLocale-3.0"):NewLocale("Details", "itIT") 
 if not L then return end 
 
 --[[Translation missing --]]

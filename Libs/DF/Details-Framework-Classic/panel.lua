@@ -515,12 +515,12 @@ DF.LayoutFrame = {
 		end
 		
 		if (frame.MyObject.have_tooltip) then 
-			GameCooltip2:Reset()
-			GameCooltip2:SetType ("tooltip")
-			GameCooltip2:SetColor ("main", "transparent")
-			GameCooltip2:AddLine (frame.MyObject.have_tooltip)
-			GameCooltip2:SetOwner (frame)
-			GameCooltip2:ShowCooltip()
+			DetailsOctoCooltip2:Reset()
+			DetailsOctoCooltip2:SetType ("tooltip")
+			DetailsOctoCooltip2:SetColor ("main", "transparent")
+			DetailsOctoCooltip2:AddLine (frame.MyObject.have_tooltip)
+			DetailsOctoCooltip2:SetOwner (frame)
+			DetailsOctoCooltip2:ShowCooltip()
 		end
 	end
 
@@ -532,7 +532,7 @@ DF.LayoutFrame = {
 		end
 		
 		if (frame.MyObject.have_tooltip) then 
-			GameCooltip2:ShowMe (false)
+			DetailsOctoCooltip2:ShowMe (false)
 		end
 		
 	end
@@ -1522,42 +1522,50 @@ function DF:IconPick (callback, close_when_select, param1, param2)
 		
 		DF.IconPickFrame:SetScript ("OnShow", function()
 			
-			MACRO_ICON_FILENAMES [1] = "INV_MISC_QUESTIONMARK"
-			local index = 2
-		
+			wipe(MACRO_ICON_FILENAMES)
+			wipe(SPELLNAMES_CACHE)
+			MACRO_ICON_FILENAMES[1] = "INV_MISC_QUESTIONMARK"
+			SPELLNAMES_CACHE[1] = "question mark"
+
+			local function AddSpellIcon(texture, spellName)
+				if texture and texture ~= 0 and texture ~= "" then
+					local index = #MACRO_ICON_FILENAMES + 1
+					MACRO_ICON_FILENAMES[index] = texture
+					SPELLNAMES_CACHE[index] = spellName and string_lower(spellName) or nil
+				end
+			end
+
 			for i = 1, GetNumSpellTabs() do
-				local tab, tabTex, offset, numSpells, _ = GetSpellTabInfo (i)
-				offset = offset + 1
-				local tabEnd = offset + numSpells
-				
-				for j = offset, tabEnd - 1 do
-					--to get spell info by slot, you have to pass in a pet argument
-					local spellType, ID = GetSpellBookItemInfo (j, "player")
-					if (spellType ~= "FUTURESPELL") then
-						MACRO_ICON_FILENAMES [index] = GetSpellBookItemTexture (j, "player") or 0
-						index = index + 1
-						
-					elseif (spellType == "FLYOUT") then
-						local _, _, numSlots, isKnown = GetFlyoutInfo (ID)
-						if (isKnown and numSlots > 0) then
-							for k = 1, numSlots do 
-								local spellID, overrideSpellID, isKnown = GetFlyoutSlotInfo (ID, k)
-								if (isKnown) then
-									MACRO_ICON_FILENAMES [index] = GetSpellTexture (spellID) or 0
-									index = index + 1
+				local _, _, offset, numSpells = GetSpellTabInfo(i)
+				for slot = offset + 1, offset + numSpells do
+					if GetSpellBookItemInfo and GetSpellBookItemTexture then
+						local spellType, id = GetSpellBookItemInfo(slot, "player")
+						if spellType == "FLYOUT" and GetFlyoutInfo and GetFlyoutSlotInfo then
+							local _, _, numSlots, known = GetFlyoutInfo(id)
+							if known then
+								for k = 1, numSlots do
+									local spellId, _, slotKnown = GetFlyoutSlotInfo(id, k)
+									if slotKnown then
+										local name, _, texture = GetSpellInfo(spellId)
+										AddSpellIcon(texture, name)
+									end
 								end
 							end
+						elseif spellType and spellType ~= "FUTURESPELL" then
+							AddSpellIcon(GetSpellBookItemTexture(slot, "player"), id and GetSpellInfo(id))
 						end
-						
+					else
+						local spellName, _, texture = GetSpellInfo(slot, BOOKTYPE_SPELL or "spell")
+						AddSpellIcon(texture, spellName)
 					end
 				end
 			end
-			
-			GetLooseMacroItemIcons (MACRO_ICON_FILENAMES)
-			GetLooseMacroIcons (MACRO_ICON_FILENAMES)
-			GetMacroIcons (MACRO_ICON_FILENAMES)
-			GetMacroItemIcons (MACRO_ICON_FILENAMES)
-			
+
+			if GetLooseMacroItemIcons then GetLooseMacroItemIcons(MACRO_ICON_FILENAMES) end
+			if GetLooseMacroIcons then GetLooseMacroIcons(MACRO_ICON_FILENAMES) end
+			if GetMacroIcons then GetMacroIcons(MACRO_ICON_FILENAMES) end
+			if GetMacroItemIcons then GetMacroItemIcons(MACRO_ICON_FILENAMES) end
+
 			--reset the custom icon text entry
 			DF.IconPickFrame.customIconEntry:SetText ("")
 			--reset the search text entry
@@ -1718,19 +1726,11 @@ function DF:IconPick (callback, close_when_select, param1, param2)
 			local shown = 0
 			
 			if (filter and filter ~= "") then
-				if (#SPELLNAMES_CACHE == 0) then
-					--build name cache
-					local GetSpellInfo = GetSpellInfo
-					for i = 1, #MACRO_ICON_FILENAMES do
-						local spellName = GetSpellInfo (MACRO_ICON_FILENAMES [i])
-						SPELLNAMES_CACHE [i] = spellName or "NULL"
-					end
-				end
-				
-				--do the filter
 				pool = {}
-				for i = 1, #SPELLNAMES_CACHE do
-					if (SPELLNAMES_CACHE [i]:find (filter)) then
+				for i, icon in ipairs(MACRO_ICON_FILENAMES) do
+					local name = SPELLNAMES_CACHE[i]
+					local iconName = type(icon) == "string" and string_lower(icon) or ""
+					if (name and name:find(filter, 1, true)) or iconName:find(filter, 1, true) then
 						pool [#pool+1] = MACRO_ICON_FILENAMES [i]
 						shown = shown + 1
 					end
@@ -1750,7 +1750,7 @@ function DF:IconPick (callback, close_when_select, param1, param2)
 				texture = pool [index]
 				if ( index <= numMacroIcons and texture ) then
 
-					if (type (texture) == "number") then
+					if (type (texture) == "number" or texture:find("\\", 1, true)) then
 						macroPopupIcon:SetTexture (texture)
 					else
 						macroPopupIcon:SetTexture ("INTERFACE\\ICONS\\" .. texture)
@@ -2324,12 +2324,12 @@ function DF:CreateOptionsButton (parent, callback, name)
 	
 	b:SetScript ("OnClick", callback)
 	b:SetScript ("OnEnter", function (self) 
-		GameCooltip2:Reset()
-		GameCooltip2:AddLine ("Options")
-		GameCooltip2:ShowCooltip (self, "tooltip")
+		DetailsOctoCooltip2:Reset()
+		DetailsOctoCooltip2:AddLine ("Options")
+		DetailsOctoCooltip2:ShowCooltip (self, "tooltip")
 	end)
 	b:SetScript ("OnLeave", function (self) 
-		GameCooltip2:Hide()
+		DetailsOctoCooltip2:Hide()
 	end)
 	
 	return b
@@ -2348,12 +2348,12 @@ function DF:CreateFeedbackButton (parent, callback, name)
 	
 	b:SetScript ("OnClick", callback)
 	b:SetScript ("OnEnter", function (self) 
-		GameCooltip2:Reset()
-		GameCooltip2:AddLine ("Send Feedback")
-		GameCooltip2:ShowCooltip (self, "tooltip")
+		DetailsOctoCooltip2:Reset()
+		DetailsOctoCooltip2:AddLine ("Send Feedback")
+		DetailsOctoCooltip2:ShowCooltip (self, "tooltip")
 	end)
 	b:SetScript ("OnLeave", function (self) 
-		GameCooltip2:Hide()
+		DetailsOctoCooltip2:Hide()
 	end)
 	
 	return b
@@ -2477,17 +2477,17 @@ end
 
 local on_enter_addon = function (self)
 	if (self.tooltip) then
-		GameCooltip2:Preset (2)
-		GameCooltip2:AddLine ("|cFFFFFF00" .. self.name .. "|r")
-		GameCooltip2:AddLine ("")
-		GameCooltip2:AddLine (self.tooltip)
-		GameCooltip2:ShowCooltip (self, "tooltip")
+		DetailsOctoCooltip2:Preset (2)
+		DetailsOctoCooltip2:AddLine ("|cFFFFFF00" .. self.name .. "|r")
+		DetailsOctoCooltip2:AddLine ("")
+		DetailsOctoCooltip2:AddLine (self.tooltip)
+		DetailsOctoCooltip2:ShowCooltip (self, "tooltip")
 	end
 	self.icon:SetBlendMode ("ADD")
 end
 local on_leave_addon = function (self)
 	if (self.tooltip) then
-		GameCooltip2:Hide()
+		DetailsOctoCooltip2:Hide()
 	end
 	self.icon:SetBlendMode ("BLEND")
 end
@@ -5051,7 +5051,7 @@ function DF:OpenLoadConditionsPanel (optionsTable, callback, frameOptions)
 				
 				local removeTalent = function (_, _, talentID)
 					f.OptionsTable.talent [talentID] = nil
-					GameCooltip2:Hide()
+					DetailsOctoCooltip2:Hide()
 					f.OnRadioStateChanged (talentGroup, f.OptionsTable [talentGroup.DBKey])
 					f.CanShowTalentWarning()
 				end
@@ -5064,16 +5064,16 @@ function DF:OpenLoadConditionsPanel (optionsTable, callback, frameOptions)
 					end
 					
 					--talents selected to load
-					GameCooltip2:AddLine ("select a talent to remove it (added from a different spec or character)", "", 1, "orange", "orange", 9)
-					GameCooltip2:AddLine ("$div", nil, nil, -1, -1)
+					DetailsOctoCooltip2:AddLine ("select a talent to remove it (added from a different spec or character)", "", 1, "orange", "orange", 9)
+					DetailsOctoCooltip2:AddLine ("$div", nil, nil, -1, -1)
 					
 					for talentID, _ in pairs (f.OptionsTable.talent) do
 						if (type (talentID) == "number" and not DF.table.find (indexedTalents, talentID)) then
 							local talentID, name, texture, selected, available = GetTalentInfoByID (talentID)
 							if (name) then
-								GameCooltip2:AddLine (name)
-								GameCooltip2:AddIcon (texture, 1, 1, 16, 16, .1, .9, .1, .9)
-								GameCooltip2:AddMenu (1, removeTalent, talentID)
+								DetailsOctoCooltip2:AddLine (name)
+								DetailsOctoCooltip2:AddIcon (texture, 1, 1, 16, 16, .1, .9, .1, .9)
+								DetailsOctoCooltip2:AddMenu (1, removeTalent, talentID)
 							end
 						end
 					end
@@ -5087,24 +5087,24 @@ function DF:OpenLoadConditionsPanel (optionsTable, callback, frameOptions)
 					FixedValue = "none",
 					ShowSpeed = 0.05,
 					Options = function()
-						GameCooltip2:SetOption ("TextFont", "Friz Quadrata TT")
-						GameCooltip2:SetOption ("TextColor", "orange")
-						GameCooltip2:SetOption ("TextSize", 12)
-						GameCooltip2:SetOption ("FixedWidth", 220)
-						GameCooltip2:SetOption ("ButtonsYMod", -4)
-						GameCooltip2:SetOption ("YSpacingMod", -4)
-						GameCooltip2:SetOption ("IgnoreButtonAutoHeight", true)
+						DetailsOctoCooltip2:SetOption ("TextFont", "Friz Quadrata TT")
+						DetailsOctoCooltip2:SetOption ("TextColor", "orange")
+						DetailsOctoCooltip2:SetOption ("TextSize", 12)
+						DetailsOctoCooltip2:SetOption ("FixedWidth", 220)
+						DetailsOctoCooltip2:SetOption ("ButtonsYMod", -4)
+						DetailsOctoCooltip2:SetOption ("YSpacingMod", -4)
+						DetailsOctoCooltip2:SetOption ("IgnoreButtonAutoHeight", true)
 						
-						GameCooltip2:SetColor (1, 0.5, 0.5, 0.5, 0)
+						DetailsOctoCooltip2:SetColor (1, 0.5, 0.5, 0.5, 0)
 						
 						local preset2_backdrop = {bgFile = DF.folder .. "background", edgeFile = [[Interface\Buttons\WHITE8X8]], tile = true, edgeSize = 1, tileSize = 16, insets = {left = 0, right = 0, top = 0, bottom = 0}}
 						local gray_table = {0.37, 0.37, 0.37, 0.95}
 						local black_table = {0.2, 0.2, 0.2, 1}
-						GameCooltip2:SetBackdrop (1, preset2_backdrop, gray_table, black_table)
-						GameCooltip2:SetBackdrop (2, preset2_backdrop, gray_table, black_table)
+						DetailsOctoCooltip2:SetBackdrop (1, preset2_backdrop, gray_table, black_table)
+						DetailsOctoCooltip2:SetBackdrop (2, preset2_backdrop, gray_table, black_table)
 					end,
 				}
-				GameCooltip2:CoolTipInject (otherTalents)
+				DetailsOctoCooltip2:CoolTipInject (otherTalents)
 			
 				function f.CanShowTalentWarning()
 					local playerTalents = DF:GetCharacterTalents()
@@ -5152,7 +5152,7 @@ function DF:OpenLoadConditionsPanel (optionsTable, callback, frameOptions)
 				
 				local removeTalent = function (_, _, talentID)
 					f.OptionsTable.pvptalent [talentID] = nil
-					GameCooltip2:Hide()
+					DetailsOctoCooltip2:Hide()
 					f.OnRadioStateChanged (pvpTalentGroup, f.OptionsTable [pvpTalentGroup.DBKey])
 					f.CanShowPvPTalentWarning()
 				end
@@ -5165,16 +5165,16 @@ function DF:OpenLoadConditionsPanel (optionsTable, callback, frameOptions)
 					end
 					
 					--talents selected to load
-					GameCooltip2:AddLine ("select a talent to remove it (added from a different spec or character)", "", 1, "orange", "orange", 9)
-					GameCooltip2:AddLine ("$div", nil, nil, -1, -1)
+					DetailsOctoCooltip2:AddLine ("select a talent to remove it (added from a different spec or character)", "", 1, "orange", "orange", 9)
+					DetailsOctoCooltip2:AddLine ("$div", nil, nil, -1, -1)
 					
 					for talentID, _ in pairs (f.OptionsTable.pvptalent) do
 						if (type (talentID) == "number" and not DF.table.find (indexedTalents, talentID)) then
 							local _, name, texture = GetPvpTalentInfoByID (talentID)
 							if (name) then
-								GameCooltip2:AddLine (name)
-								GameCooltip2:AddIcon (texture, 1, 1, 16, 16, .1, .9, .1, .9)
-								GameCooltip2:AddMenu (1, removeTalent, talentID)
+								DetailsOctoCooltip2:AddLine (name)
+								DetailsOctoCooltip2:AddIcon (texture, 1, 1, 16, 16, .1, .9, .1, .9)
+								DetailsOctoCooltip2:AddMenu (1, removeTalent, talentID)
 							end
 						end
 					end
@@ -5188,24 +5188,24 @@ function DF:OpenLoadConditionsPanel (optionsTable, callback, frameOptions)
 					FixedValue = "none",
 					ShowSpeed = 0.05,
 					Options = function()
-						GameCooltip2:SetOption ("TextFont", "Friz Quadrata TT")
-						GameCooltip2:SetOption ("TextColor", "orange")
-						GameCooltip2:SetOption ("TextSize", 12)
-						GameCooltip2:SetOption ("FixedWidth", 220)
-						GameCooltip2:SetOption ("ButtonsYMod", -4)
-						GameCooltip2:SetOption ("YSpacingMod", -4)
-						GameCooltip2:SetOption ("IgnoreButtonAutoHeight", true)
+						DetailsOctoCooltip2:SetOption ("TextFont", "Friz Quadrata TT")
+						DetailsOctoCooltip2:SetOption ("TextColor", "orange")
+						DetailsOctoCooltip2:SetOption ("TextSize", 12)
+						DetailsOctoCooltip2:SetOption ("FixedWidth", 220)
+						DetailsOctoCooltip2:SetOption ("ButtonsYMod", -4)
+						DetailsOctoCooltip2:SetOption ("YSpacingMod", -4)
+						DetailsOctoCooltip2:SetOption ("IgnoreButtonAutoHeight", true)
 						
-						GameCooltip2:SetColor (1, 0.5, 0.5, 0.5, 0)
+						DetailsOctoCooltip2:SetColor (1, 0.5, 0.5, 0.5, 0)
 						
 						local preset2_backdrop = {bgFile = DF.folder .. "background", edgeFile = [[Interface\Buttons\WHITE8X8]], tile = true, edgeSize = 1, tileSize = 16, insets = {left = 0, right = 0, top = 0, bottom = 0}}
 						local gray_table = {0.37, 0.37, 0.37, 0.95}
 						local black_table = {0.2, 0.2, 0.2, 1}
-						GameCooltip2:SetBackdrop (1, preset2_backdrop, gray_table, black_table)
-						GameCooltip2:SetBackdrop (2, preset2_backdrop, gray_table, black_table)
+						DetailsOctoCooltip2:SetBackdrop (1, preset2_backdrop, gray_table, black_table)
+						DetailsOctoCooltip2:SetBackdrop (2, preset2_backdrop, gray_table, black_table)
 					end,
 				}
-				GameCooltip2:CoolTipInject (otherTalents)
+				DetailsOctoCooltip2:CoolTipInject (otherTalents)
 			
 				function f.CanShowPvPTalentWarning()
 					local playerTalents = DF:GetCharacterPvPTalents()
@@ -7271,7 +7271,7 @@ fCast.UNIT_SPELLCAST_CHANNEL_STOP = function (self, event, unitId, ...)
 	triggerCastEvent (getCastBar (unitId), event, unitId)
 end
 
-local LibCC = LibStub ("LibClassicCasterino", true)
+local LibCC = DetailsOctoLibStub ("LibClassicCasterino", true)
 
 if LibCC then
     LibCC.RegisterCallback(fCast,"UNIT_SPELLCAST_START", funcCast)

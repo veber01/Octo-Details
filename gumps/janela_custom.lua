@@ -4,9 +4,9 @@
 	local gump = 			_detalhes.gump
 	local _
 	
-	local AceComm = LibStub ("AceComm-3.0")
-	local AceSerializer = LibStub ("AceSerializer-3.0")
-	local Loc = LibStub ("AceLocale-3.0"):GetLocale ( "Details" )
+	local AceComm = DetailsOctoLibStub ("AceComm-3.0")
+	local AceSerializer = DetailsOctoLibStub ("AceSerializer-3.0")
+	local Loc = DetailsOctoLibStub ("AceLocale-3.0"):GetLocale ( "Details" )
 
 -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 --> local pointers
@@ -158,7 +158,7 @@
 		
 		DetailsPluginContainerWindow.OpenPlugin (DetailsCustomPanel)
 	
-			local GameCooltip = GameCooltip
+			local DetailsOctoCooltip = DetailsOctoCooltip
 			DetailsCustomPanel.Initialized = true
 	
 			--> main frame
@@ -188,7 +188,7 @@
 				end
 			end)
 			custom_window:SetScript ("OnShow", function()
-				GameCooltip:Hide()
+				DetailsOctoCooltip:Hide()
 			end)
 			
 			tinsert (UISpecialFrames, "DetailsCustomPanel")
@@ -264,7 +264,7 @@
 							local actor, combat, instance = ...
 							
 							--get the cooltip object (we dont use the convencional GameTooltip here)
-							local GameCooltip = GameCooltip
+							local DetailsOctoCooltip = DetailsOctoCooltip
 							
 							--Cooltip code
 						]]
@@ -762,45 +762,45 @@
 			end
 			
 			local build_menu = function (self, button, func, param2)
-				GameCooltip:Reset()
+				DetailsOctoCooltip:Reset()
 				
 				for index, custom_object in _ipairs (_detalhes.custom) do
-					GameCooltip:AddLine (custom_object:GetName())
-					GameCooltip:AddIcon (custom_object:GetIcon())
-					GameCooltip:AddMenu (1, func, custom_object, index, true)
+					DetailsOctoCooltip:AddLine (custom_object:GetName())
+					DetailsOctoCooltip:AddIcon (custom_object:GetIcon())
+					DetailsOctoCooltip:AddMenu (1, func, custom_object, index, true)
 				end
 				
-				GameCooltip:SetOption ("ButtonsYMod", -2)
-				GameCooltip:SetOption ("YSpacingMod", 0)
-				GameCooltip:SetOption ("TextHeightMod", 0)
-				GameCooltip:SetOption ("IgnoreButtonAutoHeight", false)
-				GameCooltip:SetWallpaper (1, [[Interface\SPELLBOOK\Spellbook-Page-1]], {.6, 0.1, 0, 0.64453125}, {1, 1, 1, 0.1}, true)
+				DetailsOctoCooltip:SetOption ("ButtonsYMod", -2)
+				DetailsOctoCooltip:SetOption ("YSpacingMod", 0)
+				DetailsOctoCooltip:SetOption ("TextHeightMod", 0)
+				DetailsOctoCooltip:SetOption ("IgnoreButtonAutoHeight", false)
+				DetailsOctoCooltip:SetWallpaper (1, [[Interface\SPELLBOOK\Spellbook-Page-1]], {.6, 0.1, 0, 0.64453125}, {1, 1, 1, 0.1}, true)
 				
-				GameCooltip:SetBackdrop (1, _detalhes.tooltip_backdrop, nil, _detalhes.tooltip_border_color)
-				GameCooltip:SetBackdrop (2, _detalhes.tooltip_backdrop, nil, _detalhes.tooltip_border_color)
+				DetailsOctoCooltip:SetBackdrop (1, _detalhes.tooltip_backdrop, nil, _detalhes.tooltip_border_color)
+				DetailsOctoCooltip:SetBackdrop (2, _detalhes.tooltip_backdrop, nil, _detalhes.tooltip_border_color)
 				
-				GameCooltip:SetType ("menu")
-				GameCooltip:SetHost (self, "left", "right", -7, 0)
-				GameCooltip:Show()
+				DetailsOctoCooltip:SetType ("menu")
+				DetailsOctoCooltip:SetHost (self, "left", "right", -7, 0)
+				DetailsOctoCooltip:Show()
 			end
 			
 			--> edit button
 			local start_edit = function (_, _, custom_object, index)
-				GameCooltip:Hide()
+				DetailsOctoCooltip:Hide()
 				DetailsCustomPanel:StartEdit (custom_object)
 			end
 			custom_window:CreateMenuButton (Loc ["STRING_CUSTOM_EDIT"], "Interface\\ICONS\\INV_Inscription_RunescrollOfFortitude_Red", build_menu, start_edit, nil, nil, "Edit", {0.07, 0.93, 0.07, 0.93})
 			
 			--> remove button
 			local remove_display = function (_, _, custom_object, index)
-				GameCooltip:Hide()
+				DetailsOctoCooltip:Hide()
 				DetailsCustomPanel:RemoveDisplay (custom_object, index)
 			end
 			custom_window:CreateMenuButton (Loc ["STRING_CUSTOM_REMOVE"], "Interface\\ICONS\\Spell_BrokenHeart", build_menu, remove_display, nil, nil, "Remove", {1, 0, 0, 1})
 			
 			--> export button
 			local export_display = function (_, _, custom_object, index)
-				GameCooltip:Hide()
+				DetailsOctoCooltip:Hide()
 
 				local export_object = {}
 				
@@ -857,7 +857,7 @@
 
 			--> import buttonRaceChange
 			local import_display = function (_, _, custom_object, index)
-				GameCooltip:Hide()
+				DetailsOctoCooltip:Hide()
 				
 				if (not custom_window.ImportBox) then
 				
@@ -1163,7 +1163,7 @@
 						source_dropdown:Select (4, true)
 						box1.sourceentry:Enable()
 						actorsFrame:Hide()
-						GameCooltip:Hide()
+						DetailsOctoCooltip:Hide()
 					end
 					
 					local actorsFrameButtons = {}
@@ -1197,7 +1197,7 @@
 						DetailsCustomSpellsFrame:Hide()
 						DetailsCustomActorsFrame:Hide()
 						DetailsCustomActorsFrame2:Show()
-						GameCooltip:Hide()
+						DetailsOctoCooltip:Hide()
 						
 						local encounterID = _detalhes:GetEncounterIdFromBossIndex (instanceId, bossIndex)
 						
@@ -1270,36 +1270,36 @@
 					
 					local BuildEncounterMenu = function()
 					
-						GameCooltip:Reset()
-						GameCooltip:SetType ("menu")
-						GameCooltip:SetOwner (adds_boss)
+						DetailsOctoCooltip:Reset()
+						DetailsOctoCooltip:SetType ("menu")
+						DetailsOctoCooltip:SetOwner (adds_boss)
 
 						for instanceId, instanceTable in pairs (_detalhes.EncounterInformation) do 
 						
 							if (_detalhes:InstanceIsRaid (instanceId)) then
 						
-								GameCooltip:AddLine (instanceTable.name, _, 1, "white")
-								GameCooltip:AddIcon (instanceTable.icon, 1, 1, 64, 32)
+								DetailsOctoCooltip:AddLine (instanceTable.name, _, 1, "white")
+								DetailsOctoCooltip:AddIcon (instanceTable.icon, 1, 1, 64, 32)
 
 								for index, encounterName in ipairs (instanceTable.boss_names) do 
-									GameCooltip:AddMenu (2, EncounterSelect, instanceId, index, instanceTable.ej_id, encounterName, nil, true)
+									DetailsOctoCooltip:AddMenu (2, EncounterSelect, instanceId, index, instanceTable.ej_id, encounterName, nil, true)
 									local L, R, T, B, Texture = _detalhes:GetBossIcon (instanceId, index)
-									GameCooltip:AddIcon (Texture, 2, 1, 20, 20, L, R, T, B)
+									DetailsOctoCooltip:AddIcon (Texture, 2, 1, 20, 20, L, R, T, B)
 								end
 								
-								GameCooltip:SetWallpaper (2, [[Interface\SPELLBOOK\Spellbook-Page-1]], {.6, 0.1, 0, 0.64453125}, {1, 1, 1, 0.1}, true)
+								DetailsOctoCooltip:SetWallpaper (2, [[Interface\SPELLBOOK\Spellbook-Page-1]], {.6, 0.1, 0, 0.64453125}, {1, 1, 1, 0.1}, true)
 							
 							end
 						end
 						
-						GameCooltip:SetOption ("HeightAnchorMod", -10)
-						GameCooltip:SetOption ("ButtonsYMod", -2)
-						GameCooltip:SetOption ("YSpacingMod", 0)
-						GameCooltip:SetOption ("TextHeightMod", 0)
-						GameCooltip:SetOption ("IgnoreButtonAutoHeight", false)
-						GameCooltip:SetWallpaper (1, [[Interface\SPELLBOOK\Spellbook-Page-1]], {.6, 0.1, 0, 0.64453125}, {1, 1, 1, 0.1}, true)
+						DetailsOctoCooltip:SetOption ("HeightAnchorMod", -10)
+						DetailsOctoCooltip:SetOption ("ButtonsYMod", -2)
+						DetailsOctoCooltip:SetOption ("YSpacingMod", 0)
+						DetailsOctoCooltip:SetOption ("TextHeightMod", 0)
+						DetailsOctoCooltip:SetOption ("IgnoreButtonAutoHeight", false)
+						DetailsOctoCooltip:SetWallpaper (1, [[Interface\SPELLBOOK\Spellbook-Page-1]], {.6, 0.1, 0, 0.64453125}, {1, 1, 1, 0.1}, true)
 						
-						GameCooltip:ShowCooltip()
+						DetailsOctoCooltip:ShowCooltip()
 					end
 					
 					adds_boss:SetScript ("OnEnter", function() 
@@ -1371,7 +1371,7 @@
 						target_dropdown:Select (4, true)
 						box1.targetentry:Enable()
 						actorsFrame:Hide()
-						GameCooltip:Hide()
+						DetailsOctoCooltip:Hide()
 					end
 					
 					local actorsFrameButtons = {}
@@ -1406,7 +1406,7 @@
 						DetailsCustomSpellsFrame:Hide()
 						DetailsCustomActorsFrame:Show()
 						DetailsCustomActorsFrame2:Hide()
-						GameCooltip:Hide()
+						DetailsOctoCooltip:Hide()
 						
 						local encounterID = _detalhes:GetEncounterIdFromBossIndex (instanceId, bossIndex)
 						if (encounterID) then
@@ -1478,35 +1478,35 @@
 					
 					local BuildEncounterMenu = function()
 					
-						GameCooltip:Reset()
-						GameCooltip:SetType ("menu")
-						GameCooltip:SetOwner (adds_boss)
+						DetailsOctoCooltip:Reset()
+						DetailsOctoCooltip:SetType ("menu")
+						DetailsOctoCooltip:SetOwner (adds_boss)
 						
 						for instanceId, instanceTable in pairs (_detalhes.EncounterInformation) do 
 						
 							if (_detalhes:InstanceIsRaid (instanceId)) then
 						
-								GameCooltip:AddLine (instanceTable.name, _, 1, "white")
-								GameCooltip:AddIcon (instanceTable.icon, 1, 1, 64, 32)
+								DetailsOctoCooltip:AddLine (instanceTable.name, _, 1, "white")
+								DetailsOctoCooltip:AddIcon (instanceTable.icon, 1, 1, 64, 32)
 
 								for index, encounterName in ipairs (instanceTable.boss_names) do 
-									GameCooltip:AddMenu (2, EncounterSelect, instanceId, index, instanceTable.ej_id, encounterName, nil, true)
+									DetailsOctoCooltip:AddMenu (2, EncounterSelect, instanceId, index, instanceTable.ej_id, encounterName, nil, true)
 									local L, R, T, B, Texture = _detalhes:GetBossIcon (instanceId, index)
-									GameCooltip:AddIcon (Texture, 2, 1, 20, 20, L, R, T, B)
+									DetailsOctoCooltip:AddIcon (Texture, 2, 1, 20, 20, L, R, T, B)
 								end
 								
-								GameCooltip:SetWallpaper (2, [[Interface\SPELLBOOK\Spellbook-Page-1]], {.6, 0.1, 0, 0.64453125}, {1, 1, 1, 0.1}, true)
+								DetailsOctoCooltip:SetWallpaper (2, [[Interface\SPELLBOOK\Spellbook-Page-1]], {.6, 0.1, 0, 0.64453125}, {1, 1, 1, 0.1}, true)
 							
 							end
 						end
 						
-						GameCooltip:SetOption ("HeightAnchorMod", -10)
-						GameCooltip:SetOption ("ButtonsYMod", -2)
-						GameCooltip:SetOption ("YSpacingMod", 0)
-						GameCooltip:SetOption ("TextHeightMod", 0)
-						GameCooltip:SetOption ("IgnoreButtonAutoHeight", false)
-						GameCooltip:SetWallpaper (1, [[Interface\SPELLBOOK\Spellbook-Page-1]], {.6, 0.1, 0, 0.64453125}, {1, 1, 1, 0.1}, true)
-						GameCooltip:ShowCooltip()
+						DetailsOctoCooltip:SetOption ("HeightAnchorMod", -10)
+						DetailsOctoCooltip:SetOption ("ButtonsYMod", -2)
+						DetailsOctoCooltip:SetOption ("YSpacingMod", 0)
+						DetailsOctoCooltip:SetOption ("TextHeightMod", 0)
+						DetailsOctoCooltip:SetOption ("IgnoreButtonAutoHeight", false)
+						DetailsOctoCooltip:SetWallpaper (1, [[Interface\SPELLBOOK\Spellbook-Page-1]], {.6, 0.1, 0, 0.64453125}, {1, 1, 1, 0.1}, true)
+						DetailsOctoCooltip:ShowCooltip()
 					end
 					
 					adds_boss:SetScript ("OnEnter", function() 
@@ -1546,7 +1546,7 @@
 						spellid_entry:SetText (spellId)
 						box0.icontexture:SetTexture (icon)
 						spellsFrame:Hide()
-						GameCooltip:Hide()
+						DetailsOctoCooltip:Hide()
 					end
 					
 					local spellsFrameButtons = {}
@@ -1573,7 +1573,7 @@
 						DetailsCustomActorsFrame:Hide()
 						DetailsCustomActorsFrame2:Hide()
 						
-						GameCooltip:Hide()
+						DetailsOctoCooltip:Hide()
 						
 						local spells = _detalhes:GetEncounterSpells (instanceId, bossIndex)
 						
@@ -1638,36 +1638,36 @@
 					
 					local BuildEncounterMenu = function()
 					
-						GameCooltip:Reset()
-						GameCooltip:SetType ("menu")
-						GameCooltip:SetOwner (spell_id_boss)
+						DetailsOctoCooltip:Reset()
+						DetailsOctoCooltip:SetType ("menu")
+						DetailsOctoCooltip:SetOwner (spell_id_boss)
 						
 						for instanceId, instanceTable in pairs (_detalhes.EncounterInformation) do 
 						
 							if (_detalhes:InstanceisRaid (instanceId)) then
 						
-								GameCooltip:AddLine (instanceTable.name, _, 1, "white")
-								GameCooltip:AddIcon (instanceTable.icon, 1, 1, 64, 32)
+								DetailsOctoCooltip:AddLine (instanceTable.name, _, 1, "white")
+								DetailsOctoCooltip:AddIcon (instanceTable.icon, 1, 1, 64, 32)
 
 								for index, encounterName in ipairs (instanceTable.boss_names) do 
-									GameCooltip:AddMenu (2, EncounterSelect, instanceId, index, nil, encounterName, nil, true)
+									DetailsOctoCooltip:AddMenu (2, EncounterSelect, instanceId, index, nil, encounterName, nil, true)
 									local L, R, T, B, Texture = _detalhes:GetBossIcon (instanceId, index)
-									GameCooltip:AddIcon (Texture, 2, 1, 20, 20, L, R, T, B)
+									DetailsOctoCooltip:AddIcon (Texture, 2, 1, 20, 20, L, R, T, B)
 								end
 							
-								GameCooltip:SetWallpaper (2, [[Interface\SPELLBOOK\Spellbook-Page-1]], {.6, 0.1, 0, 0.64453125}, {1, 1, 1, 0.1}, true)
+								DetailsOctoCooltip:SetWallpaper (2, [[Interface\SPELLBOOK\Spellbook-Page-1]], {.6, 0.1, 0, 0.64453125}, {1, 1, 1, 0.1}, true)
 							
 							end
 						end
 						
-						GameCooltip:SetOption ("ButtonsYMod", -2)
-						GameCooltip:SetOption ("YSpacingMod", 0)
-						GameCooltip:SetOption ("TextHeightMod", 0)
-						GameCooltip:SetOption ("IgnoreButtonAutoHeight", false)
-						GameCooltip:SetWallpaper (1, [[Interface\SPELLBOOK\Spellbook-Page-1]], {.6, 0.1, 0, 0.64453125}, {1, 1, 1, 0.1}, true)
+						DetailsOctoCooltip:SetOption ("ButtonsYMod", -2)
+						DetailsOctoCooltip:SetOption ("YSpacingMod", 0)
+						DetailsOctoCooltip:SetOption ("TextHeightMod", 0)
+						DetailsOctoCooltip:SetOption ("IgnoreButtonAutoHeight", false)
+						DetailsOctoCooltip:SetWallpaper (1, [[Interface\SPELLBOOK\Spellbook-Page-1]], {.6, 0.1, 0, 0.64453125}, {1, 1, 1, 0.1}, true)
 						
-						GameCooltip:SetOption ("HeightAnchorMod", -10)
-						GameCooltip:ShowCooltip()
+						DetailsOctoCooltip:SetOption ("HeightAnchorMod", -10)
+						DetailsOctoCooltip:ShowCooltip()
 					end
 					
 					spell_id_boss:SetScript ("OnEnter", function() 

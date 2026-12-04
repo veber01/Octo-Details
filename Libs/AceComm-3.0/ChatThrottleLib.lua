@@ -27,25 +27,8 @@ local CTL_VERSION = 24.01
 
 local _G = _G
 
-local sharedThrottle = _G.ChatThrottleLib
-local usePrivateThrottle = sharedThrottle and not sharedThrottle.securelyHooked
-	and (tonumber(sharedThrottle.version) or 0) < CTL_VERSION
-
-if usePrivateThrottle and DetailsOctoCompat.ChatThrottleLib then
-	return
-end
-
-local ChatThrottleLib
-if usePrivateThrottle then
-	ChatThrottleLib = {}
-	DetailsOctoCompat.ChatThrottleLib = ChatThrottleLib
-else
-	if sharedThrottle and (tonumber(sharedThrottle.version) or 0) >= CTL_VERSION then
-		return
-	end
-	ChatThrottleLib = sharedThrottle or {}
-	_G.ChatThrottleLib = ChatThrottleLib
-end
+local ChatThrottleLib = {}
+DetailsOctoCompat.ChatThrottleLib = ChatThrottleLib
 
 ChatThrottleLib.version = CTL_VERSION
 
@@ -200,27 +183,6 @@ function ChatThrottleLib:Init()
 	self.LastAvailUpdate = GetTime()
 	self.HardThrottlingBeginTime = GetTime()	-- v11: Throttle hard for a few seconds after startup
 
-	-- Hook SendChatMessage and SendAddonMessage so we can measure unpiped traffic and avoid overloads (v7)
-	if not usePrivateThrottle and not self.securelyHooked and type(hooksecurefunc) == "function" then
-		-- Use secure hooks as of v16. Old regular hook support yanked out in v21.
-		--SendChatMessage
-		if type(SendChatMessage) == "function" then
-			hooksecurefunc("SendChatMessage", function(...)
-				return ChatThrottleLib.Hook_SendChatMessage(...)
-			end)
-		end
-		--SendAddonMessage
-		if _G.C_ChatInfo and type(_G.C_ChatInfo.SendAddonMessage) == "function" then
-			hooksecurefunc(_G.C_ChatInfo, "SendAddonMessage", function(...)
-				return ChatThrottleLib.Hook_SendAddonMessage(...)
-			end)
-		elseif type(SendAddonMessage) == "function" then
-			hooksecurefunc("SendAddonMessage", function(...)
-				return ChatThrottleLib.Hook_SendAddonMessage(...)
-			end)
-		end
-		self.securelyHooked = true
-	end
 	self.nBypass = 0
 end
 

@@ -360,14 +360,14 @@ local DFSliderMetaFunctions = _G [DF.GlobalWidgetControlNames ["slider"]]
 		end
 	
 		if (slider.MyObject.have_tooltip and slider.MyObject.have_tooltip ~= "Right Click to Type the Value") then
-			GameCooltip2:Preset (2)
-			GameCooltip2:AddLine (slider.MyObject.have_tooltip)
-			GameCooltip2:ShowCooltip (slider, "tooltip")
+			DetailsOctoCooltip2:Preset (2)
+			DetailsOctoCooltip2:AddLine (slider.MyObject.have_tooltip)
+			DetailsOctoCooltip2:ShowCooltip (slider, "tooltip")
 		else
-			GameCooltip2:Preset (2)
-			GameCooltip2:AddLine ("Right Click to Type the Value", "", 1, "", "", 10)
-			GameCooltip2:AddIcon ([[Interface\TUTORIALFRAME\UI-TUTORIAL-FRAME]], 1, 1, 16, 16, 0.015625, 0.15671875, 0.640625, 0.798828125)
-			GameCooltip2:ShowCooltip (slider, "tooltip")
+			DetailsOctoCooltip2:Preset (2)
+			DetailsOctoCooltip2:AddLine ("Right Click to Type the Value", "", 1, "", "", 10)
+			DetailsOctoCooltip2:AddIcon ([[Interface\TUTORIALFRAME\UI-TUTORIAL-FRAME]], 1, 1, 16, 16, 0.015625, 0.15671875, 0.640625, 0.798828125)
+			DetailsOctoCooltip2:ShowCooltip (slider, "tooltip")
 		end
 	end
 	
@@ -391,7 +391,7 @@ local DFSliderMetaFunctions = _G [DF.GlobalWidgetControlNames ["slider"]]
 			slider:SetBackdropBorderColor (unpack (slider.MyObject.onleave_backdrop_border_color))
 		end
 	
-		GameCooltip2:ShowMe (false)
+		DetailsOctoCooltip2:ShowMe (false)
 
 	end
 	

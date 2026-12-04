@@ -564,26 +564,26 @@ function DF:CreateAuraConfigPanel (parent, name, db, change_callback, options, t
 			end
 			
 			if (spellsWithSameName) then
-				GameCooltip2:Preset (2)
-				GameCooltip2:SetOwner (self, "left", "right", 2, 0)
-				GameCooltip2:SetOption ("TextSize", 10)
+				DetailsOctoCooltip2:Preset (2)
+				DetailsOctoCooltip2:SetOwner (self, "left", "right", 2, 0)
+				DetailsOctoCooltip2:SetOption ("TextSize", 10)
 				
 				for i, spellID in ipairs (spellsWithSameName) do
 					local spellName, _, spellIcon = GetSpellInfo (spellID)
 					if (spellName) then
-						GameCooltip2:AddLine (spellName .. " (" .. spellID .. ")")
-						GameCooltip2:AddIcon (spellIcon, 1, 1, 14, 14, .1, .9, .1, .9)
+						DetailsOctoCooltip2:AddLine (spellName .. " (" .. spellID .. ")")
+						DetailsOctoCooltip2:AddIcon (spellIcon, 1, 1, 14, 14, .1, .9, .1, .9)
 					end
 				end
 				
-				GameCooltip2:Show()
+				DetailsOctoCooltip2:Show()
 			end
 		
 		end
 	end
 	
 	local autoTrackList_LineOnLeave = function()
-		GameCooltip2:Hide()
+		DetailsOctoCooltip2:Hide()
 	end
 	
 	local scrollWidth = 208

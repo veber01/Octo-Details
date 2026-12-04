@@ -123,7 +123,7 @@ local GetUnitName = DetailsOctoCompat.GetUnitName
 							if (spell) then
 								local on_me = spell.targets [targetname]
 								if (on_me) then
-									GameCooltip:AddLine (aggressor.nome, FormatTooltipNumber (_, on_me))
+									DetailsOctoCooltip:AddLine (aggressor.nome, FormatTooltipNumber (_, on_me))
 									_detalhes:AddTooltipBackgroundStatusbar()
 								end
 							end
@@ -134,12 +134,12 @@ local GetUnitName = DetailsOctoCompat.GetUnitName
 				return
 			else
 				local name, _, icon = _GetSpellInfo (spellid)
-				GameCooltip:AddLine (name)
-				GameCooltip:AddIcon (icon, 1, 1, 14, 14)
+				DetailsOctoCooltip:AddLine (name)
+				DetailsOctoCooltip:AddIcon (icon, 1, 1, 14, 14)
 				
-				GameCooltip:AddLine (Loc ["STRING_DAMAGE"] .. ": ", spell.total)
-				GameCooltip:AddLine (Loc ["STRING_HITS"] .. ": ", spell.counter)
-				GameCooltip:AddLine (Loc ["STRING_CRITICAL_HITS"] .. ": ", spell.c_amt)
+				DetailsOctoCooltip:AddLine (Loc ["STRING_DAMAGE"] .. ": ", spell.total)
+				DetailsOctoCooltip:AddLine (Loc ["STRING_HITS"] .. ": ", spell.counter)
+				DetailsOctoCooltip:AddLine (Loc ["STRING_CRITICAL_HITS"] .. ": ", spell.c_amt)
 			end
 		
 		elseif (target) then
@@ -153,9 +153,9 @@ local GetUnitName = DetailsOctoCompat.GetUnitName
 						break
 					end
 					
-					GameCooltip:AddLine (t[1], FormatTooltipNumber (_, t[2]))
+					DetailsOctoCooltip:AddLine (t[1], FormatTooltipNumber (_, t[2]))
 					_detalhes:AddTooltipBackgroundStatusbar()
-					GameCooltip:AddIcon ([[Interface\FriendsFrame\StatusIcon-Offline]], 1, 1, 14, 14)
+					DetailsOctoCooltip:AddIcon ([[Interface\FriendsFrame\StatusIcon-Offline]], 1, 1, 14, 14)
 				end
 				
 			elseif (target == "[raid]") then
@@ -171,7 +171,7 @@ local GetUnitName = DetailsOctoCompat.GetUnitName
 					end
 					
 					if (roster [t[1]]) then
-						GameCooltip:AddLine (t[1], FormatTooltipNumber (_, t[2]))
+						DetailsOctoCooltip:AddLine (t[1], FormatTooltipNumber (_, t[2]))
 						_detalhes:AddTooltipBackgroundStatusbar()
 					end
 				end
@@ -179,7 +179,7 @@ local GetUnitName = DetailsOctoCompat.GetUnitName
 			elseif (target == "[player]") then
 				local target_amount = actor.targets [_detalhes.playername]
 				if (target_amount) then
-					GameCooltip:AddLine (targetactor.nome, FormatTooltipNumber (_, target_amount))
+					DetailsOctoCooltip:AddLine (targetactor.nome, FormatTooltipNumber (_, target_amount))
 					_detalhes:AddTooltipBackgroundStatusbar()
 				end
 			else
@@ -193,9 +193,9 @@ local GetUnitName = DetailsOctoCompat.GetUnitName
 					end
 					
 					local name, _, icon = _GetSpellInfo (t[1])
-					GameCooltip:AddLine (name, FormatTooltipNumber (_, t[2]))
+					DetailsOctoCooltip:AddLine (name, FormatTooltipNumber (_, t[2]))
 					_detalhes:AddTooltipBackgroundStatusbar()
-					GameCooltip:AddIcon (icon, 1, 1, 14, 14)
+					DetailsOctoCooltip:AddIcon (icon, 1, 1, 14, 14)
 				end
 				
 				--for index, pet_name in ipairs (actor.pets) do

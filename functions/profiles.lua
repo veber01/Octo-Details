@@ -2,7 +2,7 @@
 -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 	local _detalhes = 		_G._detalhes
-	local Loc = LibStub ("AceLocale-3.0"):GetLocale ( "Details" )
+	local Loc = DetailsOctoLibStub ("AceLocale-3.0"):GetLocale ( "Details" )
 	local _
 	
 -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -620,6 +620,12 @@ function _detalhes:SaveProfile (saveas)
 end
 
 local default_profile = {
+	auto_chat_announcements = {
+		innervate = false,
+		interrupts = false,
+		dispels = false,
+		resurrections = false,
+	},
 
 	--> spec coords
 --	/run Details.class_specs_coords = nil

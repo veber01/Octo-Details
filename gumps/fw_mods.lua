@@ -186,12 +186,12 @@ function gump:NewDetailsButton (parent, container, instancia, func, param1, para
 		new_button.enter = true
 	
 		if (new_button.tooltip) then 
-			GameCooltip:Reset()
-			GameCooltip:SetType ("tooltip")
-			GameCooltip:SetColor ("main", "transparent")
-			GameCooltip:AddLine (new_button.tooltip)
-			GameCooltip:SetOwner (new_button)
-			GameCooltip:ShowCooltip()
+			DetailsOctoCooltip:Reset()
+			DetailsOctoCooltip:SetType ("tooltip")
+			DetailsOctoCooltip:SetColor ("main", "transparent")
+			DetailsOctoCooltip:AddLine (new_button.tooltip)
+			DetailsOctoCooltip:SetOwner (new_button)
+			DetailsOctoCooltip:ShowCooltip()
 		end
 		
 		if (new_button.texture) then
@@ -371,12 +371,12 @@ function gump:NewTextBox (parent, container, member, func, param1, param2, w, h,
 			editbox:SetBackdropBorderColor (0.5, 0.5, 0.5, 1)
 		end
 		if (editbox.tooltip) then 
-			GameCooltip:Reset()
-			GameCooltip:SetType ("tooltip")
-			GameCooltip:SetColor ("main", "transparent")
-			GameCooltip:AddLine (editbox.tooltip)
-			GameCooltip:SetOwner (editbox)
-			GameCooltip:ShowCooltip()
+			DetailsOctoCooltip:Reset()
+			DetailsOctoCooltip:SetType ("tooltip")
+			DetailsOctoCooltip:SetColor ("main", "transparent")
+			DetailsOctoCooltip:AddLine (editbox.tooltip)
+			DetailsOctoCooltip:SetOwner (editbox)
+			DetailsOctoCooltip:ShowCooltip()
 		end
 		
 		if (editbox.OnEnterHook) then

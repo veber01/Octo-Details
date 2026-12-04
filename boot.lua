@@ -2,8 +2,8 @@
 --> global name declaration
 		
 		_ = nil
-		_detalhes = LibStub("AceAddon-3.0"):NewAddon("_detalhes", "AceTimer-3.0", "AceSerializer-3.0", "NickTag-1.0")
-		local aceComm = LibStub:GetLibrary("AceComm-3.0", true)
+		_detalhes = DetailsOctoLibStub("AceAddon-3.0"):NewAddon("_detalhes", "AceTimer-3.0", "AceSerializer-3.0", "NickTag-1.0")
+		local aceComm = DetailsOctoLibStub:GetLibrary("AceComm-3.0", true)
 		if aceComm then aceComm:Embed(_detalhes) end
 		
 		_detalhes.build_counter = 176
@@ -46,7 +46,7 @@ do
 
 	_detalhes.resize_debug = {}
 
-	local Loc = LibStub ("AceLocale-3.0"):GetLocale ( "Details" )
+	local Loc = DetailsOctoLibStub ("AceLocale-3.0"):GetLocale ( "Details" )
 --[[
 |cFFFFFF00v1.13.2.176.140 (|cFFFFCC00October 19th, 2019|r|cFFFFFF00)|r:\n\n
 |cFFFFFF00-|r Total revamp on '/details users'.\n\n
@@ -219,7 +219,7 @@ do
 			function _detalhes:GetFramework()
 				return self.gump
 			end
-			GameCooltip = GameCooltip2
+			DetailsOctoCooltip = DetailsOctoCooltip2
 		--> anima��es dos icones
 			_detalhes.icon_animations = {
 				load = {
@@ -598,7 +598,7 @@ do
 			[12] = "DEMONHUNTER",
 		}
 		
-		local Loc = LibStub ("AceLocale-3.0"):GetLocale ("Details")
+		local Loc = DetailsOctoLibStub ("AceLocale-3.0"):GetLocale ("Details")
 		
 		_detalhes.segmentos = {
 			label = Loc ["STRING_SEGMENT"]..": ", 
@@ -678,7 +678,7 @@ do
 	_detalhes.empty_table = {}
 	
 	--> register textures and fonts for shared media
-		local SharedMedia = LibStub:GetLibrary ("LibSharedMedia-3.0")
+		local SharedMedia = DetailsOctoLibStub:GetLibrary ("LibSharedMedia-3.0")
 		--default bars
 		SharedMedia:Register ("statusbar", "Details D'ictum", [[Interface\AddOns\Details\images\bar4]])
 		SharedMedia:Register ("statusbar", "Details Vidro", [[Interface\AddOns\Details\images\bar4_vidro]])

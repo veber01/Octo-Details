@@ -13,7 +13,7 @@ License: Public Domain
 local MAJOR = "LibWindow-1.1"
 local MINOR = tonumber(("$Revision: 8 $"):match("(%d+)"))
 
-local lib = LibStub:NewLibrary(MAJOR,MINOR)
+local lib = DetailsOctoLibStub:NewLibrary(MAJOR,MINOR)
 if not lib then return end
 
 local min,max,abs = min,max,abs

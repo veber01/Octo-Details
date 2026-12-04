@@ -532,19 +532,19 @@ end
 
 function DetailsFrameworkDropDownOptionOnEnter (frame)
 	if (frame.table.desc) then
-		GameCooltip2:Preset (2)
-		GameCooltip2:AddLine (frame.table.desc)
+		DetailsOctoCooltip2:Preset (2)
+		DetailsOctoCooltip2:AddLine (frame.table.desc)
 		if (frame.table.descfont) then
-			GameCooltip2:SetOption ("TextFont", frame.table.descfont)
+			DetailsOctoCooltip2:SetOption ("TextFont", frame.table.descfont)
 		end
 		
 		if (frame.table.tooltipwidth) then
-			GameCooltip2:SetOption ("FixedWidth", frame.table.tooltipwidth)
+			DetailsOctoCooltip2:SetOption ("FixedWidth", frame.table.tooltipwidth)
 		end
 		
-		GameCooltip2:SetHost (frame, "topleft", "topright", 10, 0)
+		DetailsOctoCooltip2:SetHost (frame, "topleft", "topright", 10, 0)
 		
-		GameCooltip2:ShowCooltip (nil, "tooltip")
+		DetailsOctoCooltip2:ShowCooltip (nil, "tooltip")
 		frame.tooltip = true
 	end
 	frame:GetParent().mouseover:SetPoint ("left", frame)
@@ -553,7 +553,7 @@ end
 
 function DetailsFrameworkDropDownOptionOnLeave (frame)
 	if (frame.table.desc) then
-		GameCooltip2:ShowMe (false)
+		DetailsOctoCooltip2:ShowMe (false)
 	end
 	frame:GetParent().mouseover:Hide()
 end
@@ -786,16 +786,16 @@ function DetailsFrameworkDropDownOnEnter (self)
 	self.arrowTexture2:Show()
 	
 	if (self.MyObject.have_tooltip) then 
-		GameCooltip2:Preset (2)
+		DetailsOctoCooltip2:Preset (2)
 		
 		if (type (self.MyObject.have_tooltip) == "function") then
-			GameCooltip2:AddLine (self.MyObject.have_tooltip() or "")
+			DetailsOctoCooltip2:AddLine (self.MyObject.have_tooltip() or "")
 		else
-			GameCooltip2:AddLine (self.MyObject.have_tooltip)
+			DetailsOctoCooltip2:AddLine (self.MyObject.have_tooltip)
 		end
 
-		GameCooltip2:SetOwner (self)
-		GameCooltip2:ShowCooltip()
+		DetailsOctoCooltip2:SetOwner (self)
+		DetailsOctoCooltip2:ShowCooltip()
 	end
 
 end
@@ -820,7 +820,7 @@ function DetailsFrameworkDropDownOnLeave (self)
 	self.arrowTexture2:Hide()
 	
 	if (self.MyObject.have_tooltip) then 
-		GameCooltip2:ShowMe (false)
+		DetailsOctoCooltip2:ShowMe (false)
 	end
 end
 
@@ -848,7 +848,7 @@ end
 
 function DF:BuildDropDownFontList (on_click, icon, icon_texcoord, icon_size)
 	local t = {}
-	local SharedMedia = LibStub:GetLibrary ("LibSharedMedia-3.0")
+	local SharedMedia = DetailsOctoLibStub:GetLibrary ("LibSharedMedia-3.0")
 	for name, fontPath in pairs (SharedMedia:HashTable ("font")) do 
 		t[#t+1] = {value = name, label = name, onclick = on_click, icon = icon, iconsize = icon_size, texcoord = icon_texcoord, font = fontPath, descfont = "abcdefg ABCDEFG"}
 	end

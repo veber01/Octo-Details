@@ -40,7 +40,7 @@ local GetUnitName = DetailsOctoCompat.GetUnitName
 	local _GetUnitName = GetUnitName -- api local
 	
 	local _string_replace = _detalhes.string.replace --details api
-	local Loc = LibStub ("AceLocale-3.0"):GetLocale ( "Details" )
+	local Loc = DetailsOctoLibStub ("AceLocale-3.0"):GetLocale ( "Details" )
 	
 -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 --> constants
@@ -116,6 +116,12 @@ local GetUnitName = DetailsOctoCompat.GetUnitName
 		elseif key == "DetailsFramework" or key == "DetailsOctoFramework" then
 			return gump
 
+		elseif key == "GameCooltip" or key == "GameCooltip2" then
+			return DetailsOctoCooltip2
+		elseif key == "LibStub" then
+			return DetailsOctoLibStub
+		elseif key == "NickTag" then
+			return DetailsOctoNickTag
 		elseif (blockedFunctions [key]) then
 			return nil
 			
@@ -1012,7 +1018,7 @@ local GetUnitName = DetailsOctoCompat.GetUnitName
 			_detalhes:AddTooltipSpellHeaderText (custom_object:GetName(), "yellow", 1, custom_object:GetIcon(), 0.90625, 0.109375, 0.15625, 0.875)
 		end
 
-		--GameCooltip:AddStatusBar (100, 1, r, g, b, 1)
+		--DetailsOctoCooltip:AddStatusBar (100, 1, r, g, b, 1)
 		_detalhes:AddTooltipHeaderStatusbar (1, 1, 1, 0.6)
 		
 		if (custom_object:IsScripted()) then
@@ -1373,9 +1379,9 @@ local GetUnitName = DetailsOctoCompat.GetUnitName
 			    local focus_potion = debuff_uptime_container [DETAILS_FOCUS_POTION_ID]
 			    if (focus_potion) then
 				local name, _, icon = GetSpellInfo (DETAILS_FOCUS_POTION_ID)
-				GameCooltip:AddLine (name, 1) --> can use only 1 focus potion (can't be pre-potion)
+				DetailsOctoCooltip:AddLine (name, 1) --> can use only 1 focus potion (can't be pre-potion)
 				_detalhes:AddTooltipBackgroundStatusbar()
-				GameCooltip:AddIcon (icon, 1, 1, _detalhes.tooltip.line_height, _detalhes.tooltip.line_height)
+				DetailsOctoCooltip:AddIcon (icon, 1, 1, _detalhes.tooltip.line_height, _detalhes.tooltip.line_height)
 			    end
 			end
 
@@ -1386,45 +1392,45 @@ local GetUnitName = DetailsOctoCompat.GetUnitName
 			    local jade_serpent_potion = buff_uptime_container [DETAILS_INT_POTION_ID]
 			    if (jade_serpent_potion) then
 				local name, _, icon = GetSpellInfo (DETAILS_INT_POTION_ID)
-				GameCooltip:AddLine (name, jade_serpent_potion.activedamt)
+				DetailsOctoCooltip:AddLine (name, jade_serpent_potion.activedamt)
 				_detalhes:AddTooltipBackgroundStatusbar()
-				GameCooltip:AddIcon (icon, 1, 1, _detalhes.tooltip.line_height, _detalhes.tooltip.line_height)
+				DetailsOctoCooltip:AddIcon (icon, 1, 1, _detalhes.tooltip.line_height, _detalhes.tooltip.line_height)
 			    end
 			    
 			    --potion of mogu power
 			    local mogu_power_potion = buff_uptime_container [DETAILS_STR_POTION_ID]
 			    if (mogu_power_potion) then
 				local name, _, icon = GetSpellInfo (DETAILS_STR_POTION_ID)
-				GameCooltip:AddLine (name, mogu_power_potion.activedamt)
+				DetailsOctoCooltip:AddLine (name, mogu_power_potion.activedamt)
 				_detalhes:AddTooltipBackgroundStatusbar()
-				GameCooltip:AddIcon (icon, 1, 1, _detalhes.tooltip.line_height, _detalhes.tooltip.line_height)
+				DetailsOctoCooltip:AddIcon (icon, 1, 1, _detalhes.tooltip.line_height, _detalhes.tooltip.line_height)
 			    end
 			    
 			    --mana potion
 			    local mana_potion = buff_uptime_container [DETAILS_MANA_POTION_ID]
 			    if (mana_potion) then
 				local name, _, icon = GetSpellInfo (DETAILS_MANA_POTION_ID)
-				GameCooltip:AddLine (name, mana_potion.activedamt)
+				DetailsOctoCooltip:AddLine (name, mana_potion.activedamt)
 				_detalhes:AddTooltipBackgroundStatusbar()
-				GameCooltip:AddIcon (icon, 1, 1, _detalhes.tooltip.line_height, _detalhes.tooltip.line_height)
+				DetailsOctoCooltip:AddIcon (icon, 1, 1, _detalhes.tooltip.line_height, _detalhes.tooltip.line_height)
 			    end
 			    
 			    --prolongued power
 			    local prolongued_power = buff_uptime_container [DETAILS_AGI_POTION_ID]
 			    if (prolongued_power) then
 				local name, _, icon = GetSpellInfo (DETAILS_AGI_POTION_ID)
-				GameCooltip:AddLine (name, prolongued_power.activedamt)
+				DetailsOctoCooltip:AddLine (name, prolongued_power.activedamt)
 				_detalhes:AddTooltipBackgroundStatusbar()
-				GameCooltip:AddIcon (icon, 1, 1, _detalhes.tooltip.line_height, _detalhes.tooltip.line_height)
+				DetailsOctoCooltip:AddIcon (icon, 1, 1, _detalhes.tooltip.line_height, _detalhes.tooltip.line_height)
 			    end
 			    
 			    --potion of the mountains
 			    local mountains_potion = buff_uptime_container [DETAILS_STAMINA_POTION_ID]
 			    if (mountains_potion) then
 				local name, _, icon = GetSpellInfo (DETAILS_STAMINA_POTION_ID)
-				GameCooltip:AddLine (name, mountains_potion.activedamt)
+				DetailsOctoCooltip:AddLine (name, mountains_potion.activedamt)
 				_detalhes:AddTooltipBackgroundStatusbar()
-				GameCooltip:AddIcon (icon, 1, 1, _detalhes.tooltip.line_height, _detalhes.tooltip.line_height)
+				DetailsOctoCooltip:AddIcon (icon, 1, 1, _detalhes.tooltip.line_height, _detalhes.tooltip.line_height)
 			    end
 			end
 		]]
@@ -1495,28 +1501,28 @@ local GetUnitName = DetailsOctoCompat.GetUnitName
 			local actor, combat, instance = ...
 			
 			--get the cooltip object (we dont use the convencional GameTooltip here)
-			local GameCooltip = GameCooltip
+			local DetailsOctoCooltip = DetailsOctoCooltip
 			local R, G, B, A = 0, 0, 0, 0.75
 			
 			local hs = actor:GetSpell (6262)
 			if (hs) then
-				GameCooltip:AddLine (select (1, GetSpellInfo(6262)),  _detalhes:ToK(hs.total))
-				GameCooltip:AddIcon (select (3, GetSpellInfo (6262)), 1, 1, _detalhes.tooltip.line_height, _detalhes.tooltip.line_height)
-				GameCooltip:AddStatusBar (100, 1, R, G, B, A)
+				DetailsOctoCooltip:AddLine (select (1, GetSpellInfo(6262)),  _detalhes:ToK(hs.total))
+				DetailsOctoCooltip:AddIcon (select (3, GetSpellInfo (6262)), 1, 1, _detalhes.tooltip.line_height, _detalhes.tooltip.line_height)
+				DetailsOctoCooltip:AddStatusBar (100, 1, R, G, B, A)
 			end
 			
 			local pot = actor:GetSpell (DETAILS_HEALTH_POTION_ID)
 			if (pot) then
-				GameCooltip:AddLine (select (1, GetSpellInfo(DETAILS_HEALTH_POTION_ID)),  _detalhes:ToK(pot.total))
-				GameCooltip:AddIcon (select (3, GetSpellInfo (DETAILS_HEALTH_POTION_ID)), 1, 1, _detalhes.tooltip.line_height, _detalhes.tooltip.line_height)
-				GameCooltip:AddStatusBar (100, 1, R, G, B, A)
+				DetailsOctoCooltip:AddLine (select (1, GetSpellInfo(DETAILS_HEALTH_POTION_ID)),  _detalhes:ToK(pot.total))
+				DetailsOctoCooltip:AddIcon (select (3, GetSpellInfo (DETAILS_HEALTH_POTION_ID)), 1, 1, _detalhes.tooltip.line_height, _detalhes.tooltip.line_height)
+				DetailsOctoCooltip:AddStatusBar (100, 1, R, G, B, A)
 			end
 			
 			local pot = actor:GetSpell (DETAILS_REJU_POTION_ID)
 			if (pot) then
-				GameCooltip:AddLine (select (1, GetSpellInfo(DETAILS_REJU_POTION_ID)),  _detalhes:ToK(pot.total))
-				GameCooltip:AddIcon (select (3, GetSpellInfo (DETAILS_REJU_POTION_ID)), 1, 1, _detalhes.tooltip.line_height, _detalhes.tooltip.line_height)
-				GameCooltip:AddStatusBar (100, 1, R, G, B, A)
+				DetailsOctoCooltip:AddLine (select (1, GetSpellInfo(DETAILS_REJU_POTION_ID)),  _detalhes:ToK(pot.total))
+				DetailsOctoCooltip:AddIcon (select (3, GetSpellInfo (DETAILS_REJU_POTION_ID)), 1, 1, _detalhes.tooltip.line_height, _detalhes.tooltip.line_height)
+				DetailsOctoCooltip:AddStatusBar (100, 1, R, G, B, A)
 			end
 
 			--Cooltip code
@@ -1719,9 +1725,9 @@ local GetUnitName = DetailsOctoCompat.GetUnitName
 
 				for index, spell in ipairs (spells) do
 				    local name, _, icon = GetSpellInfo (spell [1])
-				    GameCooltip:AddLine (name, spell [2])
+				    DetailsOctoCooltip:AddLine (name, spell [2])
 				    _detalhes:AddTooltipBackgroundStatusbar()
-				    GameCooltip:AddIcon (icon, 1, 1, _detalhes.tooltip.line_height, _detalhes.tooltip.line_height)
+				    DetailsOctoCooltip:AddIcon (icon, 1, 1, _detalhes.tooltip.line_height, _detalhes.tooltip.line_height)
 				end
 
 				local targets = {}
@@ -1736,15 +1742,15 @@ local GetUnitName = DetailsOctoCompat.GetUnitName
 				_detalhes:AddTooltipHeaderStatusbar (1, 1, 1, 0.6)
 
 				for index, target in ipairs (targets) do
-				    GameCooltip:AddLine (target[1], target [2])
+				    DetailsOctoCooltip:AddLine (target[1], target [2])
 				    _detalhes:AddTooltipBackgroundStatusbar()
 				    
 				    local class, _, _, _, _, r, g, b = _detalhes:GetClass (target [1])
 				    if (class and class ~= "UNKNOW") then
 					local texture, l, r, t, b = _detalhes:GetClassIcon (class)
-					GameCooltip:AddIcon ("Interface\\AddOns\\Details\\images\\classes_small_alpha", 1, 1, _detalhes.tooltip.line_height, _detalhes.tooltip.line_height, l, r, t, b)
+					DetailsOctoCooltip:AddIcon ("Interface\\AddOns\\Details\\images\\classes_small_alpha", 1, 1, _detalhes.tooltip.line_height, _detalhes.tooltip.line_height, l, r, t, b)
 				    else
-					GameCooltip:AddIcon ("Interface\\GossipFrame\\IncompleteQuestIcon", 1, 1, _detalhes.tooltip.line_height, _detalhes.tooltip.line_height)
+					DetailsOctoCooltip:AddIcon ("Interface\\GossipFrame\\IncompleteQuestIcon", 1, 1, _detalhes.tooltip.line_height, _detalhes.tooltip.line_height)
 				    end
 				    --
 				end
@@ -1861,24 +1867,24 @@ local GetUnitName = DetailsOctoCompat.GetUnitName
 
 				for index, spell in ipairs (spells) do
 				    local name, _, icon = GetSpellInfo (spell [1])
-				    GameCooltip:AddLine (name, spell [2])
+				    DetailsOctoCooltip:AddLine (name, spell [2])
 				    _detalhes:AddTooltipBackgroundStatusbar()
-				    GameCooltip:AddIcon (icon, 1, 1, _detalhes.tooltip.line_height, _detalhes.tooltip.line_height)    
+				    DetailsOctoCooltip:AddIcon (icon, 1, 1, _detalhes.tooltip.line_height, _detalhes.tooltip.line_height)    
 				end
 
 				_detalhes:AddTooltipSpellHeaderText ("From", "yellow", #from)
 				_detalhes:AddTooltipHeaderStatusbar (1, 1, 1, 0.6)
 
 				for index, t in ipairs (from) do
-				    GameCooltip:AddLine (t[1], t[2])
+				    DetailsOctoCooltip:AddLine (t[1], t[2])
 				    _detalhes:AddTooltipBackgroundStatusbar()
 				    
 				    local class, _, _, _, _, r, g, b = _detalhes:GetClass (t [1])
 				    if (class and class ~= "UNKNOW") then
 					local texture, l, r, t, b = _detalhes:GetClassIcon (class)
-					GameCooltip:AddIcon ("Interface\\AddOns\\Details\\images\\classes_small_alpha", 1, 1, _detalhes.tooltip.line_height, _detalhes.tooltip.line_height, l, r, t, b)
+					DetailsOctoCooltip:AddIcon ("Interface\\AddOns\\Details\\images\\classes_small_alpha", 1, 1, _detalhes.tooltip.line_height, _detalhes.tooltip.line_height, l, r, t, b)
 				    else
-					GameCooltip:AddIcon ("Interface\\GossipFrame\\IncompleteQuestIcon", 1, 1, _detalhes.tooltip.line_height, _detalhes.tooltip.line_height)
+					DetailsOctoCooltip:AddIcon ("Interface\\GossipFrame\\IncompleteQuestIcon", 1, 1, _detalhes.tooltip.line_height, _detalhes.tooltip.line_height)
 				    end     
 				    
 				end
@@ -1992,7 +1998,7 @@ local GetUnitName = DetailsOctoCompat.GetUnitName
 				local spell, combat, instance = ...
 				
 				--get the cooltip object (we dont use the convencional GameTooltip here)
-				local GC = GameCooltip
+				local GC = DetailsOctoCooltip
 				GC:SetOption ("YSpacingMod", 2)
 				local role = DetailsOctoFramework.UnitGroupRolesAssigned ("player")
 				
@@ -2257,7 +2263,7 @@ local GetUnitName = DetailsOctoCompat.GetUnitName
 				local actor, combat, instance = ...
 
 				--get the cooltip object (we dont use the convencional GameTooltip here)
-				local GameCooltip = GameCooltip
+				local DetailsOctoCooltip = DetailsOctoCooltip
 
 				--Cooltip code
 				local format_func = Details:GetCurrentToKFunction()
@@ -2268,8 +2274,8 @@ local GetUnitName = DetailsOctoCompat.GetUnitName
 				local DamageOnStar = RaidTargets [128]
 				if (DamageOnStar) then
 				    --RAID_TARGET_8 is the built-in localized word for 'Skull'.
-				    GameCooltip:AddLine (RAID_TARGET_8 .. ":", format_func (_, DamageOnStar))
-				    GameCooltip:AddIcon ("Interface\\TARGETINGFRAME\\UI-RaidTargetingIcon_8", 1, 1, _detalhes.tooltip.line_height, _detalhes.tooltip.line_height)
+				    DetailsOctoCooltip:AddLine (RAID_TARGET_8 .. ":", format_func (_, DamageOnStar))
+				    DetailsOctoCooltip:AddIcon ("Interface\\TARGETINGFRAME\\UI-RaidTargetingIcon_8", 1, 1, _detalhes.tooltip.line_height, _detalhes.tooltip.line_height)
 				    Details:AddTooltipBackgroundStatusbar()
 				end
 			]],
@@ -2347,7 +2353,7 @@ local GetUnitName = DetailsOctoCompat.GetUnitName
 				local actor, combat, instance = ...
 
 				--get the cooltip object
-				local GameCooltip = GameCooltip
+				local DetailsOctoCooltip = DetailsOctoCooltip
 
 				local format_func = Details:GetCurrentToKFunction()
 
@@ -2356,50 +2362,50 @@ local GetUnitName = DetailsOctoCompat.GetUnitName
 
 				local DamageOnStar = RaidTargets [1]
 				if (DamageOnStar) then
-				    GameCooltip:AddLine (RAID_TARGET_1 .. ":", format_func (_, DamageOnStar))
-				    GameCooltip:AddIcon ("Interface\\TARGETINGFRAME\\UI-RaidTargetingIcon_1", 1, 1, _detalhes.tooltip.line_height, _detalhes.tooltip.line_height)
+				    DetailsOctoCooltip:AddLine (RAID_TARGET_1 .. ":", format_func (_, DamageOnStar))
+				    DetailsOctoCooltip:AddIcon ("Interface\\TARGETINGFRAME\\UI-RaidTargetingIcon_1", 1, 1, _detalhes.tooltip.line_height, _detalhes.tooltip.line_height)
 				    Details:AddTooltipBackgroundStatusbar()
 				end
 
 				local DamageOnCircle = RaidTargets [2]
 				if (DamageOnCircle) then
-				    GameCooltip:AddLine (RAID_TARGET_2 .. ":", format_func (_, DamageOnCircle))
-				    GameCooltip:AddIcon ("Interface\\TARGETINGFRAME\\UI-RaidTargetingIcon_2", 1, 1, _detalhes.tooltip.line_height, _detalhes.tooltip.line_height)
+				    DetailsOctoCooltip:AddLine (RAID_TARGET_2 .. ":", format_func (_, DamageOnCircle))
+				    DetailsOctoCooltip:AddIcon ("Interface\\TARGETINGFRAME\\UI-RaidTargetingIcon_2", 1, 1, _detalhes.tooltip.line_height, _detalhes.tooltip.line_height)
 				    Details:AddTooltipBackgroundStatusbar()
 				end
 
 				local DamageOnDiamond = RaidTargets [4]
 				if (DamageOnDiamond) then
-				    GameCooltip:AddLine (RAID_TARGET_3 .. ":", format_func (_, DamageOnDiamond))
-				    GameCooltip:AddIcon ("Interface\\TARGETINGFRAME\\UI-RaidTargetingIcon_3", 1, 1, _detalhes.tooltip.line_height, _detalhes.tooltip.line_height)
+				    DetailsOctoCooltip:AddLine (RAID_TARGET_3 .. ":", format_func (_, DamageOnDiamond))
+				    DetailsOctoCooltip:AddIcon ("Interface\\TARGETINGFRAME\\UI-RaidTargetingIcon_3", 1, 1, _detalhes.tooltip.line_height, _detalhes.tooltip.line_height)
 				    Details:AddTooltipBackgroundStatusbar()
 				end
 
 				local DamageOnTriangle = RaidTargets [8]
 				if (DamageOnTriangle) then
-				    GameCooltip:AddLine (RAID_TARGET_4 .. ":", format_func (_, DamageOnTriangle))
-				    GameCooltip:AddIcon ("Interface\\TARGETINGFRAME\\UI-RaidTargetingIcon_4", 1, 1, _detalhes.tooltip.line_height, _detalhes.tooltip.line_height)
+				    DetailsOctoCooltip:AddLine (RAID_TARGET_4 .. ":", format_func (_, DamageOnTriangle))
+				    DetailsOctoCooltip:AddIcon ("Interface\\TARGETINGFRAME\\UI-RaidTargetingIcon_4", 1, 1, _detalhes.tooltip.line_height, _detalhes.tooltip.line_height)
 				    Details:AddTooltipBackgroundStatusbar()
 				end
 
 				local DamageOnMoon = RaidTargets [16]
 				if (DamageOnMoon) then
-				    GameCooltip:AddLine (RAID_TARGET_5 .. ":", format_func (_, DamageOnMoon))
-				    GameCooltip:AddIcon ("Interface\\TARGETINGFRAME\\UI-RaidTargetingIcon_5", 1, 1, _detalhes.tooltip.line_height, _detalhes.tooltip.line_height)
+				    DetailsOctoCooltip:AddLine (RAID_TARGET_5 .. ":", format_func (_, DamageOnMoon))
+				    DetailsOctoCooltip:AddIcon ("Interface\\TARGETINGFRAME\\UI-RaidTargetingIcon_5", 1, 1, _detalhes.tooltip.line_height, _detalhes.tooltip.line_height)
 				    Details:AddTooltipBackgroundStatusbar()
 				end
 
 				local DamageOnSquare = RaidTargets [32]
 				if (DamageOnSquare) then
-				    GameCooltip:AddLine (RAID_TARGET_6 .. ":", format_func (_, DamageOnSquare))
-				    GameCooltip:AddIcon ("Interface\\TARGETINGFRAME\\UI-RaidTargetingIcon_6", 1, 1, _detalhes.tooltip.line_height, _detalhes.tooltip.line_height)
+				    DetailsOctoCooltip:AddLine (RAID_TARGET_6 .. ":", format_func (_, DamageOnSquare))
+				    DetailsOctoCooltip:AddIcon ("Interface\\TARGETINGFRAME\\UI-RaidTargetingIcon_6", 1, 1, _detalhes.tooltip.line_height, _detalhes.tooltip.line_height)
 				    Details:AddTooltipBackgroundStatusbar()
 				end
 
 				local DamageOnCross = RaidTargets [64]
 				if (DamageOnCross) then
-				    GameCooltip:AddLine (RAID_TARGET_7 .. ":", format_func (_, DamageOnCross))
-				    GameCooltip:AddIcon ("Interface\\TARGETINGFRAME\\UI-RaidTargetingIcon_7", 1, 1, _detalhes.tooltip.line_height, _detalhes.tooltip.line_height)
+				    DetailsOctoCooltip:AddLine (RAID_TARGET_7 .. ":", format_func (_, DamageOnCross))
+				    DetailsOctoCooltip:AddIcon ("Interface\\TARGETINGFRAME\\UI-RaidTargetingIcon_7", 1, 1, _detalhes.tooltip.line_height, _detalhes.tooltip.line_height)
 				    Details:AddTooltipBackgroundStatusbar()
 				end
 			]],
@@ -2492,7 +2498,7 @@ local GetUnitName = DetailsOctoCompat.GetUnitName
 				local actor, combat, instance = ...
 				
 				--get the cooltip object (we dont use the convencional GameTooltip here)
-				local GameCooltip = GameCooltip2
+				local DetailsOctoCooltip = DetailsOctoCooltip2
 				
 				--Cooltip code
 				--get the overall combat
@@ -2534,9 +2540,9 @@ local GetUnitName = DetailsOctoCompat.GetUnitName
 					if (total > 1) then
 						local spellName, _, spellIcon = _detalhes.GetSpellInfoC  (spellID)
 						
-						GameCooltip:AddLine (spellName, format_func (_, total))
+						DetailsOctoCooltip:AddLine (spellName, format_func (_, total))
 						Details:AddTooltipBackgroundStatusbar()
-						GameCooltip:AddIcon (spellIcon, 1, 1, _detalhes.tooltip.line_height, _detalhes.tooltip.line_height)
+						DetailsOctoCooltip:AddIcon (spellIcon, 1, 1, _detalhes.tooltip.line_height, _detalhes.tooltip.line_height)
 					end
 				end
 
@@ -2638,7 +2644,7 @@ local GetUnitName = DetailsOctoCompat.GetUnitName
 				local actor, Combat, instance = ...
 
 				--get the cooltip object (we dont use the convencional GameTooltip here)
-				local GameCooltip = GameCooltip
+				local DetailsOctoCooltip = DetailsOctoCooltip
 
 				--Cooltip code
 				--get the actor total damage absorbed
@@ -2653,7 +2659,7 @@ local GetUnitName = DetailsOctoCompat.GetUnitName
 				    end
 				end
 
-				GameCooltip:AddLine (actor:Name(), format_func (_, actor.totalabsorbed))
+				DetailsOctoCooltip:AddLine (actor:Name(), format_func (_, actor.totalabsorbed))
 				Details:AddTooltipBackgroundStatusbar()
 
 				for petIndex, petName in ipairs (actor.pets) do
@@ -2661,7 +2667,7 @@ local GetUnitName = DetailsOctoCompat.GetUnitName
 				    if (pet) then
 					totalAbsorb = totalAbsorb + pet.totalabsorbed
 					
-					GameCooltip:AddLine (petName, format_func (_, pet.totalabsorbed))
+					DetailsOctoCooltip:AddLine (petName, format_func (_, pet.totalabsorbed))
 					Details:AddTooltipBackgroundStatusbar()        
 					
 				    end

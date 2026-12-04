@@ -316,9 +316,9 @@ DF.TextEntryCounter = DF.TextEntryCounter or 1
 		end
 
 		if (capsule.have_tooltip) then 
-			GameCooltip2:Preset (2)
-			GameCooltip2:AddLine (capsule.have_tooltip)
-			GameCooltip2:ShowCooltip (textentry, "tooltip")
+			DetailsOctoCooltip2:Preset (2)
+			DetailsOctoCooltip2:AddLine (capsule.have_tooltip)
+			DetailsOctoCooltip2:ShowCooltip (textentry, "tooltip")
 		end
 		
 		textentry.mouse_over = true 
@@ -338,7 +338,7 @@ DF.TextEntryCounter = DF.TextEntryCounter or 1
 		end
 
 		if (textentry.MyObject.have_tooltip) then 
-			GameCooltip2:ShowMe (false)
+			DetailsOctoCooltip2:ShowMe (false)
 		end
 		
 		textentry.mouse_over = false 

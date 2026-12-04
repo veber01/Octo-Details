@@ -1,8 +1,8 @@
 -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 	local _detalhes = _G._detalhes
-	local Loc = LibStub ("AceLocale-3.0"):GetLocale ( "Details" )
-	local SharedMedia = LibStub:GetLibrary("LibSharedMedia-3.0")
+	local Loc = DetailsOctoLibStub ("AceLocale-3.0"):GetLocale ( "Details" )
+	local SharedMedia = DetailsOctoLibStub:GetLibrary("LibSharedMedia-3.0")
 	local _
 	
 -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -176,8 +176,8 @@ end
 					next_check = next_check - elapsed
 					
 					if (next_check < 0) then
-						if (not GameCooltipFrame1:IsMouseOver() and not button:IsMouseOver()) then
-							GameCooltip2:Hide()
+						if (not DetailsOctoCooltipFrame1:IsMouseOver() and not button:IsMouseOver()) then
+							DetailsOctoCooltip2:Hide()
 							button:SetScript ("OnUpdate", nil)
 							return
 						end
@@ -186,14 +186,14 @@ end
 				end)
 				
 				--disable the hider menu if the cooltip is required in another place
-				hooksecurefunc (GameCooltip2, "ShowCooltip", function()
+				hooksecurefunc (DetailsOctoCooltip2, "ShowCooltip", function()
 					button:SetScript ("OnUpdate", nil)
 				end)
 				
 				return
 			end
 		
-			GameCooltip:Hide()
+			DetailsOctoCooltip:Hide()
 			local plugin_object = _detalhes:GetPlugin (button.__name)
 			
 			local f = DetailsPluginDescPanel

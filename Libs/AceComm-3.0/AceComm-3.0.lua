@@ -18,12 +18,12 @@ TODO: Time out old data rotting around from dead senders? Not a HUGE deal since 
 
 ]]
 
-local CallbackHandler = LibStub("CallbackHandler-1.0")
-local CTL = DetailsOctoCompat.ChatThrottleLib or ChatThrottleLib
+local CallbackHandler = DetailsOctoLibStub("CallbackHandler-1.0")
+local CTL = DetailsOctoCompat.ChatThrottleLib
 if not CTL or type(CTL.SendAddonMessage) ~= "function" then return end
 
 local MAJOR, MINOR = "AceComm-3.0", 12.01
-local AceComm,oldminor = LibStub:NewLibrary(MAJOR, MINOR)
+local AceComm,oldminor = DetailsOctoLibStub:NewLibrary(MAJOR, MINOR)
 
 if not AceComm then return end
 
@@ -38,7 +38,7 @@ local error, assert = error, assert
 
 -- Global vars/functions that we don't upvalue since they might get hooked, or upgraded
 -- List them here for Mikk's FindGlobals script
--- GLOBALS: LibStub, DEFAULT_CHAT_FRAME, geterrorhandler, RegisterAddonMessagePrefix
+-- GLOBALS: DetailsOctoLibStub, DEFAULT_CHAT_FRAME, geterrorhandler, RegisterAddonMessagePrefix
 
 AceComm.embeds = AceComm.embeds or {}
 
@@ -273,7 +273,7 @@ local function OnEvent(self, event, prefix, message, distribution, sender)
 	end
 end
 
-AceComm.frame = AceComm.frame or CreateFrame("Frame", "AceComm30Frame")
+AceComm.frame = AceComm.frame or CreateFrame("Frame", "DetailsOctoAceComm30Frame")
 AceComm.frame:SetScript("OnEvent", OnEvent)
 AceComm.frame:UnregisterAllEvents()
 AceComm.frame:RegisterEvent("CHAT_MSG_ADDON")

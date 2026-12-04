@@ -7,19 +7,19 @@
 local major, minor = "NickTag-1.0", 11.01
 local wireVersion = 11
 local namesByGuid = {}
-local NickTag, oldminor = LibStub:NewLibrary (major, minor)
+local NickTag, oldminor = DetailsOctoLibStub:NewLibrary (major, minor)
 
 if (not NickTag) then 
 	return 
 end
 
 --> fix for old nicktag version
-if (_G.NickTag) then
-	if (_G.NickTag.OnEvent) then
-		if _G.NickTag.UnregisterComm then
-			_G.NickTag:UnregisterComm ("NickTag")
+if (_G.DetailsOctoNickTag) then
+	if (_G.DetailsOctoNickTag.OnEvent) then
+		if _G.DetailsOctoNickTag.UnregisterComm then
+			_G.DetailsOctoNickTag:UnregisterComm ("NickTag")
 		end
-		_G.NickTag.OnEvent = nil
+		_G.DetailsOctoNickTag.OnEvent = nil
 	end
 end
 
@@ -37,23 +37,23 @@ end
 	local CONST_COMM_FULLPERSONA = 1
 	
 	local media = [[Interface\AddOns\Details\images\]]
-	NICKTAG_DEFAULT_AVATAR = [[Interface\Icons\INV_Misc_QuestionMark]]
-	NICKTAG_DEFAULT_BACKGROUND = media .. "bar_background2.tga"
-	NICKTAG_DEFAULT_BACKGROUND_CORDS = {0, 1, 0, 1}
+	DetailsOctoNICKTAG_DEFAULT_AVATAR = [[Interface\Icons\INV_Misc_QuestionMark]]
+	DetailsOctoNICKTAG_DEFAULT_BACKGROUND = media .. "bar_background2.tga"
+	DetailsOctoNICKTAG_DEFAULT_BACKGROUND_CORDS = {0, 1, 0, 1}
 	
 ------------------------------------------------------------------------------------------------------------------------------------------------------
 --> library stuff
 
-	_G.NickTag = NickTag --> nicktag object over global container
+	_G.DetailsOctoNickTag = NickTag --> nicktag object over global container
 
 	local pool = {default = true} --> pointer to the cache pool and the default pool if no cache
 	NickTag.debug = false
 
-	local aceComm = LibStub:GetLibrary("AceComm-3.0", true)
+	local aceComm = DetailsOctoLibStub:GetLibrary("AceComm-3.0", true)
 	if aceComm then aceComm:Embed(NickTag) end
-	LibStub:GetLibrary ("AceSerializer-3.0"):Embed (NickTag)
-	LibStub:GetLibrary ("AceTimer-3.0"):Embed (NickTag)
-	local CallbackHandler = LibStub:GetLibrary ("CallbackHandler-1.0")
+	DetailsOctoLibStub:GetLibrary ("AceSerializer-3.0"):Embed (NickTag)
+	DetailsOctoLibStub:GetLibrary ("AceTimer-3.0"):Embed (NickTag)
+	local CallbackHandler = DetailsOctoLibStub:GetLibrary ("CallbackHandler-1.0")
 	NickTag.callbacks = NickTag.callbacks or CallbackHandler:New (NickTag)
 	
 	NickTag.embeds = NickTag.embeds or {}
@@ -82,7 +82,7 @@ end
 		end
 	end
 	
-	local enUS = LibStub("AceLocale-3.0"):NewLocale ("NickTag-1.0", "enUS", true)
+	local enUS = DetailsOctoLibStub("AceLocale-3.0"):NewLocale ("NickTag-1.0", "enUS", true)
 	if (enUS) then
 		enUS ["STRING_ERROR_1"] = "Your nickname is too long, max of 12 characters is allowed."
 		enUS ["STRING_ERROR_2"] = "Only letters and two spaces are allowed."
@@ -91,7 +91,7 @@ end
 		enUS ["STRING_INVALID_NAME"] = "Invalid Name"
 	end
 	
-	local ptBR = LibStub("AceLocale-3.0"):NewLocale ("NickTag-1.0", "ptBR")
+	local ptBR = DetailsOctoLibStub("AceLocale-3.0"):NewLocale ("NickTag-1.0", "ptBR")
 	if (ptBR) then
 		ptBR ["STRING_ERROR_1"] = "Seu apelido esta muito longo, o maximo permitido sao 12 caracteres."
 		ptBR ["STRING_ERROR_2"] = "Apenas letras, numeros e espacos sao permitidos no apelido."
@@ -101,7 +101,7 @@ end
 	end
 	
 	NickTag.background_pool = {
-		{NICKTAG_DEFAULT_BACKGROUND, "Default", {0, 1, 0, 1}},
+		{DetailsOctoNICKTAG_DEFAULT_BACKGROUND, "Default", {0, 1, 0, 1}},
 		{media .. "bar_flat.tga", "Flat", {0, 1, 0, 1}},
 		{media .. "bar_serenity.tga", "Serenity", {0, 1, 0, 1}},
 		{media .. "bar_skyline.tga", "Skyline", {0, 1, 0, 1}},
@@ -109,7 +109,7 @@ end
 	}
 
 	NickTag.avatar_pool = {
-		{NICKTAG_DEFAULT_AVATAR, "Default"},
+		{DetailsOctoNICKTAG_DEFAULT_AVATAR, "Default"},
 		{[[Interface\Icons\Ability_Hunter_AimedShot]], "Hunter"},
 		{[[Interface\Icons\Ability_Warrior_BattleShout]], "Warrior"},
 		{[[Interface\Icons\Spell_Holy_HolyBolt]], "Paladin"},
@@ -291,7 +291,7 @@ end
 		--> as nicktag only work internally in the guild, we think that is not necessary a work filter to avoid people using bad language.
 		
 		if (type (name) ~= "string") then
-			return false, LibStub ("AceLocale-3.0"):GetLocale ("NickTag-1.0")["STRING_ERROR_4"] --> error 4 = name isn't a valid string
+			return false, DetailsOctoLibStub ("AceLocale-3.0"):GetLocale ("NickTag-1.0")["STRING_ERROR_4"] --> error 4 = name isn't a valid string
 		end
 		
 		name = trim (name)
@@ -299,7 +299,7 @@ end
 		--> limit nickname to 12 characters, same as wow.
 		local len = string.len (name)
 		if (len > 12) then
-			return false, LibStub ("AceLocale-3.0"):GetLocale ("NickTag-1.0")["STRING_ERROR_1"] --> error 1 = nickname is too long, max of 12 characters.
+			return false, DetailsOctoLibStub ("AceLocale-3.0"):GetLocale ("NickTag-1.0")["STRING_ERROR_1"] --> error 1 = nickname is too long, max of 12 characters.
 		end
 		
 		--> check if contain any non allowed characters, by now only accpet letters, numbers and spaces.
@@ -307,7 +307,7 @@ end
 		--> tested over lua 5.2 and this capture was okey with accents, not sure why inside wow this doesn't work.
 		local notallow = string.find (name, "[^a-zA-Z�������%s]")
 		if (notallow) then
-			return false, LibStub ("AceLocale-3.0"):GetLocale ("NickTag-1.0")["STRING_ERROR_2"] --> error 2 = nickname only support letters, numbers and spaces.
+			return false, DetailsOctoLibStub ("AceLocale-3.0"):GetLocale ("NickTag-1.0")["STRING_ERROR_2"] --> error 2 = nickname only support letters, numbers and spaces.
 		end
 		
 		--> check if there is sequencial repeated characters, like "Jasooon" were repeats 3 times the "o" character.
@@ -319,7 +319,7 @@ end
 			have_repeated = true
 		end
 		if (have_repeated) then
-			return false, LibStub ("AceLocale-3.0"):GetLocale ("NickTag-1.0")["STRING_ERROR_3"] --> error 3 = cant use the same letter three times consecutively, 2 spaces consecutively or 3 or more spaces.
+			return false, DetailsOctoLibStub ("AceLocale-3.0"):GetLocale ("NickTag-1.0")["STRING_ERROR_3"] --> error 3 = cant use the same letter three times consecutively, 2 spaces consecutively or 3 or more spaces.
 		end
 		
 		return true
@@ -503,7 +503,7 @@ end
 		end
 		local path = _table[CONST_INDEX_AVATAR_PATH]
 		if type(path) == "string" and path:find([[Interface\EncounterJournal\]], 1, true) then
-			return default or NICKTAG_DEFAULT_AVATAR, {0, 1, 0, 1}
+			return default or DetailsOctoNICKTAG_DEFAULT_AVATAR, {0, 1, 0, 1}
 		end
 		return path or default or "", _table[CONST_INDEX_AVATAR_TEXCOORD] or {0, 1, 0, 1}
 	end
@@ -519,7 +519,7 @@ end
 		end
 		local path = _table[CONST_INDEX_BACKGROUND_PATH]
 		if type(path) == "string" and path:find([[Interface\PetBattles\]], 1, true) then
-			return default_path or NICKTAG_DEFAULT_BACKGROUND, default_texcoord or NICKTAG_DEFAULT_BACKGROUND_CORDS, _table[CONST_INDEX_BACKGROUND_COLOR] or default_color
+			return default_path or DetailsOctoNICKTAG_DEFAULT_BACKGROUND, default_texcoord or DetailsOctoNICKTAG_DEFAULT_BACKGROUND_CORDS, _table[CONST_INDEX_BACKGROUND_COLOR] or default_color
 		end
 		return path or default_path, _table[CONST_INDEX_BACKGROUND_TEXCOORD] or default_texcoord, _table[CONST_INDEX_BACKGROUND_COLOR] or default_color
 	end
@@ -592,7 +592,7 @@ end
 	
 	--> choose avatar window
 do
-	local avatar_pick_frame = CreateFrame ("frame", "AvatarPickFrame", UIParent)
+	local avatar_pick_frame = CreateFrame ("frame", "DetailsOctoAvatarPickFrame", UIParent)
 	avatar_pick_frame:SetFrameStrata ("DIALOG")
 	avatar_pick_frame:SetBackdrop ({bgFile = [[Interface\FrameGeneral\UI-Background-Marble]], edgeFile = [[Interface\DialogFrame\UI-DialogBox-Border]], tile = true, tileSize = 256, edgeSize = 32,	insets = {left = 11, right = 12, top = 12, bottom = 11}})
 	avatar_pick_frame:SetBackdropColor (.3, .3, .3, .9)
@@ -606,19 +606,19 @@ do
 	
 	avatar_pick_frame:SetPoint ("center", UIParent, "center", 200, 0)
 	---
-		local avatar_texture = avatar_pick_frame:CreateTexture ("AvatarPickFrameAvatarPreview", "overlay")
+		local avatar_texture = avatar_pick_frame:CreateTexture ("DetailsOctoAvatarPickFrameAvatarPreview", "overlay")
 		avatar_texture:SetPoint ("topleft", avatar_pick_frame, "topleft", 18, -16)
 		avatar_texture:SetSize(24, 24)
-		avatar_texture:SetTexture (NICKTAG_DEFAULT_AVATAR)
+		avatar_texture:SetTexture (DetailsOctoNICKTAG_DEFAULT_AVATAR)
 		--
-		local background_texture = avatar_pick_frame:CreateTexture ("AvatarPickFrameBackgroundPreview", "artwork")
+		local background_texture = avatar_pick_frame:CreateTexture ("DetailsOctoAvatarPickFrameBackgroundPreview", "artwork")
 		background_texture:SetPoint ("topleft", avatar_pick_frame, "topleft", 14, -12)
 		background_texture:SetWidth (264)
 		background_texture:SetHeight (32)
 		background_texture:SetTexture (NickTag.background_pool[1][1])
 		background_texture:SetTexCoord (unpack (NickTag.background_pool[1][3]))
 		--
-		local name = avatar_pick_frame:CreateFontString ("AvatarPickFrameName", "overlay", "GameFontHighlight")
+		local name = avatar_pick_frame:CreateFontString ("DetailsOctoAvatarPickFrameName", "overlay", "GameFontHighlight")
 		name:SetPoint ("left", avatar_texture, "right", 8, 0)
 		name:SetText (UnitName ("player"))
 	---
@@ -628,12 +628,12 @@ do
 		if not button or not button.IconID then return end
 		if (button.isAvatar) then
 			local avatar = NickTag.avatar_pool [button.IconID]
-			_G.AvatarPickFrameAvatarPreview:SetTexture ( avatar [1] )
+			_G.DetailsOctoAvatarPickFrameAvatarPreview:SetTexture ( avatar [1] )
 			avatar_pick_frame.selected_avatar = avatar [1]
 		elseif (button.isBackground) then
 			local background = NickTag.background_pool [button.IconID]
-			_G.AvatarPickFrameBackgroundPreview:SetTexture ( background [1] )
-			_G.AvatarPickFrameBackgroundPreview:SetTexCoord (unpack (background [3]))
+			_G.DetailsOctoAvatarPickFrameBackgroundPreview:SetTexture ( background [1] )
+			_G.DetailsOctoAvatarPickFrameBackgroundPreview:SetTexCoord (unpack (background [3]))
 			avatar_pick_frame.selected_background = background [1]
 			avatar_pick_frame.selected_texcoord = background [3]
 		end
@@ -647,7 +647,7 @@ do
 		avatar_pick_frame.selected_color[3] = b
 	end
 	
-	local okey = CreateFrame ("button", "AvatarPickFrameAccept", avatar_pick_frame, "OptionsButtonTemplate")
+	local okey = CreateFrame ("button", "DetailsOctoAvatarPickFrameAccept", avatar_pick_frame, "OptionsButtonTemplate")
 	okey:SetPoint ("bottomright", avatar_pick_frame, "bottomright", -14, 12)
 	okey:SetSize(84, 22)
 	okey:SetText ("Accept")
@@ -658,7 +658,7 @@ do
 			avatar_pick_frame.callback (avatar_pick_frame.selected_avatar, {0, 1, 0, 1}, avatar_pick_frame.selected_background, avatar_pick_frame.selected_texcoord, avatar_pick_frame.selected_color)
 		end
 	end)
-	local change_color = CreateFrame ("button", "AvatarPickFrameColor", avatar_pick_frame, "OptionsButtonTemplate")
+	local change_color = CreateFrame ("button", "DetailsOctoAvatarPickFrameColor", avatar_pick_frame, "OptionsButtonTemplate")
 	change_color:SetPoint ("bottomright", avatar_pick_frame, "bottomright", -104, 12)
 	change_color:SetSize(84, 22)
 	change_color:SetText ("Color")
@@ -668,13 +668,13 @@ do
 		ColorPickerFrame.func = selectedColor
 		ColorPickerFrame.hasOpacity = false
 		ColorPickerFrame:SetParent (avatar_pick_frame)
-		ColorPickerFrame:SetColorRGB (_G.AvatarPickFrameBackgroundPreview:GetVertexColor())
+		ColorPickerFrame:SetColorRGB (_G.DetailsOctoAvatarPickFrameBackgroundPreview:GetVertexColor())
 		ColorPickerFrame:ClearAllPoints()
 		ColorPickerFrame:SetPoint ("left", avatar_pick_frame, "right", 0, -10)
 		ColorPickerFrame:Show()
 	end)
 	
-	local reset = CreateFrame("Button", "AvatarPickFrameReset", avatar_pick_frame, "OptionsButtonTemplate")
+	local reset = CreateFrame("Button", "DetailsOctoAvatarPickFrameReset", avatar_pick_frame, "OptionsButtonTemplate")
 	reset:SetSize(84, 22)
 	reset:SetPoint("BOTTOMLEFT", avatar_pick_frame, "BOTTOMLEFT", 14, 12)
 	reset:SetText("Reset")
@@ -682,7 +682,7 @@ do
 		avatar_pick_frame:SetAvatar(1)
 		avatar_texture:SetTexCoord(0, 1, 0, 1)
 		avatar_pick_frame:SetBackground(1)
-		avatar_pick_frame.selected_texcoord = NICKTAG_DEFAULT_BACKGROUND_CORDS
+		avatar_pick_frame.selected_texcoord = DetailsOctoNICKTAG_DEFAULT_BACKGROUND_CORDS
 		avatar_pick_frame:SetColor(1, 1, 1)
 	end)
 
@@ -715,7 +715,7 @@ do
 			n = 1
 		end
 		local avatar = NickTag.avatar_pool [n]
-		_G.AvatarPickFrameAvatarPreview:SetTexture ( avatar [1] )
+		_G.DetailsOctoAvatarPickFrameAvatarPreview:SetTexture ( avatar [1] )
 		avatar_pick_frame.selected_avatar = avatar [1]
 	end
 	function avatar_pick_frame:SetBackground (n)
@@ -726,9 +726,9 @@ do
 			n = 1
 		end
 		local background = NickTag.background_pool [n]
-		_G.AvatarPickFrameBackgroundPreview:SetTexture ( background [1] )
-		_G.AvatarPickFrameBackgroundPreview:SetTexCoord (unpack (background [3]))
-		_G.AvatarPickFrameBackgroundPreview:SetVertexColor (unpack (avatar_pick_frame.selected_color))
+		_G.DetailsOctoAvatarPickFrameBackgroundPreview:SetTexture ( background [1] )
+		_G.DetailsOctoAvatarPickFrameBackgroundPreview:SetTexCoord (unpack (background [3]))
+		_G.DetailsOctoAvatarPickFrameBackgroundPreview:SetVertexColor (unpack (avatar_pick_frame.selected_color))
 		avatar_pick_frame.selected_background = background [1]
 	end
 	function avatar_pick_frame:SetColor (r, g, b)
@@ -741,7 +741,7 @@ do
 		if (type (b) ~= "number" or b > 1) then
 			b = 1
 		end
-		_G.AvatarPickFrameBackgroundPreview:SetVertexColor (r, g, b)
+		_G.DetailsOctoAvatarPickFrameBackgroundPreview:SetVertexColor (r, g, b)
 		avatar_pick_frame.selected_color[1] = r
 		avatar_pick_frame.selected_color[2] = g
 		avatar_pick_frame.selected_color[3] = b
@@ -749,8 +749,8 @@ do
 	
 	avatar_pick_frame:SetScript("OnShow", function()
 		local player = UnitName("player")
-		local avatar, avatarCoords = NickTag:GetNicknameAvatar(player, NICKTAG_DEFAULT_AVATAR, true)
-		local background, coords, color = NickTag:GetNicknameBackground(player, NICKTAG_DEFAULT_BACKGROUND, NICKTAG_DEFAULT_BACKGROUND_CORDS, {1, 1, 1}, true)
+		local avatar, avatarCoords = NickTag:GetNicknameAvatar(player, DetailsOctoNICKTAG_DEFAULT_AVATAR, true)
+		local background, coords, color = NickTag:GetNicknameBackground(player, DetailsOctoNICKTAG_DEFAULT_BACKGROUND, DetailsOctoNICKTAG_DEFAULT_BACKGROUND_CORDS, {1, 1, 1}, true)
 		name:SetText(NickTag:GetNickname(player, player, true))
 		avatar_texture:SetTexture(avatar)
 		avatar_texture:SetTexCoord(unpack(avatarCoords))

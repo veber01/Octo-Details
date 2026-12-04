@@ -3,7 +3,7 @@
 local _detalhes = 		_G._detalhes
 
 function _detalhes:WipeConfig()
-	local Loc = LibStub ("AceLocale-3.0"):GetLocale ( "Details" )
+	local Loc = DetailsOctoLibStub ("AceLocale-3.0"):GetLocale ( "Details" )
 	
 	local b = CreateFrame ("button", "DetailsResetConfigButton", UIParent, "OptionsButtonTemplate")
 	tinsert (UISpecialFrames, "DetailsResetConfigButton")

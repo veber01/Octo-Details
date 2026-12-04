@@ -7,18 +7,18 @@
 
 local DBICON10 = "LibDBIcon-1.0"
 local DBICON10_MINOR = 43 -- Bump on changes
-if not LibStub then error(DBICON10 .. " requires LibStub.") end
-local ldb = LibStub("LibDataBroker-1.1", true)
+if not DetailsOctoLibStub then error(DBICON10 .. " requires DetailsOctoLibStub.") end
+local ldb = DetailsOctoLibStub("LibDataBroker-1.1", true)
 if not ldb then error(DBICON10 .. " requires LibDataBroker-1.1.") end
-local lib = LibStub:NewLibrary(DBICON10, DBICON10_MINOR)
+local lib = DetailsOctoLibStub:NewLibrary(DBICON10, DBICON10_MINOR)
 if not lib then return end
 
 lib.objects = lib.objects or {}
 lib.callbackRegistered = lib.callbackRegistered or nil
-lib.callbacks = lib.callbacks or LibStub("CallbackHandler-1.0"):New(lib)
+lib.callbacks = lib.callbacks or DetailsOctoLibStub("CallbackHandler-1.0"):New(lib)
 lib.notCreated = lib.notCreated or {}
 lib.radius = lib.radius or 5
-lib.tooltip = lib.tooltip or CreateFrame("GameTooltip", "LibDBIconTooltip", UIParent, "GameTooltipTemplate")
+lib.tooltip = lib.tooltip or CreateFrame("GameTooltip", "DetailsOctoLibDBIconTooltip", UIParent, "GameTooltipTemplate")
 local next, Minimap = next, Minimap
 local isDraggingButton = false
 
@@ -214,7 +214,7 @@ local function updateCoord(self)
 end
 
 local function createButton(name, object, db)
-	local button = CreateFrame("Button", "LibDBIcon10_"..name, Minimap)
+	local button = CreateFrame("Button", "DetailsOctoLibDBIcon10_"..name, Minimap)
 	button.dataObject = object
 	button.db = db
 	button:SetFrameStrata("MEDIUM")

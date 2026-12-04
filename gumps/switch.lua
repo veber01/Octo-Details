@@ -1,5 +1,5 @@
 local _detalhes = 		_G._detalhes
-local AceLocale = LibStub ("AceLocale-3.0")
+local AceLocale = DetailsOctoLibStub ("AceLocale-3.0")
 local Loc = AceLocale:GetLocale ( "Details" )
 
 local gump = 			_detalhes.gump
@@ -124,17 +124,17 @@ do
 	
 	window_color:SetHook ("OnEnter", function()
 		window_color_texture:SetAlpha (1)
-		GameCooltip:Reset()
+		DetailsOctoCooltip:Reset()
 		_detalhes:CooltipPreset (1)
-		GameCooltip:SetBackdrop (1, _detalhes.tooltip_backdrop, backgroundColor, _detalhes.tooltip_border_color)
-		GameCooltip:AddLine (Loc ["STRING_OPTIONS_INSTANCE_COLOR"])
-		GameCooltip:SetOwner (window_color.widget)
-		GameCooltip:SetType ("tooltip")
-		GameCooltip:Show()
+		DetailsOctoCooltip:SetBackdrop (1, _detalhes.tooltip_backdrop, backgroundColor, _detalhes.tooltip_border_color)
+		DetailsOctoCooltip:AddLine (Loc ["STRING_OPTIONS_INSTANCE_COLOR"])
+		DetailsOctoCooltip:SetOwner (window_color.widget)
+		DetailsOctoCooltip:SetType ("tooltip")
+		DetailsOctoCooltip:Show()
 	end)
 	window_color:SetHook ("OnLeave", function()
 		window_color_texture:SetAlpha (0.55)
-		GameCooltip:Hide()
+		DetailsOctoCooltip:Hide()
 	end)
 	
 ---------------------------------------------------------------------------------------------------------------------------
@@ -234,7 +234,7 @@ do
 		end
 		all_switch.instance = self
 		GameTooltip:Hide()
-		GameCooltip:Hide()
+		DetailsOctoCooltip:Hide()
 		all_switch:ClearAllPoints()
 		all_switch:SetPoint ("bottom", self.baseframe.UPFrame, "top", 4)
 		
@@ -480,17 +480,17 @@ do
 	
 	options_button:SetHook ("OnEnter", function()
 		options_button_texture:SetAlpha (1)
-		GameCooltip:Reset()
+		DetailsOctoCooltip:Reset()
 		_detalhes:CooltipPreset (1)
-		GameCooltip:SetBackdrop (1, _detalhes.tooltip_backdrop, backgroundColor, _detalhes.tooltip_border_color)
-		GameCooltip:AddLine (Loc ["STRING_INTERFACE_OPENOPTIONS"])
-		GameCooltip:SetOwner (window_color.widget)
-		GameCooltip:SetType ("tooltip")
-		GameCooltip:Show()
+		DetailsOctoCooltip:SetBackdrop (1, _detalhes.tooltip_backdrop, backgroundColor, _detalhes.tooltip_border_color)
+		DetailsOctoCooltip:AddLine (Loc ["STRING_INTERFACE_OPENOPTIONS"])
+		DetailsOctoCooltip:SetOwner (window_color.widget)
+		DetailsOctoCooltip:SetType ("tooltip")
+		DetailsOctoCooltip:Show()
 	end)
 	options_button:SetHook ("OnLeave", function()
 		options_button_texture:SetAlpha (0.55)
-		GameCooltip:Hide()
+		DetailsOctoCooltip:Hide()
 	end)
 	
 ---------------------------------------------------------------------------------------------------------------------------
@@ -508,17 +508,17 @@ do
 	
 	forge_button:SetHook ("OnEnter", function()
 		forge_button_texture:SetAlpha (1)
-		GameCooltip:Reset()
+		DetailsOctoCooltip:Reset()
 		_detalhes:CooltipPreset (1)
-		GameCooltip:SetBackdrop (1, _detalhes.tooltip_backdrop, backgroundColor, _detalhes.tooltip_border_color)
-		GameCooltip:AddLine ("Open Forge")
-		GameCooltip:SetOwner (window_color.widget)
-		GameCooltip:SetType ("tooltip")
-		GameCooltip:Show()
+		DetailsOctoCooltip:SetBackdrop (1, _detalhes.tooltip_backdrop, backgroundColor, _detalhes.tooltip_border_color)
+		DetailsOctoCooltip:AddLine ("Open Forge")
+		DetailsOctoCooltip:SetOwner (window_color.widget)
+		DetailsOctoCooltip:SetType ("tooltip")
+		DetailsOctoCooltip:Show()
 	end)
 	forge_button:SetHook ("OnLeave", function()
 		forge_button_texture:SetAlpha (0.55)
-		GameCooltip:Hide()
+		DetailsOctoCooltip:Hide()
 	end)
 	
 ---------------------------------------------------------------------------------------------------------------------------
@@ -551,7 +551,7 @@ do
 		
 		--_detalhes.switch.frame.HideAnimation:Play()
 		
-		GameCooltip:Hide()
+		DetailsOctoCooltip:Hide()
 		_detalhes.switch.frame:SetBackdropColor (0, 0, 0, .7)
 		_detalhes.switch.current_instancia:StatusBarAlert (nil)
 		_detalhes.switch.current_instancia = nil
@@ -972,7 +972,7 @@ function _detalhes.switch:Config (_, _, atributo, sub_atributo)
 	end
 	
 	_detalhes.switch.editing_bookmark = nil
-	GameCooltip:Hide()
+	DetailsOctoCooltip:Hide()
 	_detalhes.switch:Update()
 end
 
@@ -1011,20 +1011,20 @@ function _detalhes:FastSwitch (button, bookmark, bookmark_number, select_new)
 	
 		--> monta o menu para escolher qual atributo colocar ~select
 	
-		GameCooltip:Reset()
-		GameCooltip:SetType (3)
-		GameCooltip:SetFixedParameter (_detalhes.switch.current_instancia)
+		DetailsOctoCooltip:Reset()
+		DetailsOctoCooltip:SetType (3)
+		DetailsOctoCooltip:SetFixedParameter (_detalhes.switch.current_instancia)
 
-		GameCooltip:SetOwner (button)
+		DetailsOctoCooltip:SetOwner (button)
 		
 		_detalhes.switch.editing_bookmark = bookmark_number
 		
 		_detalhes:MontaAtributosOption (_detalhes.switch.current_instancia, _detalhes.switch.Config)
 		
 			--> build raid plugins list
-			GameCooltip:AddLine (Loc ["STRING_MODE_RAID"])
-			GameCooltip:AddMenu (1, function() end, 4, true)
-			GameCooltip:AddIcon ([[Interface\AddOns\Details\images\modo_icones]], 1, 1, 20, 20, 32/256*3, 32/256*4, 0, 1)
+			DetailsOctoCooltip:AddLine (Loc ["STRING_MODE_RAID"])
+			DetailsOctoCooltip:AddMenu (1, function() end, 4, true)
+			DetailsOctoCooltip:AddIcon ([[Interface\AddOns\Details\images\modo_icones]], 1, 1, 20, 20, 32/256*3, 32/256*4, 0, 1)
 			
 			local available_plugins = _detalhes.RaidTables:GetAvailablePlugins()
 
@@ -1033,39 +1033,39 @@ function _detalhes:FastSwitch (button, bookmark, bookmark_number, select_new)
 				
 				for index, ptable in ipairs (available_plugins) do
 					if (ptable [3].__enabled) then
-						GameCooltip:AddMenu (2, _detalhes.switch.Config, _detalhes.switch.current_instancia, ptable [4], true, ptable [1], ptable [2], true) --PluginName, PluginIcon, PluginObject, PluginAbsoluteName
+						DetailsOctoCooltip:AddMenu (2, _detalhes.switch.Config, _detalhes.switch.current_instancia, ptable [4], true, ptable [1], ptable [2], true) --PluginName, PluginIcon, PluginObject, PluginAbsoluteName
 						amt = amt + 1
 					end
 				end
 				
-				GameCooltip:SetWallpaper (2, _detalhes.tooltip.menus_bg_texture, _detalhes.tooltip.menus_bg_coords, _detalhes.tooltip.menus_bg_color, true)
+				DetailsOctoCooltip:SetWallpaper (2, _detalhes.tooltip.menus_bg_texture, _detalhes.tooltip.menus_bg_coords, _detalhes.tooltip.menus_bg_color, true)
 				
 				if (amt <= 3) then
-					GameCooltip:SetOption ("SubFollowButton", true)
+					DetailsOctoCooltip:SetOption ("SubFollowButton", true)
 				end
 			end
 
 			--> build self plugins list
-			GameCooltip:AddLine (Loc ["STRING_MODE_SELF"])
-			GameCooltip:AddMenu (1, function() end, 1, true)
-			GameCooltip:AddIcon ([[Interface\AddOns\Details\images\modo_icones]], 1, 1, 20, 20, 0, 32/256, 0, 1)
+			DetailsOctoCooltip:AddLine (Loc ["STRING_MODE_SELF"])
+			DetailsOctoCooltip:AddMenu (1, function() end, 1, true)
+			DetailsOctoCooltip:AddIcon ([[Interface\AddOns\Details\images\modo_icones]], 1, 1, 20, 20, 0, 32/256, 0, 1)
 
 			if (#_detalhes.SoloTables.Menu > 0) then
 				for index, ptable in ipairs (_detalhes.SoloTables.Menu) do 
 					if (ptable [3].__enabled) then
-						GameCooltip:AddMenu (2, _detalhes.switch.Config, _detalhes.switch.current_instancia, ptable [4], true, ptable [1], ptable [2], true)
+						DetailsOctoCooltip:AddMenu (2, _detalhes.switch.Config, _detalhes.switch.current_instancia, ptable [4], true, ptable [1], ptable [2], true)
 					end
 				end
-				GameCooltip:SetWallpaper (2, _detalhes.tooltip.menus_bg_texture, _detalhes.tooltip.menus_bg_coords, _detalhes.tooltip.menus_bg_color, true)
+				DetailsOctoCooltip:SetWallpaper (2, _detalhes.tooltip.menus_bg_texture, _detalhes.tooltip.menus_bg_coords, _detalhes.tooltip.menus_bg_color, true)
 			end
 		
-		GameCooltip:SetColor (1, {.1, .1, .1, .3})
-		GameCooltip:SetColor (2, {.1, .1, .1, .3})
-		GameCooltip:SetOption ("HeightAnchorMod", -7)
-		GameCooltip:SetOption ("TextSize", _detalhes.font_sizes.menus)
-		GameCooltip:SetBackdrop (1, _detalhes.tooltip_backdrop, nil, _detalhes.tooltip_border_color)
-		GameCooltip:SetBackdrop (2, _detalhes.tooltip_backdrop, nil, _detalhes.tooltip_border_color)
-		return GameCooltip:ShowCooltip()
+		DetailsOctoCooltip:SetColor (1, {.1, .1, .1, .3})
+		DetailsOctoCooltip:SetColor (2, {.1, .1, .1, .3})
+		DetailsOctoCooltip:SetOption ("HeightAnchorMod", -7)
+		DetailsOctoCooltip:SetOption ("TextSize", _detalhes.font_sizes.menus)
+		DetailsOctoCooltip:SetBackdrop (1, _detalhes.tooltip_backdrop, nil, _detalhes.tooltip_border_color)
+		DetailsOctoCooltip:SetBackdrop (2, _detalhes.tooltip_backdrop, nil, _detalhes.tooltip_border_color)
+		return DetailsOctoCooltip:ShowCooltip()
 	end
 
 	if (IsShiftKeyDown()) then
@@ -1407,25 +1407,25 @@ end
 
 local onenter = function (self)
 	if (not _detalhes.switch.table [self.id].atributo) then
-		GameCooltip:Reset()
+		DetailsOctoCooltip:Reset()
 		_detalhes:CooltipPreset (1)
-		GameCooltip:AddLine ("add bookmark")
-		GameCooltip:AddIcon ([[Interface\Glues\CharacterSelect\Glues-AddOn-Icons]], 1, 1, 16, 16, 0.75, 1, 0, 1, {0, 1, 0})
+		DetailsOctoCooltip:AddLine ("add bookmark")
+		DetailsOctoCooltip:AddIcon ([[Interface\Glues\CharacterSelect\Glues-AddOn-Icons]], 1, 1, 16, 16, 0.75, 1, 0, 1, {0, 1, 0})
 
-		GameCooltip:SetOwner (self)
-		GameCooltip:SetType ("tooltip")
+		DetailsOctoCooltip:SetOwner (self)
+		DetailsOctoCooltip:SetType ("tooltip")
 		
-		GameCooltip:SetOption ("TextSize", 10)
-		GameCooltip:SetOption ("ButtonsYMod", 0)
-		GameCooltip:SetOption ("YSpacingMod", 0)
-		GameCooltip:SetOption ("IgnoreButtonAutoHeight", false)
+		DetailsOctoCooltip:SetOption ("TextSize", 10)
+		DetailsOctoCooltip:SetOption ("ButtonsYMod", 0)
+		DetailsOctoCooltip:SetOption ("YSpacingMod", 0)
+		DetailsOctoCooltip:SetOption ("IgnoreButtonAutoHeight", false)
 		
-		GameCooltip:SetBackdrop (1, _detalhes.tooltip_backdrop, backgroundColor, _detalhes.tooltip_border_color)
-		GameCooltip:SetBackdrop (2, _detalhes.tooltip_backdrop, backgroundColor, _detalhes.tooltip_border_color)
+		DetailsOctoCooltip:SetBackdrop (1, _detalhes.tooltip_backdrop, backgroundColor, _detalhes.tooltip_border_color)
+		DetailsOctoCooltip:SetBackdrop (2, _detalhes.tooltip_backdrop, backgroundColor, _detalhes.tooltip_border_color)
 		
-		GameCooltip:Show()
+		DetailsOctoCooltip:Show()
 	else
-		GameCooltip:Hide()
+		DetailsOctoCooltip:Hide()
 	end
 
 	_detalhes:SetFontColor (self.texto, "orange")
@@ -1441,8 +1441,8 @@ local onenter = function (self)
 end
 
 local onleave = function (self)
-	if (GameCooltip:IsTooltip()) then
-		GameCooltip:Hide()
+	if (DetailsOctoCooltip:IsTooltip()) then
+		DetailsOctoCooltip:Hide()
 	end
 	self.texto:SetTextColor (.9, .9, .9, .9)
 	self.border:SetBlendMode ("BLEND")
@@ -1451,33 +1451,33 @@ end
 
 local oniconenter = function (self)
 
-	if (GameCooltip:IsMenu()) then
+	if (DetailsOctoCooltip:IsMenu()) then
 		return
 	end
 
-	GameCooltip:Reset()
+	DetailsOctoCooltip:Reset()
 	_detalhes:CooltipPreset (1)
-	GameCooltip:AddLine ("select bookmark")
-	GameCooltip:AddIcon ([[Interface\TUTORIALFRAME\UI-TUTORIAL-FRAME]], 1, 1, 12, 14, 0.0019531, 0.1484375, 0.6269531, 0.8222656)
+	DetailsOctoCooltip:AddLine ("select bookmark")
+	DetailsOctoCooltip:AddIcon ([[Interface\TUTORIALFRAME\UI-TUTORIAL-FRAME]], 1, 1, 12, 14, 0.0019531, 0.1484375, 0.6269531, 0.8222656)
 	
-	GameCooltip:SetOwner (self)
-	GameCooltip:SetType ("tooltip")
+	DetailsOctoCooltip:SetOwner (self)
+	DetailsOctoCooltip:SetType ("tooltip")
 	
-	GameCooltip:SetOption ("TextSize", 10)
-	GameCooltip:SetOption ("ButtonsYMod", 0)
-	GameCooltip:SetOption ("YSpacingMod", 0)
-	GameCooltip:SetOption ("IgnoreButtonAutoHeight", false)
+	DetailsOctoCooltip:SetOption ("TextSize", 10)
+	DetailsOctoCooltip:SetOption ("ButtonsYMod", 0)
+	DetailsOctoCooltip:SetOption ("YSpacingMod", 0)
+	DetailsOctoCooltip:SetOption ("IgnoreButtonAutoHeight", false)
 	
-	GameCooltip:SetBackdrop (1, _detalhes.tooltip_backdrop, backgroundColor, _detalhes.tooltip_border_color)
+	DetailsOctoCooltip:SetBackdrop (1, _detalhes.tooltip_backdrop, backgroundColor, _detalhes.tooltip_border_color)
 	
 	_detalhes:SetFontColor (self.texto, "orange")
 	
-	GameCooltip:Show()
+	DetailsOctoCooltip:Show()
 end
 
 local oniconleave = function (self)
-	if (GameCooltip:IsTooltip()) then
-		GameCooltip:Hide()
+	if (DetailsOctoCooltip:IsTooltip()) then
+		DetailsOctoCooltip:Hide()
 	end
 	
 	self.texto:SetTextColor (.9, .9, .9, .9)

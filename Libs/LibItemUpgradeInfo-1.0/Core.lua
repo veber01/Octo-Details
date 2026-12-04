@@ -1,7 +1,7 @@
 local MAJOR, MINOR = "LibItemUpgradeInfo-1.0", 30
 local type,tonumber,select,strsplit,GetItemInfoFromHyperlink=type,tonumber,select,strsplit,GetItemInfoFromHyperlink
 local unpack,GetDetailedItemLevelInfo=unpack,GetDetailedItemLevelInfo
-local library,previous = _G.LibStub:NewLibrary(MAJOR, MINOR)
+local library,previous = _G.DetailsOctoLibStub:NewLibrary(MAJOR, MINOR)
 local lib=library --#lib Needed to keep Eclipse LDT happy
 if not lib then return end
 local pp=print
@@ -650,7 +650,7 @@ local function printDiffTable(t1, t2)
 end
 
 -- Scans the first 10000 upgrade IDs
--- Run this with /run LibStub:GetLibrary("LibItemUpgradeInfo-1.0"):_CheckUpgradeTable()
+-- Run this with /run DetailsOctoLibStub:GetLibrary("LibItemUpgradeInfo-1.0"):_CheckUpgradeTable()
 -- If you don't have Aspirant's Staff of Harmony cached it may error out, just try again.
 do
 	local debugFrame

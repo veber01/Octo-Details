@@ -1,7 +1,7 @@
 	
 -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-	local Loc = LibStub ("AceLocale-3.0"):GetLocale ( "Details" )
+	local Loc = DetailsOctoLibStub ("AceLocale-3.0"):GetLocale ( "Details" )
 	local _detalhes = _G._detalhes
 	DETAILSPLUGIN_ALWAYSENABLED = 0x1
 	
@@ -447,7 +447,7 @@
 		
 		--> lib window
 			f:SetSize (f.FrameWidth, f.FrameHeight)
-			local LibWindow = LibStub ("LibWindow-1.1")
+			local LibWindow = DetailsOctoLibStub ("LibWindow-1.1")
 			LibWindow.RegisterConfig (f, _detalhes.plugin_window_pos)
 			LibWindow.RestorePosition (f)
 			local saved = _detalhes.plugin_window_pos

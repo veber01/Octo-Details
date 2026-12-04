@@ -1,7 +1,7 @@
 local GetNumGroupMembers = DetailsOctoCompat.GetNumGroupMembers
-local AceLocale = LibStub ("AceLocale-3.0")
+local AceLocale = DetailsOctoLibStub ("AceLocale-3.0")
 local Loc = AceLocale:GetLocale ( "Details" )
-local SharedMedia = LibStub:GetLibrary("LibSharedMedia-3.0")
+local SharedMedia = DetailsOctoLibStub:GetLibrary("LibSharedMedia-3.0")
 
 local _type= type  --> lua local
 local _ipairs = ipairs --> lua local
@@ -2430,7 +2430,7 @@ function _detalhes:MontaRaidOption (instancia)
 	local amount = 0
 	for index, ptable in _ipairs (available_plugins) do
 		if (ptable [3].__enabled) then
-			GameCooltip:AddMenu (1, _detalhes.RaidTables.switch, ptable [4], instancia, nil, ptable [1], ptable [2], true) --PluginName, PluginIcon, PluginObject, PluginAbsoluteName
+			DetailsOctoCooltip:AddMenu (1, _detalhes.RaidTables.switch, ptable [4], instancia, nil, ptable [1], ptable [2], true) --PluginName, PluginIcon, PluginObject, PluginAbsoluteName
 			amount = amount + 1
 		end
 	end
@@ -2439,24 +2439,24 @@ function _detalhes:MontaRaidOption (instancia)
 		return false
 	end
 	
-	GameCooltip:SetOption ("NoLastSelectedBar", true)
+	DetailsOctoCooltip:SetOption ("NoLastSelectedBar", true)
 	
-	GameCooltip:SetWallpaper (1, _detalhes.tooltip.menus_bg_texture, _detalhes.tooltip.menus_bg_coords, _detalhes.tooltip.menus_bg_color, true)
+	DetailsOctoCooltip:SetWallpaper (1, _detalhes.tooltip.menus_bg_texture, _detalhes.tooltip.menus_bg_coords, _detalhes.tooltip.menus_bg_color, true)
 	return true
 end
 
 function _detalhes:MontaSoloOption (instancia)
 	for index, ptable in _ipairs (_detalhes.SoloTables.Menu) do 
 		if (ptable [3].__enabled) then
-			GameCooltip:AddMenu (1, _detalhes.SoloTables.switch, index, nil, nil, ptable [1], ptable [2], true)
+			DetailsOctoCooltip:AddMenu (1, _detalhes.SoloTables.switch, index, nil, nil, ptable [1], ptable [2], true)
 		end
 	end
 	
 	if (_detalhes.SoloTables.Mode) then
-		GameCooltip:SetLastSelected (1, _detalhes.SoloTables.Mode)
+		DetailsOctoCooltip:SetLastSelected (1, _detalhes.SoloTables.Mode)
 	end
 	
-	GameCooltip:SetWallpaper (1, _detalhes.tooltip.menus_bg_texture, _detalhes.tooltip.menus_bg_coords, _detalhes.tooltip.menus_bg_color, true)
+	DetailsOctoCooltip:SetWallpaper (1, _detalhes.tooltip.menus_bg_texture, _detalhes.tooltip.menus_bg_coords, _detalhes.tooltip.menus_bg_color, true)
 	
 	return true
 end
@@ -2491,7 +2491,7 @@ function _detalhes:MontaAtributosOption (instancia, func)
 		options = sub_atributos [atributo_ativo].lista
 	end
 
-	local CoolTip = _G.GameCooltip
+	local CoolTip = _G.DetailsOctoCooltip
 	local p = 0.125 --> 32/256
 	
 	local gindex = 1
@@ -2535,7 +2535,7 @@ function _detalhes:MontaAtributosOption (instancia, func)
 	
 	--> custom
 	
-	--GameCooltip:AddLine ("$div")
+	--DetailsOctoCooltip:AddLine ("$div")
 	CoolTip:AddLine ("$div", nil, 1, -3, 1)
 	
 	CoolTip:AddMenu (1, func, nil, 5, nil, atributos.lista[5], nil, true)
@@ -3405,9 +3405,16 @@ function _detalhes:envia_relatorio (linhas, custom)
 	local is_btag = to_who:find ("REALID")
 	
 	local send_report_channel = function (timerObject)
-		_SendChatMessage (timerObject.Arg1, timerObject.Arg2, timerObject.Arg3, timerObject.Arg4)
+		local line, chatType, target = timerObject.Arg1, timerObject.Arg2, timerObject.Arg4
+		if type(line) ~= "string" or line == "" then return end
+		if chatType == "CHANNEL" or chatType == "WHISPER" then
+			if type(target) ~= "string" or target == "" then return end
+			_SendChatMessage(line, chatType, GetDefaultLanguage("player"), target)
+		else
+			_SendChatMessage(line, chatType)
+		end
 	end
-	
+
 	local send_report_bnet = function (timerObject)
 		if BNSendWhisper then BNSendWhisper(timerObject.Arg1, timerObject.Arg2) end
 	end
@@ -3418,19 +3425,20 @@ function _detalhes:envia_relatorio (linhas, custom)
 		
 		channel = to_who:gsub ((".*|"), "")
 
-		for i = 1, #linhas do 
-			if (channel == "Trade") then
-				channel = "Trade - City"
-			end
-			
-			local channelName = GetChannelName (channel)
-			local timer = C_Timer.NewTimer (i * delay / 1000, send_report_channel)
+		if channel == "Trade" then channel = "Trade - City" end
+		local channelId = tonumber(_GetChannelName(channel))
+		if not channelId or channelId < 1 then
+			_detalhes:Msg("Report channel is no longer available.")
+			return
+		end
+
+		for i = 1, #linhas do
+			local timer = C_Timer.NewTimer(i * delay / 1000, send_report_channel)
 			timer.Arg1 = linhas[i]
 			timer.Arg2 = "CHANNEL"
-			timer.Arg3 = nil
-			timer.Arg4 = channelName
+			timer.Arg4 = tostring(channelId)
 		end
-		
+
 		return
 		
 	elseif (is_btag) then
@@ -3459,7 +3467,6 @@ function _detalhes:envia_relatorio (linhas, custom)
 			local timer = C_Timer.NewTimer (i * delay / 1000, send_report_channel)
 			timer.Arg1 = linhas[i]
 			timer.Arg2 = to_who
-			timer.Arg3 = nil
 			timer.Arg4 = alvo
 		end
 		return
@@ -3488,25 +3495,16 @@ function _detalhes:envia_relatorio (linhas, custom)
 			local timer = C_Timer.NewTimer (i * delay / 1000, send_report_channel)
 			timer.Arg1 = linhas[i]
 			timer.Arg2 = to_who
-			timer.Arg3 = nil
 			timer.Arg4 = alvo
 		end
 
 		return
 	end
 	
-	if (to_who == "RAID" or to_who == "PARTY") then
-		if LE_PARTY_CATEGORY_INSTANCE and GetNumGroupMembers(LE_PARTY_CATEGORY_INSTANCE) > 0 then
-			to_who = "INSTANCE_CHAT"
-		end
-	end
-	
 	for i = 1, #linhas do 
 		local timer = C_Timer.NewTimer (i * delay / 1000, send_report_channel)
 		timer.Arg1 = linhas[i]
 		timer.Arg2 = to_who
-		timer.Arg3 = nil
-		timer.Arg4 = nil
 		
 	end
 	

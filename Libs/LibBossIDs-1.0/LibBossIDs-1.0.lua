@@ -6,17 +6,17 @@ Website: http://www.wowace.com/addons/libbossids-1-0/
 Documentation:
 SVN: svn://svn.wowace.com/wow/libbossids-1-0/mainline/trunk
 Description: Provide a table of mobIDs that belong to boss mobs (instance bosses, raid bosses, world bosses)
-Dependencies: LibStub
+Dependencies: DetailsOctoLibStub
 License: Public Domain, Absolutely no Warranty.
 ]]
 
 local MAJOR, MINOR = "LibBossIDs-1.0", "$Revision: 96 $"
-local lib = LibStub:NewLibrary(MAJOR, MINOR)
+local lib = DetailsOctoLibStub:NewLibrary(MAJOR, MINOR)
 
 if not lib then return end
 
 -- LibBossIDs-1.0 provides a table that flags mobIDs true if the mob linked to the ID is a boss.
--- Example: if LibStub("LibBossIDs-1.0").BossIDs[mobID] then print("Found a boss!") end
+-- Example: if DetailsOctoLibStub("LibBossIDs-1.0").BossIDs[mobID] then print("Found a boss!") end
 -- How to get mobID from GUID:
 -- localmobID = tonumber(GUID:sub(-16, -12))
 

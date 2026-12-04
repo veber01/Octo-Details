@@ -6,7 +6,7 @@ do
 --> On The Fly SpellCache
 
 	local _detalhes = 	_G._detalhes
-	local Loc = LibStub ("AceLocale-3.0"):GetLocale ( "Details" )
+	local Loc = DetailsOctoLibStub ("AceLocale-3.0"):GetLocale ( "Details" )
 	local _
 	local _rawget	=	rawget
 	local _rawset	=	rawset
