@@ -4017,24 +4017,38 @@ function window:CreateFrame1()
 			{"dpsAbbreviateLabel", 8},
 			{"NumericalSystemLabel", 9},
 			
-			{frame1.ToolsLabel, 10, true},
-			{frame1.EraseDataLabel, 11},
-			{frame1.BookmarkButton, 12},
-			{frame1.ClassColorsButton, 13},
-			
-
-			
-			
-			--{"WindowControlsLabel", 9, true},
-			--{"LockButton", 10},
-			--{"CloseButton", 11},
-			--{"BreakSnapButton", 12},
-			--{"SetWindowColorButton", 13},
-			--{"CreateWindowButton", 14, true},
-			
 		}
-		
 		window:arrange_menu (frame1, left_side, window.left_start_at, window.top_start_at)
+
+		local tools = {
+			{frame1.ToolsLabel, 1, true},
+			{frame1.EraseDataLabel, 2},
+			{frame1.BookmarkButton, 3},
+			{frame1.ClassColorsButton, 4},
+		}
+		window:arrange_menu (frame1, tools, window.left_start_at, window.top_start_at - 240)
+
+		local announcementsTitle = g:NewLabel(frame1, nil, nil, nil, Loc["STRING_OPTIONS_AUTO_CHAT_TITLE"], "GameFontNormal")
+		announcementsTitle:SetPoint(window.left_start_at, -447)
+		frame1.autoChatToggles = {}
+		local choices = {
+			{"innervate", "STRING_OPTIONS_AUTO_CHAT_INNERVATE"},
+			{"interrupts", "STRING_OPTIONS_AUTO_CHAT_INTERRUPTS"},
+			{"dispels", "STRING_OPTIONS_AUTO_CHAT_DISPELS"},
+			{"resurrections", "STRING_OPTIONS_AUTO_CHAT_RESURRECTIONS"},
+		}
+		for index, choice in ipairs(choices) do
+			local key = choice[1]
+			local label = g:NewLabel(frame1, nil, nil, nil, Loc[choice[2]], "GameFontHighlight")
+			label:SetPoint(window.left_start_at + 26, -470 - (index - 1) * 22)
+			local toggle = g:NewSwitch(frame1, nil, nil, nil, 60, 20, nil, nil, _detalhes.auto_chat_announcements[key], nil, nil, nil, nil, options_switch_template)
+			toggle:SetAsCheckBox()
+			toggle:SetPoint("RIGHT", label, "LEFT", -5, 0)
+			toggle.OnSwitch = function(_, _, value)
+				_detalhes.auto_chat_announcements[key] = value and true or false
+			end
+			frame1.autoChatToggles[key] = toggle
+		end
 		
 end		
 		
@@ -10203,6 +10217,9 @@ end --> if not window
 		DetailsOptionsWindow.loading_settings = true
 	
 		--> window 1
+		for key, toggle in pairs(window.options[1][1].autoChatToggles) do
+			toggle:SetValue(_detalhes.auto_chat_announcements[key])
+		end
 		_G.DetailsOptionsWindow1RealmNameSlider.MyObject:SetValue (_detalhes.remove_realm_from_name)
 		_G.DetailsOptionsWindow1SegmentsLockedSlider.MyObject:SetValue (_detalhes.instances_segments_locked) --locked segments
 		
