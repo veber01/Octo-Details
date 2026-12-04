@@ -2,7 +2,7 @@ local GetNumGroupMembers = DetailsOctoCompat.GetNumGroupMembers
 -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 	local _detalhes = _G._detalhes
-	local Loc = LibStub ("AceLocale-3.0"):GetLocale ( "Details" )
+	local Loc = DetailsOctoLibStub ("AceLocale-3.0"):GetLocale ( "Details" )
 	local _
 -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 --> local pointers
@@ -105,11 +105,11 @@ local GetNumGroupMembers = DetailsOctoCompat.GetNumGroupMembers
 	
 		--> try to auto detect the language
 		local symbol_1K, symbol_10K, symbol_1B
-		if (LibStub("AceLocale-3.0"):NewLocale ("Details", "koKR")) then --Korea
+		if (DetailsOctoLibStub("AceLocale-3.0"):NewLocale ("Details", "koKR")) then --Korea
 			symbol_1K, symbol_10K, symbol_1B = "천", "만", "억"
-		elseif (LibStub("AceLocale-3.0"):NewLocale ("Details", "zhCN")) then --China
+		elseif (DetailsOctoLibStub("AceLocale-3.0"):NewLocale ("Details", "zhCN")) then --China
 			symbol_1K, symbol_10K, symbol_1B = "千", "万", "亿"
-		elseif (LibStub("AceLocale-3.0"):NewLocale ("Details", "zhTW")) then --Taiwan
+		elseif (DetailsOctoLibStub("AceLocale-3.0"):NewLocale ("Details", "zhTW")) then --Taiwan
 			symbol_1K, symbol_10K, symbol_1B = "千", "萬", "億"
 		end
 		

@@ -4,18 +4,18 @@ local UnitGroupRolesAssigned = DetailsOctoCompat.UnitGroupRolesAssigned
 
 local dversion = 207
 local major, minor = "DetailsOctoFramework-1.0", dversion
-local DF, oldminor = LibStub:NewLibrary (major, minor)
+local DF, oldminor = DetailsOctoLibStub:NewLibrary (major, minor)
 
 if not DF then
 	if _G.DetailsOctoFramework then
 		DetailsOctoFrameworkCanLoad = false
 		return
 	end
-	DF = LibStub:GetLibrary(major)
+	DF = DetailsOctoLibStub:GetLibrary(major)
 end
 
 DetailsOctoFrameworkCanLoad = true
-local SharedMedia = LibStub:GetLibrary ("LibSharedMedia-3.0")
+local SharedMedia = DetailsOctoLibStub:GetLibrary ("LibSharedMedia-3.0")
 
 local _
 local _type = type
@@ -128,7 +128,7 @@ function DF:PrintVersion()
 	print ("Details! Framework Version:", DF.FrameWorkVersion)
 end
 
-LibStub:GetLibrary("AceTimer-3.0"):Embed (DF)
+DetailsOctoLibStub:GetLibrary("AceTimer-3.0"):Embed (DF)
 
 --> get the working folder
 do
@@ -2924,8 +2924,8 @@ end
 	DF.RegisteredScriptsComm = DF.RegisteredScriptsComm or {}
 	
 	function DF.OnReceiveScriptComm (...)
-		local LibDeflate = LibStub:GetLibrary ("LibDeflate", true)
-		local LibAceSerializer = LibStub:GetLibrary ("AceSerializer-3.0", true)
+		local LibDeflate = DetailsOctoLibStub:GetLibrary ("LibDeflate", true)
+		local LibAceSerializer = DetailsOctoLibStub:GetLibrary ("AceSerializer-3.0", true)
 		if not LibDeflate or not LibAceSerializer then return end
 		local prefix, encodedString, channel, commSource = ...
 		

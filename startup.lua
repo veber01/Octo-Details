@@ -9,7 +9,7 @@ end
 --> start funtion
 function _G._detalhes:Start()
 
-	local Loc = LibStub ("AceLocale-3.0"):GetLocale ( "Details" )
+	local Loc = DetailsOctoLibStub ("AceLocale-3.0"):GetLocale ( "Details" )
 
 -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 --> row single click
@@ -1582,8 +1582,8 @@ function _G._detalhes:Start()
 		_detalhes.streamer_config.use_animation_accel = true
 	end
 	
-	if GameCooltip and GameCooltip.Close then
-		GameCooltip:Close()
+	if DetailsOctoCooltip and DetailsOctoCooltip.Close then
+		DetailsOctoCooltip:Close()
 	end
 
 end

@@ -708,9 +708,9 @@ for i, petName in ipairs( actorPets ) do
 end
 
 - With the pet in hands, what we have to do now is add this pet to our tooltip.
-- Details! uses 'GameCooltip' which is slight different than 'GameTooltip':
+- Details! uses 'DetailsOctoCooltip' which is slight different than 'GameTooltip':
 
-GameCooltip:AddLine( petName, Format( nil, petActor.total ) )
+DetailsOctoCooltip:AddLine( petName, Format( nil, petActor.total ) )
 Details:AddTooltipBackgroundStatusbar()
 
 
@@ -724,7 +724,7 @@ local actorPets = Actor.pets
 for i, petName in ipairs( actorPets ) do
 	local petActor = Combat( DETAILS_ATTRIBUTE_DAMAGE, petName)
 	if (petActor and petActor.total >= 1) then
-		GameCooltip:AddLine( petName, Format( nil, petActor.total ) )
+		DetailsOctoCooltip:AddLine( petName, Format( nil, petActor.total ) )
 		Details:AddTooltipBackgroundStatusbar()
 	end
 end

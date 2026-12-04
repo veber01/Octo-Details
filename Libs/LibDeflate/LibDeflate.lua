@@ -81,21 +81,21 @@ do
 	.." Copyright (C) 2018 Haoqian He."
 	.." License GPLv3+: GNU GPL version 3 or later"
 
-	-- Register in the World of Warcraft library "LibStub" if detected.
-	if LibStub then
+	-- Register in the World of Warcraft library "DetailsOctoLibStub" if detected.
+	if DetailsOctoLibStub then
 		local MAJOR, MINOR = "LibDeflate", -1
 		-- When MAJOR is changed, I should name it as LibDeflate2
-		local lib, minor = LibStub:GetLibrary(MAJOR, true)
+		local lib, minor = DetailsOctoLibStub:GetLibrary(MAJOR, true)
 		if lib and minor and minor >= MINOR then -- No need to update.
 			return lib
 		else -- Update or first time register
-			LibDeflate = LibStub:NewLibrary(MAJOR, 1)
+			LibDeflate = DetailsOctoLibStub:NewLibrary(MAJOR, 1)
 			-- NOTE: It is important that new version has implemented
 			-- all exported APIs and tables in the old version,
 			-- so the old library is fully garbage collected,
 			-- and we 100% ensure the backward compatibility.
 		end
-	else -- "LibStub" is not detected.
+	else -- "DetailsOctoLibStub" is not detected.
 		LibDeflate = {}
 	end
 

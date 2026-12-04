@@ -12,7 +12,7 @@
 -- @release $Id: AceConsole-3.0.lua 1143 2016-07-11 08:52:03Z nevcairiel $
 local MAJOR,MINOR = "AceConsole-3.0", 7
 
-local AceConsole, oldminor = LibStub:NewLibrary(MAJOR, MINOR)
+local AceConsole, oldminor = DetailsOctoLibStub:NewLibrary(MAJOR, MINOR)
 
 if not AceConsole then return end -- No upgrade needed
 

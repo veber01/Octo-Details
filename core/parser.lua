@@ -3,7 +3,7 @@ local GetUnitName = DetailsOctoCompat.GetUnitName
 -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 	local _detalhes = 		_G._detalhes
-	local Loc = LibStub ("AceLocale-3.0"):GetLocale ( "Details" )
+	local Loc = DetailsOctoLibStub ("AceLocale-3.0"):GetLocale ( "Details" )
 	local _tempo = time()
 	local _
 	
@@ -3543,7 +3543,7 @@ local SPELL_POWER_PAIN = SPELL_POWER_PAIN or (PowerEnum and PowerEnum.Pain) or 1
 			return
 		end
 
-		_detalhes.popup = _G.GameCooltip
+		_detalhes.popup = _G.DetailsOctoCooltip
 		_detalhes.in_group = IsInGroup() or IsInRaid()
 		_detalhes:ApplyBasicKeys()
 		_detalhes:LoadGlobalAndCharacterData()
@@ -3701,11 +3701,35 @@ local SPELL_POWER_PAIN = SPELL_POWER_PAIN or (PowerEnum and PowerEnum.Pain) or 1
 			or (serial and (serial == _detalhes.playerserial or raid_members_cache[serial]))
 	end
 
+	local function AnnouncePlayerAction(token, sourceGUID, target, spellId, extraSpell)
+		local settings = _detalhes.auto_chat_announcements
+		if not settings or not sourceGUID or sourceGUID == "" or sourceGUID ~= _detalhes.playerserial then return end
+
+		local message
+		if token == "SPELL_CAST_SUCCESS" and spellId == 29166 and settings.innervate then
+			message = target and target ~= "" and ("Innervate on " .. target .. ".") or "Cast Innervate."
+		elseif token == "SPELL_INTERRUPT" and settings.interrupts and extraSpell and extraSpell ~= "" then
+			message = "Interrupted " .. extraSpell .. (target and target ~= "" and (" on " .. target) or "") .. "."
+		elseif (token == "SPELL_DISPEL" or token == "SPELL_STOLEN") and settings.dispels and extraSpell and extraSpell ~= "" then
+			local action = token == "SPELL_STOLEN" and "Stole " or "Dispelled "
+			message = action .. extraSpell .. (target and target ~= "" and (" from " .. target) or "") .. "."
+		elseif token == "SPELL_RESURRECT" and settings.resurrections and target and target ~= "" then
+			message = "Resurrected " .. target .. "."
+		end
+
+		if message then
+			local channel = _IsInRaid() and "RAID" or (_IsInGroup() and "PARTY")
+			if channel then SendChatMessage(message, channel) end
+		end
+	end
+
 	function _detalhes.OnParserEvent()
 		if (_detalhes.battleground_world_transition) then return end
 		-- 8.0 changed
 		local time, token, hidding, who_serial, who_name, who_flags, who_flags2, target_serial, target_name, target_flags, target_flags2, A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12 = _CombatLogGetCurrentEventInfo()
 		
+		AnnouncePlayerAction(token, who_serial, target_name, A1, A5)
+
 		local funcao = token_list [token]
 		if not funcao then return end
 

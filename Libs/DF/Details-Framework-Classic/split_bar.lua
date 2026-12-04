@@ -444,9 +444,9 @@ local SplitBarMetaFunctions = _G [DF.GlobalWidgetControlNames ["split_bar"]]
 		frame.MyObject.div:SetPoint ("left", frame, "left", frame:GetValue() * (frame:GetWidth()/100) - 18, 0)
 		
 		if (frame.MyObject.have_tooltip) then
-			GameCooltip2:Reset()
-			GameCooltip2:AddLine (frame.MyObject.have_tooltip)
-			GameCooltip2:ShowCooltip (frame, "tooltip")
+			DetailsOctoCooltip2:Reset()
+			DetailsOctoCooltip2:AddLine (frame.MyObject.have_tooltip)
+			DetailsOctoCooltip2:ShowCooltip (frame, "tooltip")
 		end
 	end
 	

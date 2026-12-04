@@ -242,7 +242,7 @@ local LabelMetaFunctions = _G [DF.GlobalWidgetControlNames ["label"]]
 			self:SetTextColor (r, g, b, a)
 		end
 		if (template.font) then
-			local SharedMedia = LibStub:GetLibrary ("LibSharedMedia-3.0")
+			local SharedMedia = DetailsOctoLibStub:GetLibrary ("LibSharedMedia-3.0")
 			local font = SharedMedia:Fetch ("font", template.font)
 			DF:SetFontFace (self.label, font)
 		end

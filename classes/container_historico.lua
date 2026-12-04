@@ -1,4 +1,4 @@
-local Loc = LibStub ("AceLocale-3.0"):GetLocale ( "Details" )
+local Loc = DetailsOctoLibStub ("AceLocale-3.0"):GetLocale ( "Details" )
 
 --lua api
 local _table_remove = table.remove

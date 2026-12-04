@@ -4,8 +4,8 @@ local UnitGroupRolesAssigned = DetailsOctoCompat.UnitGroupRolesAssigned
 	
 -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 	local _detalhes = 		_G._detalhes
-	local Loc = LibStub ("AceLocale-3.0"):GetLocale ( "Details" )
-	local SharedMedia = LibStub:GetLibrary("LibSharedMedia-3.0")
+	local Loc = DetailsOctoLibStub ("AceLocale-3.0"):GetLocale ( "Details" )
+	local SharedMedia = DetailsOctoLibStub:GetLibrary("LibSharedMedia-3.0")
 	local _tempo = time()
 	local _
 	
@@ -66,7 +66,7 @@ local UnitGroupRolesAssigned = DetailsOctoCompat.UnitGroupRolesAssigned
 			end
 			
 			-- ~bossdetection ~classic
-			local libBossIds = LibStub:GetLibrary("LibBossIDs-1.0")
+			local libBossIds = DetailsOctoLibStub:GetLibrary("LibBossIDs-1.0")
 			if (not libBossIds) then
 				Details:Msg ("failed to load LibBossIDs-1.0, did you restared Details! after updating?")
 				return Loc ["STRING_UNKNOW"]
@@ -314,7 +314,7 @@ local UnitGroupRolesAssigned = DetailsOctoCompat.UnitGroupRolesAssigned
 			end
 
 			-- ~bossdetection ~classic
-			local libBossIds = LibStub("LibBossIDs-1.0")
+			local libBossIds = DetailsOctoLibStub("LibBossIDs-1.0")
 			for _, actor in _ipairs (_detalhes.tabela_vigente[class_type_dano]._ActorTable) do 
 				if (actor:IsEnemy()) then
 					local npcId = _detalhes:GetNpcIdFromGuid (actor.serial)
@@ -1568,8 +1568,8 @@ local UnitGroupRolesAssigned = DetailsOctoCompat.UnitGroupRolesAssigned
 		local avatarTextColor = {1, 1, 1, 1}
 		
 		function _detalhes:AddTooltipReportLineText()
-			GameCooltip:AddLine (Loc ["STRING_CLICK_REPORT_LINE1"], Loc ["STRING_CLICK_REPORT_LINE2"])
-			GameCooltip:AddStatusBar (100, 1, 0, 0, 0, 0.8)
+			DetailsOctoCooltip:AddLine (Loc ["STRING_CLICK_REPORT_LINE1"], Loc ["STRING_CLICK_REPORT_LINE2"])
+			DetailsOctoCooltip:AddStatusBar (100, 1, 0, 0, 0, 0.8)
 		end
 		
 		function _detalhes:AddTooltipBackgroundStatusbar (side, value, useSpark)
@@ -1581,59 +1581,59 @@ local UnitGroupRolesAssigned = DetailsOctoCompat.UnitGroupRolesAssigned
 			
 			if (not side) then
 				local r, g, b, a = unpack (_detalhes.tooltip.background)
-				GameCooltip:AddStatusBar (value, 1, r, g, b, a, useSpark, {value = 100, color = {.21, .21, .21, 0.8}, texture = [[Interface\AddOns\Details\images\bar_serenity]]})
+				DetailsOctoCooltip:AddStatusBar (value, 1, r, g, b, a, useSpark, {value = 100, color = {.21, .21, .21, 0.8}, texture = [[Interface\AddOns\Details\images\bar_serenity]]})
 				
 			else
-				GameCooltip:AddStatusBar (value, 2, unpack (_detalhes.tooltip.background))
+				DetailsOctoCooltip:AddStatusBar (value, 2, unpack (_detalhes.tooltip.background))
 			end
 		end
 		
 		function _detalhes:AddTooltipHeaderStatusbar (r, g, b, a)
 			local r, g, b, a, statusbarGlow, backgroundBar = unpack (_detalhes.tooltip.header_statusbar)
-			GameCooltip:AddStatusBar (100, 1, r, g, b, a, statusbarGlow, backgroundBar, "Skyline")
+			DetailsOctoCooltip:AddStatusBar (100, 1, r, g, b, a, statusbarGlow, backgroundBar, "Skyline")
 		end
 		
 -- /run local a,b=_detalhes.tooltip.header_statusbar,0.3;a[1]=b;a[2]=b;a[3]=b;a[4]=0.8;
 		
 		function _detalhes:AddTooltipSpellHeaderText (headerText, headerColor, amount, iconTexture, L, R, T, B)
 			if (_detalhes.tooltip.show_amount) then
-				GameCooltip:AddLine (headerText, "x" .. amount .. "", nil, headerColor, 1, 1, 1, .4, _detalhes.tooltip.fontsize_title)
+				DetailsOctoCooltip:AddLine (headerText, "x" .. amount .. "", nil, headerColor, 1, 1, 1, .4, _detalhes.tooltip.fontsize_title)
 			else
-				GameCooltip:AddLine (headerText, nil, nil, headerColor, nil, _detalhes.tooltip.fontsize_title)
+				DetailsOctoCooltip:AddLine (headerText, nil, nil, headerColor, nil, _detalhes.tooltip.fontsize_title)
 			end
 
 			if (iconTexture) then
-				GameCooltip:AddIcon (iconTexture, 1, 1, 14, 14, L or 0, R or 1, T or 0, B or 1)
+				DetailsOctoCooltip:AddIcon (iconTexture, 1, 1, 14, 14, L or 0, R or 1, T or 0, B or 1)
 			end
 		end
 		
 		local bgColor, borderColor = {0, 0, 0, 0.8}, {0, 0, 0, 0} --{0.37, 0.37, 0.37, .75}, {.30, .30, .30, .3}
 		
 		function _detalhes:BuildInstanceBarTooltip (frame)
-			local GameCooltip = GameCooltip
+			local DetailsOctoCooltip = DetailsOctoCooltip
 			
-			GameCooltip:Reset()
-			GameCooltip:SetType ("tooltip")
+			DetailsOctoCooltip:Reset()
+			DetailsOctoCooltip:SetType ("tooltip")
 
-			GameCooltip:SetOption ("MinWidth", _math_max (230, self.baseframe:GetWidth()*0.98))
-			GameCooltip:SetOption ("StatusBarTexture", [[Interface\AddOns\Details\images\bar_background]])
+			DetailsOctoCooltip:SetOption ("MinWidth", _math_max (230, self.baseframe:GetWidth()*0.98))
+			DetailsOctoCooltip:SetOption ("StatusBarTexture", [[Interface\AddOns\Details\images\bar_background]])
 			
-			GameCooltip:SetOption ("TextSize", _detalhes.tooltip.fontsize)
-			GameCooltip:SetOption ("TextFont",  _detalhes.tooltip.fontface)
-			GameCooltip:SetOption ("TextColor", _detalhes.tooltip.fontcolor)
-			GameCooltip:SetOption ("TextColorRight", _detalhes.tooltip.fontcolor_right)
-			GameCooltip:SetOption ("TextShadow", _detalhes.tooltip.fontshadow and "OUTLINE")
+			DetailsOctoCooltip:SetOption ("TextSize", _detalhes.tooltip.fontsize)
+			DetailsOctoCooltip:SetOption ("TextFont",  _detalhes.tooltip.fontface)
+			DetailsOctoCooltip:SetOption ("TextColor", _detalhes.tooltip.fontcolor)
+			DetailsOctoCooltip:SetOption ("TextColorRight", _detalhes.tooltip.fontcolor_right)
+			DetailsOctoCooltip:SetOption ("TextShadow", _detalhes.tooltip.fontshadow and "OUTLINE")
 			
-			GameCooltip:SetOption ("LeftBorderSize", -4)
-			GameCooltip:SetOption ("RightBorderSize", 4)
-			GameCooltip:SetOption ("RightTextMargin", 0)
-			GameCooltip:SetOption ("VerticalOffset", 8) 
-			GameCooltip:SetOption ("AlignAsBlizzTooltip", true)
-			GameCooltip:SetOption ("AlignAsBlizzTooltipFrameHeightOffset", -8)
-			GameCooltip:SetOption ("LineHeightSizeOffset", 4)
-			GameCooltip:SetOption ("VerticalPadding", -4)
+			DetailsOctoCooltip:SetOption ("LeftBorderSize", -4)
+			DetailsOctoCooltip:SetOption ("RightBorderSize", 4)
+			DetailsOctoCooltip:SetOption ("RightTextMargin", 0)
+			DetailsOctoCooltip:SetOption ("VerticalOffset", 8) 
+			DetailsOctoCooltip:SetOption ("AlignAsBlizzTooltip", true)
+			DetailsOctoCooltip:SetOption ("AlignAsBlizzTooltipFrameHeightOffset", -8)
+			DetailsOctoCooltip:SetOption ("LineHeightSizeOffset", 4)
+			DetailsOctoCooltip:SetOption ("VerticalPadding", -4)
 
-			GameCooltip:SetBackdrop (1, _detalhes.cooltip_preset2_backdrop, bgColor, borderColor)
+			DetailsOctoCooltip:SetBackdrop (1, _detalhes.cooltip_preset2_backdrop, bgColor, borderColor)
 			
 			local myPoint = _detalhes.tooltip.anchor_point
 			local anchorPoint = _detalhes.tooltip.anchor_relative
@@ -1642,9 +1642,9 @@ local UnitGroupRolesAssigned = DetailsOctoCompat.UnitGroupRolesAssigned
 			
 			if (_detalhes.tooltip.anchored_to == 1) then
 				
-				GameCooltip:SetHost (frame, myPoint, anchorPoint, x_Offset, y_Offset)
+				DetailsOctoCooltip:SetHost (frame, myPoint, anchorPoint, x_Offset, y_Offset)
 			else
-				GameCooltip:SetHost (DetailsTooltipAnchor, myPoint, anchorPoint, x_Offset, y_Offset)
+				DetailsOctoCooltip:SetHost (DetailsTooltipAnchor, myPoint, anchorPoint, x_Offset, y_Offset)
 			end
 		end
 		
@@ -1652,7 +1652,7 @@ local UnitGroupRolesAssigned = DetailsOctoCompat.UnitGroupRolesAssigned
 		
 			self:BuildInstanceBarTooltip (frame)
 			
-			local GameCooltip = GameCooltip
+			local DetailsOctoCooltip = DetailsOctoCooltip
 		
 			local esta_barra = self.barras [qual_barra] --> barra que o mouse passou em cima e ir� mostrar o tooltip
 			local objeto = esta_barra.minha_tabela --> pega a referencia da tabela --> retorna a classe_damage ou classe_heal
@@ -1676,17 +1676,17 @@ local UnitGroupRolesAssigned = DetailsOctoCompat.UnitGroupRolesAssigned
 			if (t) then
 			
 				if not _detalhes.ignore_nicktag then
-					local identity = NickTag:GetNicknameTable(objeto.serial, true) and objeto.serial or objeto.nome
-					local avatar, coords = NickTag:GetNicknameAvatar(identity, nil, true)
-					if avatar and avatar ~= "" and avatar ~= NICKTAG_DEFAULT_AVATAR then
-						local background, backgroundCoords, color = NickTag:GetNicknameBackground(identity, NICKTAG_DEFAULT_BACKGROUND, NICKTAG_DEFAULT_BACKGROUND_CORDS, {1, 1, 1}, true)
-						GameCooltip:SetBannerImage(1, avatar, 24, 24, avatarPoint, coords or avatarTexCoord, {1, 1, 1})
-						GameCooltip:SetBannerImage(2, background, nil, 30, backgroundPoint, backgroundCoords, color)
-						GameCooltip:SetBannerText(1, NickTag:GetNickname(identity, objeto.nome, true), textPoint, avatarTextColor, 13, SharedMedia:Fetch("font", _detalhes.tooltip.fontface))
+					local identity = DetailsOctoNickTag:GetNicknameTable(objeto.serial, true) and objeto.serial or objeto.nome
+					local avatar, coords = DetailsOctoNickTag:GetNicknameAvatar(identity, nil, true)
+					if avatar and avatar ~= "" and avatar ~= DetailsOctoNICKTAG_DEFAULT_AVATAR then
+						local background, backgroundCoords, color = DetailsOctoNickTag:GetNicknameBackground(identity, DetailsOctoNICKTAG_DEFAULT_BACKGROUND, DetailsOctoNICKTAG_DEFAULT_BACKGROUND_CORDS, {1, 1, 1}, true)
+						DetailsOctoCooltip:SetBannerImage(1, avatar, 24, 24, avatarPoint, coords or avatarTexCoord, {1, 1, 1})
+						DetailsOctoCooltip:SetBannerImage(2, background, nil, 30, backgroundPoint, backgroundCoords, color)
+						DetailsOctoCooltip:SetBannerText(1, DetailsOctoNickTag:GetNickname(identity, objeto.nome, true), textPoint, avatarTextColor, 13, SharedMedia:Fetch("font", _detalhes.tooltip.fontface))
 					end
 				end
 
-				GameCooltip:ShowCooltip()
+				DetailsOctoCooltip:ShowCooltip()
 			end
 		end
 		

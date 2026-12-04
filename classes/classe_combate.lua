@@ -1,7 +1,7 @@
 -- combat class object
 
 	local _detalhes = 		_G._detalhes
-	local Loc = LibStub ("AceLocale-3.0"):GetLocale ( "Details" )
+	local Loc = DetailsOctoLibStub ("AceLocale-3.0"):GetLocale ( "Details" )
 	local _
 	
 --[[global]] DETAILS_TOTALS_ONLYGROUP = true

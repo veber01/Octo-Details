@@ -12,7 +12,7 @@ local _unpack = unpack --> lua locals
 local _type = type --> lua locals
 local _math_floor = math.floor --> lua locals
 
-local SharedMedia = LibStub:GetLibrary ("LibSharedMedia-3.0")
+local SharedMedia = DetailsOctoLibStub:GetLibrary ("LibSharedMedia-3.0")
 
 local cleanfunction = function() end
 do
@@ -479,9 +479,9 @@ local BarMetaFunctions = _G [DF.GlobalWidgetControlNames ["normal_bar"]]
 		frame.MyObject.background:Show()
 		
 		if (frame.MyObject.have_tooltip) then 
-			GameCooltip2:Reset()
-			GameCooltip2:AddLine (frame.MyObject.have_tooltip)
-			GameCooltip2:ShowCooltip (frame, "tooltip")
+			DetailsOctoCooltip2:Reset()
+			DetailsOctoCooltip2:AddLine (frame.MyObject.have_tooltip)
+			DetailsOctoCooltip2:ShowCooltip (frame, "tooltip")
 		end
 
 	end
@@ -496,7 +496,7 @@ local BarMetaFunctions = _G [DF.GlobalWidgetControlNames ["normal_bar"]]
 		frame.MyObject.background:Hide()
 		
 		if (frame.MyObject.have_tooltip) then 
-			GameCooltip2:ShowMe (false)
+			DetailsOctoCooltip2:ShowMe (false)
 		end
 	end
 	

@@ -36,7 +36,7 @@ local _UnitName = UnitName
 
 local _string_replace = _detalhes.string.replace --details api
 
-local AceLocale = LibStub ("AceLocale-3.0")
+local AceLocale = DetailsOctoLibStub ("AceLocale-3.0")
 local Loc = AceLocale:GetLocale ( "Details" )
 
 local gump = 			_detalhes.gump
@@ -211,14 +211,14 @@ function _detalhes:ToolTipDead (instancia, morte, esta_barra, keydown)
 	local battleress = false
 	local lastcooldown = false
 	
-	local GameCooltip = GameCooltip
+	local DetailsOctoCooltip = DetailsOctoCooltip
 	
-	GameCooltip:Reset()
-	GameCooltip:SetType ("tooltipbar")
+	DetailsOctoCooltip:Reset()
+	DetailsOctoCooltip:SetType ("tooltipbar")
 	
-	GameCooltip:AddLine (Loc ["STRING_REPORT_LEFTCLICK"], nil, 1, _unpack (self.click_to_report_color))
-	GameCooltip:AddIcon ([[Interface\TUTORIALFRAME\UI-TUTORIAL-FRAME]], 1, 1, 12, 16, 0.015625, 0.13671875, 0.4375, 0.59765625)
-	GameCooltip:AddStatusBar (0, 1, 1, 1, 1, 1, false, {value = 100, color = {.3, .3, .3, 1}, specialSpark = false, texture = [[Interface\AddOns\Details\images\bar_serenity]]})
+	DetailsOctoCooltip:AddLine (Loc ["STRING_REPORT_LEFTCLICK"], nil, 1, _unpack (self.click_to_report_color))
+	DetailsOctoCooltip:AddIcon ([[Interface\TUTORIALFRAME\UI-TUTORIAL-FRAME]], 1, 1, 12, 16, 0.015625, 0.13671875, 0.4375, 0.59765625)
+	DetailsOctoCooltip:AddStatusBar (0, 1, 1, 1, 1, 1, false, {value = 100, color = {.3, .3, .3, 1}, specialSpark = false, texture = [[Interface\AddOns\Details\images\bar_serenity]]})
 	
 	--death parser
 	for index, event in _ipairs (eventos) do 
@@ -250,36 +250,36 @@ function _detalhes:ToolTipDead (instancia, morte, esta_barra, keydown)
 						end
 						
 						overkill = " (" .. _detalhes:ToK (overkill) .. " |cFFFF8800overkill|r)"
-						GameCooltip:AddLine ("" .. _cstr ("%.1f", time - hora_da_morte) .. "s |cFFFFFF00" .. spellname .. "|r (|cFFC6B0D9" .. source .. "|r)", "-" .. _detalhes:ToK (amount) .. overkill .. " (" .. hp .. "%)", 1, "white", "white")
+						DetailsOctoCooltip:AddLine ("" .. _cstr ("%.1f", time - hora_da_morte) .. "s |cFFFFFF00" .. spellname .. "|r (|cFFC6B0D9" .. source .. "|r)", "-" .. _detalhes:ToK (amount) .. overkill .. " (" .. hp .. "%)", 1, "white", "white")
 					else
 						overkill = ""
-						GameCooltip:AddLine ("" .. _cstr ("%.1f", time - hora_da_morte) .. "s " .. spellname .. " (|cFFC6B0D9" .. source .. "|r)", "-" .. _detalhes:ToK (amount) .. overkill .. " (" .. hp .. "%)", 1, "white", "white")
+						DetailsOctoCooltip:AddLine ("" .. _cstr ("%.1f", time - hora_da_morte) .. "s " .. spellname .. " (|cFFC6B0D9" .. source .. "|r)", "-" .. _detalhes:ToK (amount) .. overkill .. " (" .. hp .. "%)", 1, "white", "white")
 					end
 					
-					GameCooltip:AddIcon (spellicon)
+					DetailsOctoCooltip:AddIcon (spellicon)
 					
 					if (event [9]) then
 						--> friendly fire
-						GameCooltip:AddStatusBar (hp, 1, "darkorange", true, backgroud_bar_damage)
+						DetailsOctoCooltip:AddStatusBar (hp, 1, "darkorange", true, backgroud_bar_damage)
 					else
 						--> from a enemy
-						GameCooltip:AddStatusBar (hp, 1, "red", true, backgroud_bar_damage)
+						DetailsOctoCooltip:AddStatusBar (hp, 1, "red", true, backgroud_bar_damage)
 					end
 				else
 					--> heal
 					if (amount > _detalhes.deathlog_healingdone_min) then
-						GameCooltip:AddLine ("" .. _cstr ("%.1f", time - hora_da_morte) .. "s " .. spellname .. " (|cFFC6B0D9" .. source .. "|r)", "+" .. _detalhes:ToK (amount) .. " (" .. hp .. "%)", 1, "white", "white")
-						GameCooltip:AddIcon (spellicon)
-						GameCooltip:AddStatusBar (hp, 1, "green", true) --, backgroud_bar_heal
+						DetailsOctoCooltip:AddLine ("" .. _cstr ("%.1f", time - hora_da_morte) .. "s " .. spellname .. " (|cFFC6B0D9" .. source .. "|r)", "+" .. _detalhes:ToK (amount) .. " (" .. hp .. "%)", 1, "white", "white")
+						DetailsOctoCooltip:AddIcon (spellicon)
+						DetailsOctoCooltip:AddStatusBar (hp, 1, "green", true) --, backgroud_bar_heal
 					end
 				end
 				
 			elseif (type (evtype) == "number") then
 				if (evtype == 1) then
 					--> cooldown
-					GameCooltip:AddLine ("" .. _cstr ("%.1f", time - hora_da_morte) .. "s " .. spellname .. " (" .. source .. ")", "cooldown (" .. hp .. "%)", 1, "white", "white")
-					GameCooltip:AddIcon (spellicon)
-					GameCooltip:AddStatusBar (100, 1, "yellow", true)
+					DetailsOctoCooltip:AddLine ("" .. _cstr ("%.1f", time - hora_da_morte) .. "s " .. spellname .. " (" .. source .. ")", "cooldown (" .. hp .. "%)", 1, "white", "white")
+					DetailsOctoCooltip:AddIcon (spellicon)
+					DetailsOctoCooltip:AddStatusBar (100, 1, "yellow", true)
 					
 				elseif (evtype == 2 and not battleress) then
 					--> battle ress
@@ -291,51 +291,51 @@ function _detalhes:ToolTipDead (instancia, morte, esta_barra, keydown)
 				
 				elseif (evtype == 4) then
 					--> debuff
-					GameCooltip:AddLine ("" .. _cstr ("%.1f", time - hora_da_morte) .. "s [x" .. amount .. "] " .. spellname .. " (" .. source .. ")", "debuff (" .. hp .. "%)", 1, "white", "white")
-					GameCooltip:AddIcon (spellicon)
-					GameCooltip:AddStatusBar (100, 1, "purple", true)
+					DetailsOctoCooltip:AddLine ("" .. _cstr ("%.1f", time - hora_da_morte) .. "s [x" .. amount .. "] " .. spellname .. " (" .. source .. ")", "debuff (" .. hp .. "%)", 1, "white", "white")
+					DetailsOctoCooltip:AddIcon (spellicon)
+					DetailsOctoCooltip:AddStatusBar (100, 1, "purple", true)
 				
 				end
 			end
 		end
 	end
 
-	GameCooltip:AddLine (morte [6] .. " " .. Loc ["STRING_TIME_OF_DEATH"] , "-- -- -- ", 1, "white")
-	GameCooltip:AddIcon ("Interface\\AddOns\\Details\\images\\small_icons", 1, 1, nil, nil, .75, 1, 0, 1)
-	GameCooltip:AddStatusBar (0, 1, .5, .5, .5, .5, false, {value = 100, color = {.5, .5, .5, 1}, specialSpark = false, texture = [[Interface\AddOns\Details\images\bar4_vidro]]})
+	DetailsOctoCooltip:AddLine (morte [6] .. " " .. Loc ["STRING_TIME_OF_DEATH"] , "-- -- -- ", 1, "white")
+	DetailsOctoCooltip:AddIcon ("Interface\\AddOns\\Details\\images\\small_icons", 1, 1, nil, nil, .75, 1, 0, 1)
+	DetailsOctoCooltip:AddStatusBar (0, 1, .5, .5, .5, .5, false, {value = 100, color = {.5, .5, .5, 1}, specialSpark = false, texture = [[Interface\AddOns\Details\images\bar4_vidro]]})
 	
 	if (battleress) then
 		local nome_magia, _, icone_magia = _GetSpellInfo (battleress [2])
-		GameCooltip:AddLine ("+" .. _cstr ("%.1f", battleress[4] - hora_da_morte) .. "s " .. nome_magia .. " (" .. battleress[6] .. ")", "", 1, "white")
-		GameCooltip:AddIcon ("Interface\\Glues\\CharacterSelect\\Glues-AddOn-Icons", 1, 1, nil, nil, .75, 1, 0, 1)
-		GameCooltip:AddStatusBar (0, 1, .5, .5, .5, .5, false, {value = 100, color = {.5, .5, .5, 1}, specialSpark = false, texture = [[Interface\AddOns\Details\images\bar4_vidro]]})
+		DetailsOctoCooltip:AddLine ("+" .. _cstr ("%.1f", battleress[4] - hora_da_morte) .. "s " .. nome_magia .. " (" .. battleress[6] .. ")", "", 1, "white")
+		DetailsOctoCooltip:AddIcon ("Interface\\Glues\\CharacterSelect\\Glues-AddOn-Icons", 1, 1, nil, nil, .75, 1, 0, 1)
+		DetailsOctoCooltip:AddStatusBar (0, 1, .5, .5, .5, .5, false, {value = 100, color = {.5, .5, .5, 1}, specialSpark = false, texture = [[Interface\AddOns\Details\images\bar4_vidro]]})
 	end
 	
 	if (lastcooldown) then
 		if (lastcooldown[3] == 1) then 
 			local nome_magia, _, icone_magia = _GetSpellInfo (lastcooldown [2])
-			GameCooltip:AddLine (_cstr ("%.1f", lastcooldown[4] - hora_da_morte) .. "s " .. nome_magia .. " (" .. Loc ["STRING_LAST_COOLDOWN"] .. ")")
-			GameCooltip:AddIcon (icone_magia)
+			DetailsOctoCooltip:AddLine (_cstr ("%.1f", lastcooldown[4] - hora_da_morte) .. "s " .. nome_magia .. " (" .. Loc ["STRING_LAST_COOLDOWN"] .. ")")
+			DetailsOctoCooltip:AddIcon (icone_magia)
 		else
-			GameCooltip:AddLine (Loc ["STRING_NOLAST_COOLDOWN"])
-			GameCooltip:AddIcon ([[Interface\CHARACTERFRAME\UI-Player-PlayTimeUnhealthy]], 1, 1, 18, 18)
+			DetailsOctoCooltip:AddLine (Loc ["STRING_NOLAST_COOLDOWN"])
+			DetailsOctoCooltip:AddIcon ([[Interface\CHARACTERFRAME\UI-Player-PlayTimeUnhealthy]], 1, 1, 18, 18)
 		end
-			GameCooltip:AddStatusBar (0, 1, 1, 1, 1, 1, false, {value = 100, color = {.3, .3, .3, 1}, specialSpark = false, texture = [[Interface\AddOns\Details\images\bar_serenity]]})
+			DetailsOctoCooltip:AddStatusBar (0, 1, 1, 1, 1, 1, false, {value = 100, color = {.3, .3, .3, 1}, specialSpark = false, texture = [[Interface\AddOns\Details\images\bar_serenity]]})
 	end
 
-	GameCooltip:SetOption ("StatusBarHeightMod", -6)
-	GameCooltip:SetOption ("FixedWidth", (type (_detalhes.death_tooltip_width) == "number" and _detalhes.death_tooltip_width) or 300)
+	DetailsOctoCooltip:SetOption ("StatusBarHeightMod", -6)
+	DetailsOctoCooltip:SetOption ("FixedWidth", (type (_detalhes.death_tooltip_width) == "number" and _detalhes.death_tooltip_width) or 300)
 
-	GameCooltip:SetOption ("TextSize", _detalhes.tooltip.fontsize)
-	GameCooltip:SetOption ("TextFont",  _detalhes.tooltip.fontface)
+	DetailsOctoCooltip:SetOption ("TextSize", _detalhes.tooltip.fontsize)
+	DetailsOctoCooltip:SetOption ("TextFont",  _detalhes.tooltip.fontface)
 	
-	GameCooltip:SetOption ("LeftBorderSize", -4)
-	GameCooltip:SetOption ("RightBorderSize", 5)
-	GameCooltip:SetOption ("StatusBarTexture", [[Interface\AddOns\Details\images\bar4_reverse]])
-	GameCooltip:SetOption ("StatusBarTexture", [[Interface\AddOns\Details\images\BantoBar]])
-	GameCooltip:SetWallpaper (1, [[Interface\SPELLBOOK\Spellbook-Page-1]], {.6, 0.1, 0.64453125, 0}, {.8, .8, .8, 0.2}, true)
+	DetailsOctoCooltip:SetOption ("LeftBorderSize", -4)
+	DetailsOctoCooltip:SetOption ("RightBorderSize", 5)
+	DetailsOctoCooltip:SetOption ("StatusBarTexture", [[Interface\AddOns\Details\images\bar4_reverse]])
+	DetailsOctoCooltip:SetOption ("StatusBarTexture", [[Interface\AddOns\Details\images\BantoBar]])
+	DetailsOctoCooltip:SetWallpaper (1, [[Interface\SPELLBOOK\Spellbook-Page-1]], {.6, 0.1, 0.64453125, 0}, {.8, .8, .8, 0.2}, true)
 	
-	GameCooltip:SetBackdrop (1, _detalhes.tooltip_backdrop, backgroundColor, _detalhes.tooltip_border_color)
+	DetailsOctoCooltip:SetBackdrop (1, _detalhes.tooltip_backdrop, backgroundColor, _detalhes.tooltip_border_color)
 	
 	local myPoint = _detalhes.tooltip.anchor_point
 	local anchorPoint = _detalhes.tooltip.anchor_relative
@@ -343,12 +343,12 @@ function _detalhes:ToolTipDead (instancia, morte, esta_barra, keydown)
 	local y_Offset = _detalhes.tooltip.anchor_offset[2]
 	
 	if (_detalhes.tooltip.anchored_to == 1) then
-		GameCooltip:SetHost (esta_barra, myPoint, anchorPoint, x_Offset, y_Offset)
+		DetailsOctoCooltip:SetHost (esta_barra, myPoint, anchorPoint, x_Offset, y_Offset)
 	else
-		GameCooltip:SetHost (DetailsTooltipAnchor, myPoint, anchorPoint, x_Offset, y_Offset)
+		DetailsOctoCooltip:SetHost (DetailsTooltipAnchor, myPoint, anchorPoint, x_Offset, y_Offset)
 	end
 	
-	GameCooltip:ShowCooltip()
+	DetailsOctoCooltip:ShowCooltip()
 	
 end
 
@@ -379,6 +379,18 @@ local ReportSingleDeathFunc = function (IsCurrent, IsReverse, AmtLines)
 	
 end
 
+local function GetDeathReportSpellText(spell, useLink, isDamage)
+	local spellId = tonumber(spell)
+	if useLink and spellId then
+		local linkId = isDamage and spellId == 1 and 6603 or spellId
+		if not isDamage or linkId > 10 then
+			local link = GetSpellLink(linkId)
+			if link then return link end
+		end
+	end
+	return _GetSpellInfo(spellId or spell) or tostring(spell or UNKNOWN or "Unknown")
+end
+
 function atributo_misc:ReportSingleDeadLine (morte, instancia)
 
 	local barra = instancia.barras [morte.minha_barra]
@@ -405,17 +417,8 @@ function atributo_misc:ReportSingleDeadLine (morte, instancia)
 		if (evento [1] and type (evento [1]) == "boolean") then --> damage
 			if (evento [3]) then
 				local elapsed = _cstr ("%.1f", evento [4] - time_of_death) .."s"
-				local spellname, _, spellicon = _GetSpellInfo (evento [2])
-				local spelllink
-				
-				if (evento [2] == 1) then
-					spelllink = GetSpellLink (6603)
-				elseif (evento [2] > 10) then
-					spelllink = GetSpellLink (evento [2])
-				else
-					spelllink = spellname
-				end
-				
+				local spelllink = GetDeathReportSpellText(evento[2], true, true)
+
 				local source = _detalhes:GetOnlyName (evento [6])
 				local amount = evento [3]
 				local hp = _math_floor (evento [5] / max_health * 100)
@@ -432,9 +435,9 @@ function atributo_misc:ReportSingleDeadLine (morte, instancia)
 			
 			if (amount > _detalhes.deathlog_healingdone_min) then
 				local elapsed = _cstr ("%.1f", evento [4] - time_of_death) .."s"
-				local spelllink = GetSpellLink (evento [2])
+				local spelllink = GetDeathReportSpellText(evento[2], true)
 				local source = _detalhes:GetOnlyName (evento [6])
-				local spellname, _, spellicon = _GetSpellInfo (evento [2])
+				local spellname = GetDeathReportSpellText(evento[2], false)
 				
 				local hp = _math_floor (evento [5] / max_health * 100)
 				if (hp > 100) then 
@@ -451,9 +454,8 @@ function atributo_misc:ReportSingleDeadLine (morte, instancia)
 		elseif (type (evento [1]) == "number" and evento [1] == 4) then --> debuff
 			
 			local elapsed = _cstr ("%.1f", evento [4] - time_of_death) .."s"
-			local spelllink = GetSpellLink (evento [2])
+			local spelllink = GetDeathReportSpellText(evento[2], true)
 			local source = _detalhes:GetOnlyName (evento [6])
-			local spellname, _, spellicon = _GetSpellInfo (evento [2])
 			local stacks = evento [3]
 			local hp = _math_floor (evento [5] / max_health * 100)
 			if (hp > 100) then 
@@ -1054,30 +1056,30 @@ function atributo_misc:ToolTipCC (instancia, numero, barra)
 		
 		--> quantidade
 		local nome_magia, _, icone_magia = _GetSpellInfo (_spellid)
-		GameCooltip:AddLine (nome_magia, _tabela.cc_break .. " (" .. _cstr ("%.1f", _tabela.cc_break / meu_total * 100) .. "%)")
-		GameCooltip:AddIcon (icone_magia, nil, nil, lineHeight, lineHeight, icon_border.L, icon_border.R, icon_border.T, icon_border.B)
+		DetailsOctoCooltip:AddLine (nome_magia, _tabela.cc_break .. " (" .. _cstr ("%.1f", _tabela.cc_break / meu_total * 100) .. "%)")
+		DetailsOctoCooltip:AddIcon (icone_magia, nil, nil, lineHeight, lineHeight, icon_border.L, icon_border.R, icon_border.T, icon_border.B)
 		_detalhes:AddTooltipHeaderStatusbar (r, g, b, barAlha)
 		
 		--> o que quebrou
 		local quebrou_oque = _tabela.cc_break_oque
 		for spellid_quebrada, amt_quebrada in _pairs (_tabela.cc_break_oque) do 
 			local nome_magia, _, icone_magia = _GetSpellInfo (spellid_quebrada)
-			GameCooltip:AddLine (nome_magia, amt_quebrada .. "  ")
-			GameCooltip:AddIcon ([[Interface\Buttons\UI-GroupLoot-Pass-Down]], nil, 1, 14, 14)
-			GameCooltip:AddIcon (icone_magia, nil, 2, icon_size.W, icon_size.H, icon_border.L, icon_border.R, icon_border.T, icon_border.B)
-			GameCooltip:AddStatusBar (100, 1, 1, 0, 0, .2)
+			DetailsOctoCooltip:AddLine (nome_magia, amt_quebrada .. "  ")
+			DetailsOctoCooltip:AddIcon ([[Interface\Buttons\UI-GroupLoot-Pass-Down]], nil, 1, 14, 14)
+			DetailsOctoCooltip:AddIcon (icone_magia, nil, 2, icon_size.W, icon_size.H, icon_border.L, icon_border.R, icon_border.T, icon_border.B)
+			DetailsOctoCooltip:AddStatusBar (100, 1, 1, 0, 0, .2)
 		end
 		
 		--> em quem quebrou
 		for target_name, amount in _pairs (_tabela.targets) do
-			GameCooltip:AddLine (target_name .. ": ", amount .. "  ")
+			DetailsOctoCooltip:AddLine (target_name .. ": ", amount .. "  ")
 			
 			local classe = _detalhes:GetClass (target_name)
-			GameCooltip:AddIcon ([[Interface\AddOns\Details\images\espadas]], nil, 1, lineHeight, lineHeight)
+			DetailsOctoCooltip:AddIcon ([[Interface\AddOns\Details\images\espadas]], nil, 1, lineHeight, lineHeight)
 			if (classe) then	
-				GameCooltip:AddIcon ([[Interface\AddOns\Details\images\classes_small]], nil, 2, lineHeight, lineHeight, unpack (_detalhes.class_coords [classe]))
+				DetailsOctoCooltip:AddIcon ([[Interface\AddOns\Details\images\classes_small]], nil, 2, lineHeight, lineHeight, unpack (_detalhes.class_coords [classe]))
 			else
-				GameCooltip:AddIcon ("Interface\\LFGFRAME\\LFGROLE_BW", nil, 2, lineHeight, lineHeight, .25, .5, 0, 1)
+				DetailsOctoCooltip:AddIcon ("Interface\\LFGFRAME\\LFGROLE_BW", nil, 2, lineHeight, lineHeight, .25, .5, 0, 1)
 			end
 			
 			_detalhes:AddTooltipBackgroundStatusbar()
@@ -1117,8 +1119,8 @@ function atributo_misc:ToolTipDispell (instancia, numero, barra)
 		for i = 1, _math_min (25, #meus_dispells) do
 			local esta_habilidade = meus_dispells[i]
 			local nome_magia, _, icone_magia = _GetSpellInfo (esta_habilidade[1])
-			GameCooltip:AddLine (nome_magia, esta_habilidade[2].." (".._cstr("%.1f", esta_habilidade[2]/meu_total*100).."%)")
-			GameCooltip:AddIcon (icone_magia, nil, nil, icon_size.W, icon_size.H, icon_border.L, icon_border.R, icon_border.T, icon_border.B)
+			DetailsOctoCooltip:AddLine (nome_magia, esta_habilidade[2].." (".._cstr("%.1f", esta_habilidade[2]/meu_total*100).."%)")
+			DetailsOctoCooltip:AddIcon (icone_magia, nil, nil, icon_size.W, icon_size.H, icon_border.L, icon_border.R, icon_border.T, icon_border.B)
 			_detalhes:AddTooltipBackgroundStatusbar()
 		end
 	else
@@ -1139,8 +1141,8 @@ function atributo_misc:ToolTipDispell (instancia, numero, barra)
 		for i = 1, _math_min (25, #buffs_dispelados) do
 			local esta_habilidade = buffs_dispelados[i]
 			local nome_magia, _, icone_magia = _GetSpellInfo (esta_habilidade[1])
-			GameCooltip:AddLine (nome_magia, esta_habilidade[2].." (".._cstr("%.1f", esta_habilidade[2]/meu_total*100).."%)")
-			GameCooltip:AddIcon (icone_magia, nil, nil, icon_size.W, icon_size.H, icon_border.L, icon_border.R, icon_border.T, icon_border.B)
+			DetailsOctoCooltip:AddLine (nome_magia, esta_habilidade[2].." (".._cstr("%.1f", esta_habilidade[2]/meu_total*100).."%)")
+			DetailsOctoCooltip:AddIcon (icone_magia, nil, nil, icon_size.W, icon_size.H, icon_border.L, icon_border.R, icon_border.T, icon_border.B)
 			_detalhes:AddTooltipBackgroundStatusbar()
 		end
 	end
@@ -1161,7 +1163,7 @@ function atributo_misc:ToolTipDispell (instancia, numero, barra)
 			break
 		end
 		
-		GameCooltip:AddLine (alvos_dispelados[i][1], _detalhes:comma_value (alvos_dispelados[i][2]) .." (".._cstr ("%.1f", alvos_dispelados[i][3]).."%)")
+		DetailsOctoCooltip:AddLine (alvos_dispelados[i][1], _detalhes:comma_value (alvos_dispelados[i][2]) .." (".._cstr ("%.1f", alvos_dispelados[i][3]).."%)")
 		_detalhes:AddTooltipBackgroundStatusbar()
 		
 		local targetActor = instancia.showing[4]:PegarCombatente (_, alvos_dispelados[i][1])
@@ -1172,9 +1174,9 @@ function atributo_misc:ToolTipDispell (instancia, numero, barra)
 				classe = "UNKNOW"
 			end
 			if (classe == "UNKNOW") then
-				GameCooltip:AddIcon ("Interface\\LFGFRAME\\LFGROLE_BW", nil, nil, 14, 14, .25, .5, 0, 1)
+				DetailsOctoCooltip:AddIcon ("Interface\\LFGFRAME\\LFGROLE_BW", nil, nil, 14, 14, .25, .5, 0, 1)
 			else
-				GameCooltip:AddIcon ("Interface\\AddOns\\Details\\images\\classes_small", nil, nil, 14, 14, _unpack (_detalhes.class_coords [classe]))
+				DetailsOctoCooltip:AddIcon ("Interface\\AddOns\\Details\\images\\classes_small", nil, nil, 14, 14, _unpack (_detalhes.class_coords [classe]))
 			end
 		end
 	end
@@ -1223,9 +1225,9 @@ function atributo_misc:ToolTipDispell (instancia, numero, barra)
 				end
 			
 				local n = _table [1]:gsub (("%s%<.*"), "")
-				GameCooltip:AddLine (n, _table [2] .. " (" .. _math_floor (_table [2]/self.dispell*100) .. "%)")
+				DetailsOctoCooltip:AddLine (n, _table [2] .. " (" .. _math_floor (_table [2]/self.dispell*100) .. "%)")
 				_detalhes:AddTooltipBackgroundStatusbar()
-				GameCooltip:AddIcon ([[Interface\AddOns\Details\images\classes_small]], 1, 1, 14, 14, 0.25, 0.49609375, 0.75, 1)
+				DetailsOctoCooltip:AddIcon ([[Interface\AddOns\Details\images\classes_small]], 1, 1, 14, 14, 0.25, 0.49609375, 0.75, 1)
 			end
 		end
 			
@@ -1280,21 +1282,21 @@ function atributo_misc:ToolTipDebuffUptime (instancia, numero, barra)
 				
 				local minutos, segundos = _math_floor (esta_habilidade[2]/60), _math_floor (esta_habilidade[2]%60)
 				if (esta_habilidade[2] >= _combat_time) then
-					--GameCooltip:AddLine (nome_magia, minutos .. "m " .. segundos .. "s" .. " (" .. _cstr ("%.1f", esta_habilidade[2] / _combat_time * 100) .. "%)", nil, "gray", "gray")
-					--GameCooltip:AddStatusBar (100, nil, 1, 0, 1, .3, false)
+					--DetailsOctoCooltip:AddLine (nome_magia, minutos .. "m " .. segundos .. "s" .. " (" .. _cstr ("%.1f", esta_habilidade[2] / _combat_time * 100) .. "%)", nil, "gray", "gray")
+					--DetailsOctoCooltip:AddStatusBar (100, nil, 1, 0, 1, .3, false)
 				elseif (minutos > 0) then
-					GameCooltip:AddLine (nome_magia, minutos .. "m " .. segundos .. "s" .. " (" .. _cstr ("%.1f", esta_habilidade[2] / _combat_time * 100) .. "%)")
+					DetailsOctoCooltip:AddLine (nome_magia, minutos .. "m " .. segundos .. "s" .. " (" .. _cstr ("%.1f", esta_habilidade[2] / _combat_time * 100) .. "%)")
 					_detalhes:AddTooltipBackgroundStatusbar (false, esta_habilidade[2] / _combat_time * 100)
 				else
-					GameCooltip:AddLine (nome_magia, segundos .. "s" .. " (" .. _cstr ("%.1f", esta_habilidade[2] / _combat_time * 100) .. "%)")
+					DetailsOctoCooltip:AddLine (nome_magia, segundos .. "s" .. " (" .. _cstr ("%.1f", esta_habilidade[2] / _combat_time * 100) .. "%)")
 					_detalhes:AddTooltipBackgroundStatusbar (false, esta_habilidade[2] / _combat_time * 100)
 				end
 				
-				GameCooltip:AddIcon (icone_magia, nil, nil, icon_size.W, icon_size.H, icon_border.L, icon_border.R, icon_border.T, icon_border.B)
+				DetailsOctoCooltip:AddIcon (icone_magia, nil, nil, icon_size.W, icon_size.H, icon_border.L, icon_border.R, icon_border.T, icon_border.B)
 			end
 		end
 	else
-		GameCooltip:AddLine (Loc ["STRING_NO_SPELL"]) 
+		DetailsOctoCooltip:AddLine (Loc ["STRING_NO_SPELL"]) 
 	end
 	
 	return true
@@ -1341,21 +1343,21 @@ function atributo_misc:ToolTipBuffUptime (instancia, numero, barra)
 				
 				local minutos, segundos = _math_floor (esta_habilidade[2]/60), _math_floor (esta_habilidade[2]%60)
 				if (esta_habilidade[2] >= _combat_time) then
-					--GameCooltip:AddLine (nome_magia, minutos .. "m " .. segundos .. "s" .. " (" .. _cstr ("%.1f", esta_habilidade[2] / _combat_time * 100) .. "%)", nil, "gray", "gray")
-					--GameCooltip:AddStatusBar (100, nil, 1, 0, 1, .3, false)
+					--DetailsOctoCooltip:AddLine (nome_magia, minutos .. "m " .. segundos .. "s" .. " (" .. _cstr ("%.1f", esta_habilidade[2] / _combat_time * 100) .. "%)", nil, "gray", "gray")
+					--DetailsOctoCooltip:AddStatusBar (100, nil, 1, 0, 1, .3, false)
 				elseif (minutos > 0) then
-					GameCooltip:AddLine (nome_magia, minutos .. "m " .. segundos .. "s" .. " (" .. _cstr ("%.1f", percent) .. "%)")
+					DetailsOctoCooltip:AddLine (nome_magia, minutos .. "m " .. segundos .. "s" .. " (" .. _cstr ("%.1f", percent) .. "%)")
 					_detalhes:AddTooltipBackgroundStatusbar (false, percent)
 				else
-					GameCooltip:AddLine (nome_magia, segundos .. "s" .. " (" .. _cstr ("%.1f", percent) .. "%)")
+					DetailsOctoCooltip:AddLine (nome_magia, segundos .. "s" .. " (" .. _cstr ("%.1f", percent) .. "%)")
 					_detalhes:AddTooltipBackgroundStatusbar (false, percent)
 				end
 				
-				GameCooltip:AddIcon (icone_magia, nil, nil, icon_size.W, icon_size.H, icon_border.L, icon_border.R, icon_border.T, icon_border.B)
+				DetailsOctoCooltip:AddIcon (icone_magia, nil, nil, icon_size.W, icon_size.H, icon_border.L, icon_border.R, icon_border.T, icon_border.B)
 			end
 		end
 	else
-		GameCooltip:AddLine (Loc ["STRING_NO_SPELL"]) 
+		DetailsOctoCooltip:AddLine (Loc ["STRING_NO_SPELL"]) 
 	end
 	
 	return true
@@ -1393,12 +1395,12 @@ function atributo_misc:ToolTipDefensiveCooldowns (instancia, numero, barra)
 		for i = 1, _math_min (25, #cooldowns_usados) do
 			local esta_habilidade = cooldowns_usados[i]
 			local nome_magia, _, icone_magia = _GetSpellInfo (esta_habilidade[1])
-			GameCooltip:AddLine (nome_magia, esta_habilidade[2].." (".._cstr("%.1f", esta_habilidade[2]/meu_total*100).."%)")
-			GameCooltip:AddIcon (icone_magia, nil, nil, icon_size.W, icon_size.H, icon_border.L, icon_border.R, icon_border.T, icon_border.B)
+			DetailsOctoCooltip:AddLine (nome_magia, esta_habilidade[2].." (".._cstr("%.1f", esta_habilidade[2]/meu_total*100).."%)")
+			DetailsOctoCooltip:AddIcon (icone_magia, nil, nil, icon_size.W, icon_size.H, icon_border.L, icon_border.R, icon_border.T, icon_border.B)
 			_detalhes:AddTooltipBackgroundStatusbar()
 		end
 	else
-		GameCooltip:AddLine (Loc ["STRING_NO_SPELL"]) 
+		DetailsOctoCooltip:AddLine (Loc ["STRING_NO_SPELL"]) 
 	end
 
 --> targets
@@ -1415,10 +1417,10 @@ function atributo_misc:ToolTipDefensiveCooldowns (instancia, numero, barra)
 	
 	if (#alvos > 0) then
 		for i = 1, _math_min (25, #alvos) do
-			GameCooltip:AddLine (_detalhes:GetOnlyName (alvos[i][1]) .. ": ", alvos[i][2], 1, "white", "white")
+			DetailsOctoCooltip:AddLine (_detalhes:GetOnlyName (alvos[i][1]) .. ": ", alvos[i][2], 1, "white", "white")
 			_detalhes:AddTooltipBackgroundStatusbar()
 			
-			GameCooltip:AddIcon ("Interface\\Icons\\PALADIN_HOLY", nil, nil, icon_size.W, icon_size.H, icon_border.L, icon_border.R, icon_border.T, icon_border.B)
+			DetailsOctoCooltip:AddIcon ("Interface\\Icons\\PALADIN_HOLY", nil, nil, icon_size.W, icon_size.H, icon_border.L, icon_border.R, icon_border.T, icon_border.B)
 			
 			local targetActor = instancia.showing[4]:PegarCombatente (_, alvos[i][1])
 			if (targetActor) then
@@ -1427,14 +1429,14 @@ function atributo_misc:ToolTipDefensiveCooldowns (instancia, numero, barra)
 					classe = "UNKNOW"
 				end
 				if (classe == "UNKNOW") then
-					GameCooltip:AddIcon ("Interface\\LFGFRAME\\LFGROLE_BW", nil, nil, 14, 14, .25, .5, 0, 1)
+					DetailsOctoCooltip:AddIcon ("Interface\\LFGFRAME\\LFGROLE_BW", nil, nil, 14, 14, .25, .5, 0, 1)
 				else
 					local specID = _detalhes:GetSpec (alvos[i][1])
 					if (specID) then
 						local texture, l, r, t, b = _detalhes:GetSpecIcon (specID, false)
-						GameCooltip:AddIcon (texture, 1, 1, lineHeight, lineHeight, l, r, t, b)
+						DetailsOctoCooltip:AddIcon (texture, 1, 1, lineHeight, lineHeight, l, r, t, b)
 					else
-						GameCooltip:AddIcon ("Interface\\AddOns\\Details\\images\\classes_small", nil, nil, 14, 14, _unpack (_detalhes.class_coords [classe]))
+						DetailsOctoCooltip:AddIcon ("Interface\\AddOns\\Details\\images\\classes_small", nil, nil, 14, 14, _unpack (_detalhes.class_coords [classe]))
 					end
 				end
 			end
@@ -1475,12 +1477,12 @@ function atributo_misc:ToolTipRess (instancia, numero, barra)
 		for i = 1, _math_min (3, #meus_ress) do
 			local esta_habilidade = meus_ress[i]
 			local nome_magia, _, icone_magia = _GetSpellInfo (esta_habilidade[1])
-			GameCooltip:AddLine (nome_magia, esta_habilidade[2] .. " (" .. _cstr ("%.1f", floor (esta_habilidade[2]) / floor (meu_total) * 100).."%)")
-			GameCooltip:AddIcon (icone_magia, nil, nil, lineHeight, lineHeight, icon_border.L, icon_border.R, icon_border.T, icon_border.B)
+			DetailsOctoCooltip:AddLine (nome_magia, esta_habilidade[2] .. " (" .. _cstr ("%.1f", floor (esta_habilidade[2]) / floor (meu_total) * 100).."%)")
+			DetailsOctoCooltip:AddIcon (icone_magia, nil, nil, lineHeight, lineHeight, icon_border.L, icon_border.R, icon_border.T, icon_border.B)
 			_detalhes:AddTooltipBackgroundStatusbar()
 		end
 	else
-		GameCooltip:AddLine (Loc ["STRING_NO_SPELL"]) 
+		DetailsOctoCooltip:AddLine (Loc ["STRING_NO_SPELL"]) 
 	end
 
 --> quem foi que o cara reviveu
@@ -1497,7 +1499,7 @@ function atributo_misc:ToolTipRess (instancia, numero, barra)
 	
 	if (#alvos > 0) then
 		for i = 1, _math_min (3, #alvos) do
-			GameCooltip:AddLine (alvos[i][1], alvos[i][2])
+			DetailsOctoCooltip:AddLine (alvos[i][1], alvos[i][2])
 			_detalhes:AddTooltipBackgroundStatusbar()
 			
 			local targetActor = instancia.showing[4]:PegarCombatente (_, alvos[i][1])
@@ -1507,14 +1509,14 @@ function atributo_misc:ToolTipRess (instancia, numero, barra)
 					classe = "UNKNOW"
 				end
 				if (classe == "UNKNOW") then
-					GameCooltip:AddIcon ("Interface\\LFGFRAME\\LFGROLE_BW", nil, nil, lineHeight, lineHeight, .25, .5, 0, 1)
+					DetailsOctoCooltip:AddIcon ("Interface\\LFGFRAME\\LFGROLE_BW", nil, nil, lineHeight, lineHeight, .25, .5, 0, 1)
 				else
 					local specID = _detalhes:GetSpec (alvos[i][1])
 					if (specID) then
 						local texture, l, r, t, b = _detalhes:GetSpecIcon (specID, false)
-						GameCooltip:AddIcon (texture, 1, 1, lineHeight, lineHeight, l, r, t, b)
+						DetailsOctoCooltip:AddIcon (texture, 1, 1, lineHeight, lineHeight, l, r, t, b)
 					else
-						GameCooltip:AddIcon ("Interface\\AddOns\\Details\\images\\classes_small", nil, nil, lineHeight, lineHeight, _unpack (_detalhes.class_coords [classe]))
+						DetailsOctoCooltip:AddIcon ("Interface\\AddOns\\Details\\images\\classes_small", nil, nil, lineHeight, lineHeight, _unpack (_detalhes.class_coords [classe]))
 					end
 				end
 			end
@@ -1557,8 +1559,8 @@ function atributo_misc:ToolTipInterrupt (instancia, numero, barra)
 		for i = 1, _math_min (25, #meus_interrupts) do
 			local esta_habilidade = meus_interrupts[i]
 			local nome_magia, _, icone_magia = _GetSpellInfo (esta_habilidade[1])
-			GameCooltip:AddLine (nome_magia, esta_habilidade[2].." (".._cstr("%.1f", floor (esta_habilidade[2])/floor (meu_total)*100).."%)")
-			GameCooltip:AddIcon (icone_magia, nil, nil, icon_size.W, icon_size.H, icon_border.L, icon_border.R, icon_border.T, icon_border.B)
+			DetailsOctoCooltip:AddLine (nome_magia, esta_habilidade[2].." (".._cstr("%.1f", floor (esta_habilidade[2])/floor (meu_total)*100).."%)")
+			DetailsOctoCooltip:AddIcon (icone_magia, nil, nil, icon_size.W, icon_size.H, icon_border.L, icon_border.R, icon_border.T, icon_border.B)
 			_detalhes:AddTooltipBackgroundStatusbar()
 		end
 	else
@@ -1580,8 +1582,8 @@ function atributo_misc:ToolTipInterrupt (instancia, numero, barra)
 		for i = 1, _math_min (25, #habilidades_interrompidas) do
 			local esta_habilidade = habilidades_interrompidas[i]
 			local nome_magia, _, icone_magia = _GetSpellInfo (esta_habilidade[1])
-			GameCooltip:AddLine (nome_magia, esta_habilidade[2].." (".._cstr("%.1f", floor (esta_habilidade[2])/floor (meu_total)*100).."%)")
-			GameCooltip:AddIcon (icone_magia, nil, nil, icon_size.W, icon_size.H, icon_border.L, icon_border.R, icon_border.T, icon_border.B)
+			DetailsOctoCooltip:AddLine (nome_magia, esta_habilidade[2].." (".._cstr("%.1f", floor (esta_habilidade[2])/floor (meu_total)*100).."%)")
+			DetailsOctoCooltip:AddIcon (icone_magia, nil, nil, icon_size.W, icon_size.H, icon_border.L, icon_border.R, icon_border.T, icon_border.B)
 			_detalhes:AddTooltipBackgroundStatusbar()
 		end
 	end
@@ -1630,9 +1632,9 @@ function atributo_misc:ToolTipInterrupt (instancia, numero, barra)
 				end
 			
 				local n = _table [1]:gsub (("%s%<.*"), "")
-				GameCooltip:AddLine (n, _table [2] .. " (" .. _math_floor (_table [2]/self.interrupt*100) .. "%)")
+				DetailsOctoCooltip:AddLine (n, _table [2] .. " (" .. _math_floor (_table [2]/self.interrupt*100) .. "%)")
 				_detalhes:AddTooltipBackgroundStatusbar()
-				GameCooltip:AddIcon ([[Interface\AddOns\Details\images\classes_small]], 1, 1, 14, 14, 0.25, 0.49609375, 0.75, 1)
+				DetailsOctoCooltip:AddIcon ([[Interface\AddOns\Details\images\classes_small]], 1, 1, 14, 14, 0.25, 0.49609375, 0.75, 1)
 			end
 		end
 			

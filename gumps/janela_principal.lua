@@ -2,10 +2,10 @@
 --note: this file need a major clean up especially on function creation.
 
 local _detalhes = 		_G._detalhes
-local Loc = LibStub ("AceLocale-3.0"):GetLocale ( "Details" )
+local Loc = DetailsOctoLibStub ("AceLocale-3.0"):GetLocale ( "Details" )
 local _
 local gump = 			_detalhes.gump
-local SharedMedia = LibStub:GetLibrary ("LibSharedMedia-3.0")
+local SharedMedia = DetailsOctoLibStub:GetLibrary ("LibSharedMedia-3.0")
 
 local atributos = _detalhes.atributos
 local sub_atributos = _detalhes.sub_atributos
@@ -1713,11 +1713,11 @@ local lockFunctionOnEnter = function (self)
 		self.label:SetTextColor (1, 1, 1, .6)
 
 		_detalhes:CooltipPreset (2.1)
-		GameCooltip:SetOption ("FixedWidth", 180)
-		GameCooltip:AddFromTable (lockButtonTooltip)
+		DetailsOctoCooltip:SetOption ("FixedWidth", 180)
+		DetailsOctoCooltip:AddFromTable (lockButtonTooltip)
 
-		GameCooltip:SetOwner (self)
-		GameCooltip:ShowCooltip()
+		DetailsOctoCooltip:SetOwner (self)
+		DetailsOctoCooltip:ShowCooltip()
 	end
 end
  
@@ -1727,13 +1727,13 @@ local lockFunctionOnLeave = function (self)
 		OnLeaveMainWindow (self.instancia, self)
 		self.label:SetTextColor (.6, .6, .6, .7)
 		self.mostrando = false
-		GameCooltip:ShowMe (false)
+		DetailsOctoCooltip:ShowMe (false)
 	end
 end
 
 local lockFunctionOnHide = function (self)
 	if (self.going_hide) then
-		GameCooltip:ShowMe (false)
+		DetailsOctoCooltip:ShowMe (false)
 		self.going_hide = nil
 	end
 end
@@ -1848,10 +1848,10 @@ local unSnapButtonOnEnter = function (self)
 	self.mostrando = true
 	
 	_detalhes:CooltipPreset (2.1)
-	GameCooltip:SetOption ("FixedWidth", 180)
-	GameCooltip:AddFromTable (unSnapButtonTooltip)
+	DetailsOctoCooltip:SetOption ("FixedWidth", 180)
+	DetailsOctoCooltip:AddFromTable (unSnapButtonTooltip)
 	
-	GameCooltip:ShowCooltip (self, "tooltip")
+	DetailsOctoCooltip:ShowCooltip (self, "tooltip")
 	
 end
 
@@ -1859,7 +1859,7 @@ local unSnapButtonOnLeave = function (self)
 	if (self.mostrando) then
 		OnLeaveMainWindow (self.instancia, self)
 		self.mostrando = false
-		GameCooltip:Hide()
+		DetailsOctoCooltip:Hide()
 	end
 end
 
@@ -1973,7 +1973,7 @@ local barra_scripts_onleave = function (self)
 	OnLeaveMainWindow (self._instance, self)
 	
 	--_GameTooltip:Hide()
-	GameCooltip:ShowMe (false)
+	DetailsOctoCooltip:ShowMe (false)
 	
 	self:SetBackdrop (barra_backdrop_onleave)	
 	self:SetBackdropBorderColor (0, 0, 0, 0)
@@ -2024,7 +2024,7 @@ local barra_scripts_onmousedown = function (self, button)
 	self.y = _math_floor (y)
 
 	if (not self._instance.baseframe.isLocked) then
-		GameCooltip:Hide()
+		DetailsOctoCooltip:Hide()
 		move_janela (self._instance.baseframe, true, self._instance)
 	end
 end
@@ -2039,7 +2039,7 @@ local barra_scripts_onmouseup = function (self, button)
 		self._instance:SaveMainWindowPosition()
 
 		if (self._instance:MontaTooltip (self, self.row_id)) then
-			GameCooltip:Show (self, 1)
+			DetailsOctoCooltip:Show (self, 1)
 		end
 	end
 
@@ -2215,17 +2215,17 @@ local icon_frame_on_enter = function (self)
 				spec_L, spec_R, spec_T, spec_B  = unpack (_detalhes.class_specs_coords [spec])
 			end
 			
-			GameCooltip:AddLine (name, spec_name)
+			DetailsOctoCooltip:AddLine (name, spec_name)
 			if (class == "UNKNOW" or class == "UNGROUPPLAYER") then
-				GameCooltip:AddIcon ([[Interface\AddOns\Details\images\classes_small_alpha]], 1, 1, icon_size, icon_size, 0, 0.25, 0.75, 1)
+				DetailsOctoCooltip:AddIcon ([[Interface\AddOns\Details\images\classes_small_alpha]], 1, 1, icon_size, icon_size, 0, 0.25, 0.75, 1)
 			else
-				GameCooltip:AddIcon ([[Interface\AddOns\Details\images\classes_small_alpha]], 1, 1, icon_size, icon_size, class_L, class_R, class_T, class_B)
+				DetailsOctoCooltip:AddIcon ([[Interface\AddOns\Details\images\classes_small_alpha]], 1, 1, icon_size, icon_size, class_L, class_R, class_T, class_B)
 			end
 			
 			if (spec_L) then
-				GameCooltip:AddIcon ([[Interface\AddOns\Details\images\spec_icons_normal_alpha]], 1, 2, icon_size, icon_size, spec_L, spec_R, spec_T, spec_B)
+				DetailsOctoCooltip:AddIcon ([[Interface\AddOns\Details\images\spec_icons_normal_alpha]], 1, 2, icon_size, icon_size, spec_L, spec_R, spec_T, spec_B)
 			else
-				GameCooltip:AddIcon ([[Interface\GossipFrame\IncompleteQuestIcon]], 1, 2, icon_size, icon_size)
+				DetailsOctoCooltip:AddIcon ([[Interface\GossipFrame\IncompleteQuestIcon]], 1, 2, icon_size, icon_size)
 			end
 			_detalhes:AddTooltipHeaderStatusbar()
 			
@@ -2242,36 +2242,36 @@ local icon_frame_on_enter = function (self)
 			
 			local got_info
 			if (ilvl) then
-				GameCooltip:AddLine (STAT_AVERAGE_ITEM_LEVEL .. ":" , ilvl and "|T:" .. 24 .. ":" .. 24 ..":0:0:64:64:4:60:4:60|t" .. floor (ilvl.ilvl) or "|T:" .. 24 .. ":" .. 24 ..":0:0:64:64:4:60:4:60|t ??") --> Loc from GlobalStrings.lua
-				GameCooltip:AddIcon ([[]], 1, 1, 1, 20)
+				DetailsOctoCooltip:AddLine (STAT_AVERAGE_ITEM_LEVEL .. ":" , ilvl and "|T:" .. 24 .. ":" .. 24 ..":0:0:64:64:4:60:4:60|t" .. floor (ilvl.ilvl) or "|T:" .. 24 .. ":" .. 24 ..":0:0:64:64:4:60:4:60|t ??") --> Loc from GlobalStrings.lua
+				DetailsOctoCooltip:AddIcon ([[]], 1, 1, 1, 20)
 				_detalhes:AddTooltipBackgroundStatusbar()
 				got_info = true
 			else
-				GameCooltip:AddLine (STAT_AVERAGE_ITEM_LEVEL .. ":" , 0)
-				GameCooltip:AddIcon ([[]], 1, 1, 1, 20)
+				DetailsOctoCooltip:AddLine (STAT_AVERAGE_ITEM_LEVEL .. ":" , 0)
+				DetailsOctoCooltip:AddIcon ([[]], 1, 1, 1, 20)
 				_detalhes:AddTooltipBackgroundStatusbar()
 				got_info = true
 			end
 			
 			if (talent_string ~= "") then
-				GameCooltip:AddLine (TALENTS .. ":", talent_string) --> Loc from GlobalStrings.lua
-				GameCooltip:AddIcon ([[]], 1, 1, 1, 24)
+				DetailsOctoCooltip:AddLine (TALENTS .. ":", talent_string) --> Loc from GlobalStrings.lua
+				DetailsOctoCooltip:AddIcon ([[]], 1, 1, 1, 24)
 				_detalhes:AddTooltipBackgroundStatusbar()
 				got_info = true
 			elseif (got_info) then
-				GameCooltip:AddLine (TALENTS .. ":", Loc ["STRING_QUERY_INSPECT_REFRESH"]) --> Loc from GlobalStrings.lua
-				GameCooltip:AddIcon ([[]], 1, 1, 1, 24)
+				DetailsOctoCooltip:AddLine (TALENTS .. ":", Loc ["STRING_QUERY_INSPECT_REFRESH"]) --> Loc from GlobalStrings.lua
+				DetailsOctoCooltip:AddIcon ([[]], 1, 1, 1, 24)
 				_detalhes:AddTooltipBackgroundStatusbar()
 			end
 			
-			GameCooltip:SetOption ("StatusBarTexture", [[Interface\AddOns\Details\images\bar_skyline]])
-			GameCooltip:SetOption ("MinButtonHeight", 15)
-			GameCooltip:SetOption ("IgnoreButtonAutoHeight", false)
+			DetailsOctoCooltip:SetOption ("StatusBarTexture", [[Interface\AddOns\Details\images\bar_skyline]])
+			DetailsOctoCooltip:SetOption ("MinButtonHeight", 15)
+			DetailsOctoCooltip:SetOption ("IgnoreButtonAutoHeight", false)
 			
 			local height = 66
 			if (not got_info) then
-				GameCooltip:AddLine (Loc ["STRING_QUERY_INSPECT"], nil, 1, "orange")
-				GameCooltip:AddIcon ([[Interface\TUTORIALFRAME\UI-TUTORIAL-FRAME]], 1, 1, 12, icon_size, 8/512, 70/512, 224/512, 306/512)
+				DetailsOctoCooltip:AddLine (Loc ["STRING_QUERY_INSPECT"], nil, 1, "orange")
+				DetailsOctoCooltip:AddIcon ([[Interface\TUTORIALFRAME\UI-TUTORIAL-FRAME]], 1, 1, 12, icon_size, 8/512, 70/512, 224/512, 306/512)
 				height = 54
 			end
 
@@ -2282,9 +2282,9 @@ local icon_frame_on_enter = function (self)
 				if (dpsValue) then
 					local total, decimal = strsplit (".", dpsValue)
 					total = total-- .. "." .. (decimal and decimal:match("^%d"))
-					GameCooltip:AddLine ("Dps:", total)
+					DetailsOctoCooltip:AddLine ("Dps:", total)
 					_detalhes:AddTooltipBackgroundStatusbar()
-					GameCooltip:AddIcon ("", 1, 1, 1, 20)
+					DetailsOctoCooltip:AddIcon ("", 1, 1, 1, 20)
 					height = height + 21
 				end
 			end
@@ -2293,15 +2293,15 @@ local icon_frame_on_enter = function (self)
 			if (RaiderIO and RaiderIO.GetScore) then
 				local mythicPlusScore = RaiderIO.GetScore (name)
 				if (mythicPlusScore and mythicPlusScore.allScore) then
-					GameCooltip:AddLine ("Mythic+ Score:", mythicPlusScore.allScore, 1, "white", "white")
+					DetailsOctoCooltip:AddLine ("Mythic+ Score:", mythicPlusScore.allScore, 1, "white", "white")
 					_detalhes:AddTooltipBackgroundStatusbar()
 				end
 			end
 			--]=]
 			
-			GameCooltip:SetOption ("FixedHeight", height)
+			DetailsOctoCooltip:SetOption ("FixedHeight", height)
 			
-			GameCooltip:ShowCooltip()
+			DetailsOctoCooltip:ShowCooltip()
 			
 			self.unitname = name
 			self.showing = "actor"
@@ -2310,7 +2310,7 @@ local icon_frame_on_enter = function (self)
 
 end
 local icon_frame_on_leave = function (self)
-	GameCooltip:Hide()
+	DetailsOctoCooltip:Hide()
 	
 	if (GameTooltip and GameTooltip:IsShown()) then
 		GameTooltip:Hide()
@@ -2541,8 +2541,8 @@ function _detalhes:ReportSingleLine (instancia, barra)
 	if (instancia.atributo == 5) then --> custom
 	
 		--> dump cooltip
-		local GameCooltip = GameCooltip
-		if (GameCooltipFrame1:IsShown()) then
+		local DetailsOctoCooltip = DetailsOctoCooltip
+		if (DetailsOctoCooltipFrame1:IsShown()) then
 			local actor_name = barra.texto_esquerdo:GetText() or ""
 			actor_name = actor_name:gsub ((".*%."), "")
 			
@@ -2552,9 +2552,9 @@ function _detalhes:ReportSingleLine (instancia, barra)
 				reportar = {"Details!: " .. instancia.customName .. ": " .. actor_name .. " " .. Loc ["STRING_CUSTOM_REPORT"]}
 			end
 		
-			local amt = GameCooltip.Indexes
+			local amt = DetailsOctoCooltip.Indexes
 			for i = 2, amt do
-				local left_text, right_text = GameCooltip:GetText (i)
+				local left_text, right_text = DetailsOctoCooltip:GetText (i)
 				reportar [#reportar+1] = (i-1) .. ". " .. left_text .. " ... " .. right_text
 			end
 		else
@@ -5712,8 +5712,8 @@ local parameters_table = {}
 local on_leave_menu = function (self, elapsed)
 	parameters_table[2] = parameters_table[2] + elapsed
 	if (parameters_table[2] > 0.3) then
-		if (not _G.GameCooltip.mouseOver and not _G.GameCooltip.buttonOver and (not _G.GameCooltip:GetOwner() or _G.GameCooltip:GetOwner() == self)) then
-			_G.GameCooltip:ShowMe (false)
+		if (not _G.DetailsOctoCooltip.mouseOver and not _G.DetailsOctoCooltip.buttonOver and (not _G.DetailsOctoCooltip:GetOwner() or _G.DetailsOctoCooltip:GetOwner() == self)) then
+			_G.DetailsOctoCooltip:ShowMe (false)
 		end
 		self:SetScript ("OnUpdate", nil)
 	end
@@ -5736,12 +5736,12 @@ local OnClickNovoMenu = function (_, _, id, instance)
 end
 
 function _detalhes:SetTooltipMinWidth()
-	GameCooltip:SetOption ("MinWidth", 155)
+	DetailsOctoCooltip:SetOption ("MinWidth", 155)
 end
 
 function _detalhes:FormatCooltipBackdrop()
 
-	local CoolTip = GameCooltip
+	local CoolTip = DetailsOctoCooltip
 
 	CoolTip:SetBackdrop (1, menus_backdrop, menus_backdropcolor, menus_bordercolor)
 	CoolTip:SetBackdrop (2, menus_backdrop, menus_backdropcolor_sec, menus_bordercolor)
@@ -5751,7 +5751,7 @@ end
 
 local build_mode_list = function (self, elapsed)
 
-	local CoolTip = GameCooltip
+	local CoolTip = DetailsOctoCooltip
 	local instancia = parameters_table [1]
 	parameters_table[2] = parameters_table[2] + elapsed
 	
@@ -5825,7 +5825,7 @@ local build_mode_list = function (self, elapsed)
 		end
 		
 		--> window control
-		GameCooltip:AddLine ("$div")
+		DetailsOctoCooltip:AddLine ("$div")
 		CoolTip:AddLine (Loc ["STRING_MENU_INSTANCE_CONTROL"])
 		CoolTip:AddIcon ([[Interface\AddOns\Details\images\modo_icones]], 1, 1, 20, 20, 0.625, 0.75, 0, 1)
 		
@@ -5842,7 +5842,7 @@ local build_mode_list = function (self, elapsed)
 			CoolTip:AddMenu (2, OnClickNovoMenu, true, instancia, nil, Loc ["STRING_OPTIONS_WC_CREATE"], _, true)
 			CoolTip:AddIcon ([[Interface\Buttons\UI-AttributeButton-Encourage-Up]], 2, 1, 16, 16)
 			if (HaveClosedInstances) then
-				GameCooltip:AddLine ("$div", nil, 2, nil, -5, -11)
+				DetailsOctoCooltip:AddLine ("$div", nil, 2, nil, -5, -11)
 			end
 		end
 		
@@ -5918,17 +5918,17 @@ local build_mode_list = function (self, elapsed)
 		end		
 		
 		if (ClosedInstances > 0 or _detalhes:GetNumInstancesAmount() < _detalhes:GetMaxInstancesAmount()) then
-			GameCooltip:AddLine ("$div", nil, 2, nil, -5, -11)
+			DetailsOctoCooltip:AddLine ("$div", nil, 2, nil, -5, -11)
 		end
 
-		GameCooltip:AddLine (Loc ["STRING_MENU_CLOSE_INSTANCE"], nil, 2, "white", nil, _detalhes.font_sizes.menus, _detalhes.font_faces.menus)
-		GameCooltip:AddIcon ([[Interface\Buttons\UI-Panel-MinimizeButton-Up]], 2, 1, 14, 14, 0.2, 0.8, 0.2, 0.8)
-		GameCooltip:AddMenu (2, _detalhes.close_instancia_func, instancia.baseframe.cabecalho.fechar)
+		DetailsOctoCooltip:AddLine (Loc ["STRING_MENU_CLOSE_INSTANCE"], nil, 2, "white", nil, _detalhes.font_sizes.menus, _detalhes.font_faces.menus)
+		DetailsOctoCooltip:AddIcon ([[Interface\Buttons\UI-Panel-MinimizeButton-Up]], 2, 1, 14, 14, 0.2, 0.8, 0.2, 0.8)
+		DetailsOctoCooltip:AddMenu (2, _detalhes.close_instancia_func, instancia.baseframe.cabecalho.fechar)
 		
 		--CoolTip:SetWallpaper (2, _detalhes.tooltip.menus_bg_texture, _detalhes.tooltip.menus_bg_coords, _detalhes.tooltip.menus_bg_color, true)
 		
 		--> space
-		GameCooltip:AddLine ("$div")
+		DetailsOctoCooltip:AddLine ("$div")
 		
 		--> forge and history buttons
 		CoolTip:AddLine (Loc ["STRING_SPELLLIST"])
@@ -5936,7 +5936,7 @@ local build_mode_list = function (self, elapsed)
 		CoolTip:AddIcon ([[Interface\MINIMAP\Vehicle-HammerGold-3]], 1, 1, 16, 16, 0, 1, 0, 1)
 		
 		--> space
-		GameCooltip:AddLine ("$div")
+		DetailsOctoCooltip:AddLine ("$div")
 		
 		--> options
 		CoolTip:AddLine (Loc ["STRING_OPTIONS_WINDOW"])
@@ -5964,9 +5964,9 @@ function _detalhes:SetMenuOwner (self, instance)
 
 	if (instance.toolbar_side == 1) then
 		if (y+300 > screen_height) then
-			GameCooltip:SetOwner (self, "top", "bottom", 0, -10)
+			DetailsOctoCooltip:SetOwner (self, "top", "bottom", 0, -10)
 		else
-			GameCooltip:SetOwner (self)
+			DetailsOctoCooltip:SetOwner (self)
 		end
 		
 	elseif (instance.toolbar_side == 2) then --> bottom
@@ -5974,9 +5974,9 @@ function _detalhes:SetMenuOwner (self, instance)
 		local instance_height = instance.baseframe:GetHeight()
 		
 		if (y + math.max (instance_height, 250) > screen_height) then
-			GameCooltip:SetOwner (self, "top", "bottom", 0, -10)
+			DetailsOctoCooltip:SetOwner (self, "top", "bottom", 0, -10)
 		else
-			GameCooltip:SetOwner (self, "bottom", "top", 0, 0)
+			DetailsOctoCooltip:SetOwner (self, "bottom", "top", 0, 0)
 		end
 		
 	end
@@ -6096,7 +6096,7 @@ local segments_filled = 0
 -- search key: ~segments
 local build_segment_list = function (self, elapsed)
 
-	local CoolTip = GameCooltip
+	local CoolTip = DetailsOctoCooltip
 	local instancia = parameters_table [1]
 	parameters_table[2] = parameters_table[2] + elapsed
 	
@@ -6159,11 +6159,11 @@ local build_segment_list = function (self, elapsed)
 					if (thisCombat.is_mythic_dungeon_segment) then
 					
 						if (not isMythicDungeon) then
-							--GameCooltip:AddLine ("$div", nil, nil, -5, -13)
+							--DetailsOctoCooltip:AddLine ("$div", nil, nil, -5, -13)
 							isMythicDungeon = thisCombat.is_mythic_dungeon_run_id
 						else
 							if (isMythicDungeon ~= thisCombat.is_mythic_dungeon_run_id) then
-							--	GameCooltip:AddLine ("$div", nil, nil, -5, -13)
+							--	DetailsOctoCooltip:AddLine ("$div", nil, nil, -5, -13)
 								isMythicDungeon = thisCombat.is_mythic_dungeon_run_id
 							end
 						end
@@ -6449,7 +6449,7 @@ local build_segment_list = function (self, elapsed)
 			
 		end
 		
-		GameCooltip:AddLine ("$div", nil, nil, -5, -13)
+		DetailsOctoCooltip:AddLine ("$div", nil, nil, -5, -13)
 		
 		----------- current
 			local enemy = _detalhes.tabela_vigente.is_boss and _detalhes.tabela_vigente.is_boss.name or _detalhes.tabela_vigente.enemy or "--x--x--"
@@ -8528,46 +8528,46 @@ end
 		local instancia = self._instance or self.widget._instance
 		local baseframe = instancia.baseframe
 	
-		local GameCooltip = GameCooltip
+		local DetailsOctoCooltip = DetailsOctoCooltip
 	
 		OnEnterMainWindow (self.instance, self)
-		GameCooltip.buttonOver = true
+		DetailsOctoCooltip.buttonOver = true
 		self.instance.baseframe.cabecalho.button_mouse_over = true
 		
 		if (self.instance.desaturated_menu) then
 			self:GetNormalTexture():SetDesaturated (false)
 		end
 		
-		GameCooltip:Reset()
-		GameCooltip:SetType ("menu")
+		DetailsOctoCooltip:Reset()
+		DetailsOctoCooltip:SetType ("menu")
 		
-		GameCooltip:SetOption ("ButtonsYMod", -6)
-		GameCooltip:SetOption ("HeighMod", 6)
-		GameCooltip:SetOption ("YSpacingMod", -3)
-		GameCooltip:SetOption ("TextHeightMod", 0)
-		GameCooltip:SetOption ("IgnoreButtonAutoHeight", false)
+		DetailsOctoCooltip:SetOption ("ButtonsYMod", -6)
+		DetailsOctoCooltip:SetOption ("HeighMod", 6)
+		DetailsOctoCooltip:SetOption ("YSpacingMod", -3)
+		DetailsOctoCooltip:SetOption ("TextHeightMod", 0)
+		DetailsOctoCooltip:SetOption ("IgnoreButtonAutoHeight", false)
 		
 		_detalhes:SetTooltipMinWidth()
 		
-		GameCooltip:AddLine (Loc ["STRING_ERASE_DATA_OVERALL"], nil, 1, "white", nil, _detalhes.font_sizes.menus, _detalhes.font_faces.menus)
-		GameCooltip:AddIcon ([[Interface\Buttons\UI-StopButton]], 1, 1, 14, 14, 0, 1, 0, 1, "orange")
-		GameCooltip:AddMenu (1, _detalhes.tabela_historico.resetar_overall)
+		DetailsOctoCooltip:AddLine (Loc ["STRING_ERASE_DATA_OVERALL"], nil, 1, "white", nil, _detalhes.font_sizes.menus, _detalhes.font_faces.menus)
+		DetailsOctoCooltip:AddIcon ([[Interface\Buttons\UI-StopButton]], 1, 1, 14, 14, 0, 1, 0, 1, "orange")
+		DetailsOctoCooltip:AddMenu (1, _detalhes.tabela_historico.resetar_overall)
 		
-		GameCooltip:AddLine ("$div", nil, 1, nil, -5, -11)
+		DetailsOctoCooltip:AddLine ("$div", nil, 1, nil, -5, -11)
 		
-		GameCooltip:AddLine (Loc ["STRING_ERASE_DATA"], nil, 1, "white", nil, _detalhes.font_sizes.menus, _detalhes.font_faces.menus)
-		GameCooltip:AddIcon ([[Interface\Buttons\UI-StopButton]], 1, 1, 14, 14, 0, 1, 0, 1, "red")
-		GameCooltip:AddMenu (1, _detalhes.tabela_historico.resetar)
+		DetailsOctoCooltip:AddLine (Loc ["STRING_ERASE_DATA"], nil, 1, "white", nil, _detalhes.font_sizes.menus, _detalhes.font_faces.menus)
+		DetailsOctoCooltip:AddIcon ([[Interface\Buttons\UI-StopButton]], 1, 1, 14, 14, 0, 1, 0, 1, "red")
+		DetailsOctoCooltip:AddMenu (1, _detalhes.tabela_historico.resetar)
 		
 		_detalhes:FormatCooltipBackdrop()
 		
-		--GameCooltip:SetWallpaper (1, _detalhes.tooltip.menus_bg_texture, _detalhes.tooltip.menus_bg_coords, _detalhes.tooltip.menus_bg_color, true)
-		--GameCooltip:SetBackdrop (1, menus_backdrop, nil, menus_bordercolor)
+		--DetailsOctoCooltip:SetWallpaper (1, _detalhes.tooltip.menus_bg_texture, _detalhes.tooltip.menus_bg_coords, _detalhes.tooltip.menus_bg_color, true)
+		--DetailsOctoCooltip:SetBackdrop (1, menus_backdrop, nil, menus_bordercolor)
 		
 		show_anti_overlap (self.instance, self, "top")
 		
 		_detalhes:SetMenuOwner (self, self.instance)
-		GameCooltip:ShowCooltip()
+		DetailsOctoCooltip:ShowCooltip()
 	end
 	
 	local reset_button_onleave = function (self)
@@ -8579,10 +8579,10 @@ end
 		
 		hide_anti_overlap (self.instance.baseframe.anti_menu_overlap)
 		
-		GameCooltip.buttonOver = false
+		DetailsOctoCooltip.buttonOver = false
 		self.instance.baseframe.cabecalho.button_mouse_over = false
 		
-		if (GameCooltip.active) then
+		if (DetailsOctoCooltip.active) then
 			parameters_table [2] = 0
 			self:SetScript ("OnUpdate", on_leave_menu)
 		else
@@ -8627,7 +8627,7 @@ end
 			panel:Show()
 		end
 		
-		GameCooltip:Hide()
+		DetailsOctoCooltip:Hide()
 	end
 	_detalhes.close_instancia_func = close_button_onclick
 
@@ -8638,47 +8638,47 @@ end
 			self:GetNormalTexture():SetDesaturated (false)
 		end
 		
-		local GameCooltip = GameCooltip
+		local DetailsOctoCooltip = DetailsOctoCooltip
 		
-		GameCooltip.buttonOver = true
+		DetailsOctoCooltip.buttonOver = true
 		self.instance.baseframe.cabecalho.button_mouse_over = true
 		
-		GameCooltip:Reset()
-		GameCooltip:SetType ("menu")
-		GameCooltip:SetOption ("ButtonsYMod", -7)
-		GameCooltip:SetOption ("ButtonsYModSub", -2)
-		GameCooltip:SetOption ("YSpacingMod", 0)
-		GameCooltip:SetOption ("YSpacingModSub", -3)
-		GameCooltip:SetOption ("TextHeightMod", 0)
-		GameCooltip:SetOption ("TextHeightModSub", 0)
-		GameCooltip:SetOption ("IgnoreButtonAutoHeight", false)
-		GameCooltip:SetOption ("IgnoreButtonAutoHeightSub", false)
-		GameCooltip:SetOption ("SubMenuIsTooltip", true)
-		GameCooltip:SetOption ("FixedWidthSub", 180)
-		--GameCooltip:SetOption ("FixedHeight", 30)
+		DetailsOctoCooltip:Reset()
+		DetailsOctoCooltip:SetType ("menu")
+		DetailsOctoCooltip:SetOption ("ButtonsYMod", -7)
+		DetailsOctoCooltip:SetOption ("ButtonsYModSub", -2)
+		DetailsOctoCooltip:SetOption ("YSpacingMod", 0)
+		DetailsOctoCooltip:SetOption ("YSpacingModSub", -3)
+		DetailsOctoCooltip:SetOption ("TextHeightMod", 0)
+		DetailsOctoCooltip:SetOption ("TextHeightModSub", 0)
+		DetailsOctoCooltip:SetOption ("IgnoreButtonAutoHeight", false)
+		DetailsOctoCooltip:SetOption ("IgnoreButtonAutoHeightSub", false)
+		DetailsOctoCooltip:SetOption ("SubMenuIsTooltip", true)
+		DetailsOctoCooltip:SetOption ("FixedWidthSub", 180)
+		--DetailsOctoCooltip:SetOption ("FixedHeight", 30)
 		
-		GameCooltip:SetOption ("HeighMod", 9)
+		DetailsOctoCooltip:SetOption ("HeighMod", 9)
 
 		local font = SharedMedia:Fetch ("font", "Friz Quadrata TT")
-		GameCooltip:AddLine (Loc ["STRING_MENU_CLOSE_INSTANCE"], nil, 1, "white", nil, _detalhes.font_sizes.menus, _detalhes.font_faces.menus)
-		GameCooltip:AddIcon ([[Interface\Buttons\UI-Panel-MinimizeButton-Up]], 1, 1, 14, 14, 0.2, 0.8, 0.2, 0.8)
-		GameCooltip:AddMenu (1, close_button_onclick, self)
+		DetailsOctoCooltip:AddLine (Loc ["STRING_MENU_CLOSE_INSTANCE"], nil, 1, "white", nil, _detalhes.font_sizes.menus, _detalhes.font_faces.menus)
+		DetailsOctoCooltip:AddIcon ([[Interface\Buttons\UI-Panel-MinimizeButton-Up]], 1, 1, 14, 14, 0.2, 0.8, 0.2, 0.8)
+		DetailsOctoCooltip:AddMenu (1, close_button_onclick, self)
 		
-		GameCooltip:AddLine (Loc ["STRING_MENU_CLOSE_INSTANCE_DESC"], nil, 2, "white", nil, _detalhes.font_sizes.menus, _detalhes.font_faces.menus)
-		GameCooltip:AddIcon ([[Interface\CHATFRAME\UI-ChatIcon-Minimize-Up]], 2, 1, 18, 18)
+		DetailsOctoCooltip:AddLine (Loc ["STRING_MENU_CLOSE_INSTANCE_DESC"], nil, 2, "white", nil, _detalhes.font_sizes.menus, _detalhes.font_faces.menus)
+		DetailsOctoCooltip:AddIcon ([[Interface\CHATFRAME\UI-ChatIcon-Minimize-Up]], 2, 1, 18, 18)
 		
-		GameCooltip:AddLine (Loc ["STRING_MENU_CLOSE_INSTANCE_DESC2"], nil, 2, "white", nil, _detalhes.font_sizes.menus, _detalhes.font_faces.menus)
-		GameCooltip:AddIcon ([[Interface\PaperDollInfoFrame\UI-GearManager-LeaveItem-Transparent]], 2, 1, 18, 18)
+		DetailsOctoCooltip:AddLine (Loc ["STRING_MENU_CLOSE_INSTANCE_DESC2"], nil, 2, "white", nil, _detalhes.font_sizes.menus, _detalhes.font_faces.menus)
+		DetailsOctoCooltip:AddIcon ([[Interface\PaperDollInfoFrame\UI-GearManager-LeaveItem-Transparent]], 2, 1, 18, 18)
 		
-		GameCooltip:SetWallpaper (1, _detalhes.tooltip.menus_bg_texture, _detalhes.tooltip.menus_bg_coords, _detalhes.tooltip.menus_bg_color, true)
-		GameCooltip:SetWallpaper (2, _detalhes.tooltip.menus_bg_texture, _detalhes.tooltip.menus_bg_coords, _detalhes.tooltip.menus_bg_color, true)
-		GameCooltip:SetBackdrop (1, menus_backdrop, nil, menus_bordercolor)
-		GameCooltip:SetBackdrop (2, menus_backdrop, nil, menus_bordercolor)
+		DetailsOctoCooltip:SetWallpaper (1, _detalhes.tooltip.menus_bg_texture, _detalhes.tooltip.menus_bg_coords, _detalhes.tooltip.menus_bg_color, true)
+		DetailsOctoCooltip:SetWallpaper (2, _detalhes.tooltip.menus_bg_texture, _detalhes.tooltip.menus_bg_coords, _detalhes.tooltip.menus_bg_color, true)
+		DetailsOctoCooltip:SetBackdrop (1, menus_backdrop, nil, menus_bordercolor)
+		DetailsOctoCooltip:SetBackdrop (2, menus_backdrop, nil, menus_bordercolor)
 		
 		show_anti_overlap (self.instance, self, "top")
 		
 		_detalhes:SetMenuOwner (self, self.instance)
-		GameCooltip:ShowCooltip()
+		DetailsOctoCooltip:ShowCooltip()
 	end
 	
 	local close_button_onleave = function (self)
@@ -8690,10 +8690,10 @@ end
 		
 		hide_anti_overlap (self.instance.baseframe.anti_menu_overlap)
 		
-		GameCooltip.buttonOver = false
+		DetailsOctoCooltip.buttonOver = false
 		self.instance.baseframe.cabecalho.button_mouse_over = false
 		
-		if (GameCooltip.active) then
+		if (DetailsOctoCooltip.active) then
 			parameters_table [2] = 0
 			self:SetScript ("OnUpdate", on_leave_menu)
 		else
@@ -8706,8 +8706,8 @@ end
 --> build upper menu bar
 
 local menu_can_open = function()
-	if (GameCooltip.active) then
-		local owner = GameCooltip:GetOwner()
+	if (DetailsOctoCooltip.active) then
+		local owner = DetailsOctoCooltip:GetOwner()
 		if (owner and owner:GetScript ("OnUpdate") == on_leave_menu) then
 			owner:SetScript ("OnUpdate", nil)
 		end
@@ -8730,17 +8730,17 @@ local report_on_enter = function (self, motion, forced, from_click)
 		self:GetNormalTexture():SetDesaturated (false)
 	end
 	
-	GameCooltip.buttonOver = true
+	DetailsOctoCooltip.buttonOver = true
 	baseframe.cabecalho.button_mouse_over = true
 	
-	GameCooltip:Reset()
+	DetailsOctoCooltip:Reset()
 	
-	GameCooltip:SetType ("menu")
-	GameCooltip:SetOption ("ButtonsYMod", -6)
-	GameCooltip:SetOption ("HeighMod", 6)
-	GameCooltip:SetOption ("YSpacingMod", -1)
-	GameCooltip:SetOption ("TextHeightMod", 0)
-	GameCooltip:SetOption ("IgnoreButtonAutoHeight", false)
+	DetailsOctoCooltip:SetType ("menu")
+	DetailsOctoCooltip:SetOption ("ButtonsYMod", -6)
+	DetailsOctoCooltip:SetOption ("HeighMod", 6)
+	DetailsOctoCooltip:SetOption ("YSpacingMod", -1)
+	DetailsOctoCooltip:SetOption ("TextHeightMod", 0)
+	DetailsOctoCooltip:SetOption ("IgnoreButtonAutoHeight", false)
 
 	_detalhes:SetTooltipMinWidth()
 	
@@ -8759,29 +8759,29 @@ local report_on_enter = function (self, motion, forced, from_click)
 			
 			local artwork =  _detalhes.GetReportIconAndColor (report_where)
 			
-			GameCooltip:AddLine (name .. " (#" .. amt .. ")", nil, 1, "white", nil, _detalhes.font_sizes.menus, _detalhes.font_faces.menus)
+			DetailsOctoCooltip:AddLine (name .. " (#" .. amt .. ")", nil, 1, "white", nil, _detalhes.font_sizes.menus, _detalhes.font_faces.menus)
 			if (artwork) then
-				GameCooltip:AddIcon (artwork.icon, 1, 1, 14, 14, artwork.coords[1], artwork.coords[2], artwork.coords[3], artwork.coords[4], artwork.color, nil, false)
+				DetailsOctoCooltip:AddIcon (artwork.icon, 1, 1, 14, 14, artwork.coords[1], artwork.coords[2], artwork.coords[3], artwork.coords[4], artwork.color, nil, false)
 			end
-			GameCooltip:AddMenu (1, _detalhes.ReportFromLatest, index)
+			DetailsOctoCooltip:AddMenu (1, _detalhes.ReportFromLatest, index)
 		end
 		
-		GameCooltip:AddLine ("$div", nil, nil, -4)
+		DetailsOctoCooltip:AddLine ("$div", nil, nil, -4)
 	end
 	
-	GameCooltip:AddLine (Loc ["STRING_REPORT_TOOLTIP"], nil, 1, "white", nil, _detalhes.font_sizes.menus, _detalhes.font_faces.menus)
-	GameCooltip:AddIcon ([[Interface\Addons\Details\Images\report_button]], 1, 1, 12, 19)
-	GameCooltip:AddMenu (1, _detalhes.Reportar, instancia, nil, "INSTANCE" .. instancia.meu_id)
+	DetailsOctoCooltip:AddLine (Loc ["STRING_REPORT_TOOLTIP"], nil, 1, "white", nil, _detalhes.font_sizes.menus, _detalhes.font_faces.menus)
+	DetailsOctoCooltip:AddIcon ([[Interface\Addons\Details\Images\report_button]], 1, 1, 12, 19)
+	DetailsOctoCooltip:AddMenu (1, _detalhes.Reportar, instancia, nil, "INSTANCE" .. instancia.meu_id)
 	
 	_detalhes:FormatCooltipBackdrop()
 	
-	--GameCooltip:SetWallpaper (1, _detalhes.tooltip.menus_bg_texture, _detalhes.tooltip.menus_bg_coords, _detalhes.tooltip.menus_bg_color, true)
-	--GameCooltip:SetBackdrop (1, menus_backdrop, nil, menus_bordercolor)
+	--DetailsOctoCooltip:SetWallpaper (1, _detalhes.tooltip.menus_bg_texture, _detalhes.tooltip.menus_bg_coords, _detalhes.tooltip.menus_bg_color, true)
+	--DetailsOctoCooltip:SetBackdrop (1, menus_backdrop, nil, menus_bordercolor)
 	
 	show_anti_overlap (instancia, self, "top")
 	_detalhes:SetMenuOwner (self, instancia)
 	
-	GameCooltip:ShowCooltip()
+	DetailsOctoCooltip:ShowCooltip()
 end
 
 local report_on_leave = function (self, motion, forced, from_click)
@@ -8793,14 +8793,14 @@ local report_on_leave = function (self, motion, forced, from_click)
 	
 	hide_anti_overlap (instancia.baseframe.anti_menu_overlap)
 	
-	GameCooltip.buttonOver = false
+	DetailsOctoCooltip.buttonOver = false
 	baseframe.cabecalho.button_mouse_over = false
 	
 	if (instancia.desaturated_menu) then
 		self:GetNormalTexture():SetDesaturated (true)
 	end
 	
-	if (GameCooltip.active) then
+	if (DetailsOctoCooltip.active) then
 		parameters_table [2] = from_click and 1 or 0
 		self:SetScript ("OnUpdate", on_leave_menu)
 	else
@@ -8824,14 +8824,14 @@ local atributo_on_enter = function (self, motion, forced, from_click)
 		self:GetNormalTexture():SetDesaturated (false)
 	end	
 
-	GameCooltip.buttonOver = true
+	DetailsOctoCooltip.buttonOver = true
 	baseframe.cabecalho.button_mouse_over = true
 	
 	show_anti_overlap (instancia, self, "top")
 
-	GameCooltip:Reset()
-	GameCooltip:SetType (3)
-	GameCooltip:SetFixedParameter (instancia)
+	DetailsOctoCooltip:Reset()
+	DetailsOctoCooltip:SetType (3)
+	DetailsOctoCooltip:SetFixedParameter (instancia)
 	
 	if (_detalhes.solo and _detalhes.solo == instancia.meu_id) then
 		_detalhes:MontaSoloOption (instancia)
@@ -8840,35 +8840,35 @@ local atributo_on_enter = function (self, motion, forced, from_click)
 	
 		local have_plugins = _detalhes:MontaRaidOption (instancia)
 		if (not have_plugins) then
-			GameCooltip:SetType ("tooltip")
-			GameCooltip:SetOption ("ButtonsYMod", 0)
+			DetailsOctoCooltip:SetType ("tooltip")
+			DetailsOctoCooltip:SetOption ("ButtonsYMod", 0)
 			
-			GameCooltip:SetOption ("TextHeightMod", 0)
-			GameCooltip:SetOption ("IgnoreButtonAutoHeight", false)
-			GameCooltip:AddLine ("All raid plugins already\nin use or disabled.", nil, 1, "white", nil, 10, SharedMedia:Fetch ("font", "Friz Quadrata TT"))
-			GameCooltip:AddIcon ([[Interface\GROUPFRAME\UI-GROUP-ASSISTANTICON]], 1, 1)
-			GameCooltip:SetWallpaper (1, _detalhes.tooltip.menus_bg_texture, _detalhes.tooltip.menus_bg_coords, _detalhes.tooltip.menus_bg_color, true)
+			DetailsOctoCooltip:SetOption ("TextHeightMod", 0)
+			DetailsOctoCooltip:SetOption ("IgnoreButtonAutoHeight", false)
+			DetailsOctoCooltip:AddLine ("All raid plugins already\nin use or disabled.", nil, 1, "white", nil, 10, SharedMedia:Fetch ("font", "Friz Quadrata TT"))
+			DetailsOctoCooltip:AddIcon ([[Interface\GROUPFRAME\UI-GROUP-ASSISTANTICON]], 1, 1)
+			DetailsOctoCooltip:SetWallpaper (1, _detalhes.tooltip.menus_bg_texture, _detalhes.tooltip.menus_bg_coords, _detalhes.tooltip.menus_bg_color, true)
 			
 		end
 		
 	else
 		_detalhes:MontaAtributosOption (instancia)
-		GameCooltip:SetOption ("YSpacingMod", -1)
-		GameCooltip:SetOption ("YSpacingModSub", -2)
+		DetailsOctoCooltip:SetOption ("YSpacingMod", -1)
+		DetailsOctoCooltip:SetOption ("YSpacingModSub", -2)
 	end
 	
-	--GameCooltip:SetBackdrop (1, menus_backdrop, nil, menus_bordercolor)
-	--GameCooltip:SetBackdrop (2, menus_backdrop, nil, menus_bordercolor)
-	GameCooltip:SetOption ("TextSize", _detalhes.font_sizes.menus)
+	--DetailsOctoCooltip:SetBackdrop (1, menus_backdrop, nil, menus_bordercolor)
+	--DetailsOctoCooltip:SetBackdrop (2, menus_backdrop, nil, menus_bordercolor)
+	DetailsOctoCooltip:SetOption ("TextSize", _detalhes.font_sizes.menus)
 	
 	_detalhes:FormatCooltipBackdrop()
 	
 	_detalhes:SetMenuOwner (self, instancia)
 	if (instancia.toolbar_side == 2) then --bottom
-		GameCooltip:SetOption ("HeightAnchorMod", 0)
+		DetailsOctoCooltip:SetOption ("HeightAnchorMod", 0)
 	end
 	
-	GameCooltip:ShowCooltip (self)
+	DetailsOctoCooltip:ShowCooltip (self)
 end
 
 local atributo_on_leave = function (self, motion, forced, from_click)
@@ -8883,10 +8883,10 @@ local atributo_on_leave = function (self, motion, forced, from_click)
 		self:GetNormalTexture():SetDesaturated (true)
 	end
 	
-	GameCooltip.buttonOver = false
+	DetailsOctoCooltip.buttonOver = false
 	baseframe.cabecalho.button_mouse_over = false
 	
-	if (GameCooltip.active) then
+	if (DetailsOctoCooltip.active) then
 		parameters_table [2] = 0
 		self:SetScript ("OnUpdate", on_leave_menu)
 	else
@@ -8910,11 +8910,11 @@ local segmento_on_enter = function (self, motion, forced, from_click)
 		self:GetNormalTexture():SetDesaturated (false)
 	end
 	
-	GameCooltip.buttonOver = true
+	DetailsOctoCooltip.buttonOver = true
 	baseframe.cabecalho.button_mouse_over = true
 	
 	local passou = 0
-	if (_G.GameCooltip.active) then
+	if (_G.DetailsOctoCooltip.active) then
 		passou = 0.15
 	end
 
@@ -8935,10 +8935,10 @@ local segmento_on_leave = function (self, motion, forced, from_click)
 		self:GetNormalTexture():SetDesaturated (true)
 	end
 	
-	GameCooltip.buttonOver = false
+	DetailsOctoCooltip.buttonOver = false
 	baseframe.cabecalho.button_mouse_over = false
 	
-	if (GameCooltip.active) then
+	if (DetailsOctoCooltip.active) then
 		parameters_table [2] = 0
 		self:SetScript ("OnUpdate", on_leave_menu)
 	else
@@ -8962,11 +8962,11 @@ local modo_selecao_on_enter = function (self, motion, forced, from_click)
 		self:GetNormalTexture():SetDesaturated (false)
 	end
 	
-	GameCooltip.buttonOver = true
+	DetailsOctoCooltip.buttonOver = true
 	baseframe.cabecalho.button_mouse_over = true
 	
 	local passou = 0
-	if (_G.GameCooltip.active) then
+	if (_G.DetailsOctoCooltip.active) then
 		passou = 0.15
 	end
 
@@ -9001,10 +9001,10 @@ local modo_selecao_on_leave = function (self)
 		self:GetNormalTexture():SetDesaturated (true)
 	end
 	
-	GameCooltip.buttonOver = false
+	DetailsOctoCooltip.buttonOver = false
 	baseframe.cabecalho.button_mouse_over = false
 	
-	if (GameCooltip.active) then
+	if (DetailsOctoCooltip.active) then
 		parameters_table [2] = 0
 		self:SetScript ("OnUpdate", on_leave_menu)
 	else
@@ -9048,7 +9048,7 @@ function _detalhes:CreateFakeWindow()
 	local tt = tb:CreateFontString (nil, "overlay", "GameFontNormal")
 	_detalhes:SetFontColor (tt, "white")
 	_detalhes:SetFontSize (tt, 10)
-	_detalhes:SetFontFace (tt, LibStub:GetLibrary("LibSharedMedia-3.0"):Fetch ("font", "Accidental Presidency"))
+	_detalhes:SetFontFace (tt, DetailsOctoLibStub:GetLibrary("LibSharedMedia-3.0"):Fetch ("font", "Accidental Presidency"))
 	tt:SetPoint ("bottomleft", tb, 3, 4)
 	tt:SetText ("Damage Done")
 	
@@ -9083,7 +9083,7 @@ local function click_to_change_segment (instancia, buttontype)
 		local goal = segmento_goal+1
 		
 		local select_ = math.abs (goal - total_shown)
-		GameCooltip:Select (1, select_)
+		DetailsOctoCooltip:Select (1, select_)
 		
 		instancia:TrocaTabela (segmento_goal)
 		
@@ -9100,7 +9100,7 @@ local function click_to_change_segment (instancia, buttontype)
 		local goal = segmento_goal+1
 		
 		local select_ = math.abs (goal - total_shown)
-		GameCooltip:Select (1, select_)
+		DetailsOctoCooltip:Select (1, select_)
 		
 		instancia:TrocaTabela (segmento_goal)
 		segmento_on_enter (instancia.baseframe.cabecalho.segmento.widget, _, true, true)
@@ -9113,7 +9113,7 @@ local function click_to_change_segment (instancia, buttontype)
 		local goal = segmento_goal+1
 		
 		local select_ = math.abs (goal - total_shown)
-		GameCooltip:Select (1, select_)
+		DetailsOctoCooltip:Select (1, select_)
 		
 		instancia:TrocaTabela (segmento_goal)
 		segmento_on_enter (instancia.baseframe.cabecalho.segmento.widget, _, true, true)
@@ -9271,13 +9271,13 @@ function gump:CriaCabecalho (baseframe, instancia)
 -- bot�es	
 ------------------------------------------------------------------------------------------------------------------------------------------------- 	
 
-	local CoolTip = _G.GameCooltip
+	local CoolTip = _G.DetailsOctoCooltip
 
 	--> SELE��O DO MODO ----------------------------------------------------------------------------------------------------------------------------------------------------
 	local modo_selecao_button_click = function()
 		if (_detalhes.instances_menu_click_to_open) then
-			if (instancia.LastMenuOpened == "mode" and GameCooltipFrame1:IsShown()) then
-				GameCooltip:ShowMe (false)
+			if (instancia.LastMenuOpened == "mode" and DetailsOctoCooltipFrame1:IsShown()) then
+				DetailsOctoCooltip:ShowMe (false)
 				instancia.LastMenuOpened = nil
 			else		
 				modo_selecao_on_enter (instancia.baseframe.cabecalho.modo_selecao.widget, _, true, true)
@@ -9305,8 +9305,8 @@ function gump:CriaCabecalho (baseframe, instancia)
 	--> SELECIONAR O SEGMENTO  ----------------------------------------------------------------------------------------------------------------------------------------------------
 	local segmento_button_click = function (self, button, param1)
 		if (_detalhes.instances_menu_click_to_open) then
-			if (instancia.LastMenuOpened == "segments" and GameCooltipFrame1:IsShown()) then
-				GameCooltip:ShowMe (false)
+			if (instancia.LastMenuOpened == "segments" and DetailsOctoCooltipFrame1:IsShown()) then
+				DetailsOctoCooltip:ShowMe (false)
 				instancia.LastMenuOpened = nil
 			else
 				segmento_on_enter (instancia.baseframe.cabecalho.segmento.widget, _, true, true)
@@ -9336,8 +9336,8 @@ function gump:CriaCabecalho (baseframe, instancia)
 	--> SELECIONAR O ATRIBUTO  ----------------------------------------------------------------------------------------------------------------------------------------------------
 	local atributo_button_click = function()
 		if (_detalhes.instances_menu_click_to_open) then
-			if (instancia.LastMenuOpened == "attributes" and GameCooltipFrame1:IsShown()) then
-				GameCooltip:ShowMe (false)
+			if (instancia.LastMenuOpened == "attributes" and DetailsOctoCooltipFrame1:IsShown()) then
+				DetailsOctoCooltip:ShowMe (false)
 				instancia.LastMenuOpened = nil
 			else
 				atributo_on_enter (instancia.baseframe.cabecalho.atributo.widget, _, true, true)
@@ -9362,7 +9362,7 @@ function gump:CriaCabecalho (baseframe, instancia)
 	--> REPORTAR ~report ----------------------------------------------------------------------------------------------------------------------------------------------------
 	local report_func = function()
 		instancia:Reportar ("INSTANCE" .. instancia.meu_id)
-		GameCooltip2:Hide()
+		DetailsOctoCooltip2:Hide()
 	end
 	baseframe.cabecalho.report = gump:NewButton (baseframe, nil, "DetailsReportButton"..instancia.meu_id, nil, 8, 16, report_func)
 	baseframe.cabecalho.report:SetFrameLevel (baseframe.UPFrame:GetFrameLevel()+1)
@@ -9384,8 +9384,8 @@ function gump:CriaCabecalho (baseframe, instancia)
 
 	local reset_func = function()
 		if (_detalhes.instances_menu_click_to_open) then
-			if (instancia.LastMenuOpened == "reset" and GameCooltipFrame1:IsShown()) then
-				GameCooltip:ShowMe (false)
+			if (instancia.LastMenuOpened == "reset" and DetailsOctoCooltipFrame1:IsShown()) then
+				DetailsOctoCooltip:ShowMe (false)
 				instancia.LastMenuOpened = nil
 			else
 				reset_button_onenter (instancia.baseframe.cabecalho.reset, _, true, true)

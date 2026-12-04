@@ -1,5 +1,5 @@
 local GetNumSubgroupMembers = DetailsOctoCompat.GetNumSubgroupMembers
-local Loc = LibStub ("AceLocale-3.0"):GetLocale ( "Details" )
+local Loc = DetailsOctoLibStub ("AceLocale-3.0"):GetLocale ( "Details" )
 
 local _detalhes = 		_G._detalhes
 local gump = 			_detalhes.gump
@@ -75,7 +75,7 @@ local _UIParent = UIParent --> wow api locals
 			
 			instance:SetDisplay (nil, cattribute, csubattribute)
 			
-			GameCooltip:Hide()
+			DetailsOctoCooltip:Hide()
 		end
 	end
 
@@ -180,7 +180,7 @@ local _UIParent = UIParent --> wow api locals
 
 	function _detalhes:Reportar (param2, options, arg3, id)
 
-		GameCooltip2:Hide()
+		DetailsOctoCooltip2:Hide()
 	
 		if (not _detalhes.janela_report) then
 			_detalhes.janela_report = gump:CriaJanelaReport()

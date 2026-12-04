@@ -27,10 +27,10 @@
 
 local _detalhes = 		_G._detalhes
 local Details = _detalhes
-local Loc = LibStub ("AceLocale-3.0"):GetLocale ( "Details" )
-local SharedMedia = LibStub:GetLibrary("LibSharedMedia-3.0")
-local LDB = LibStub ("LibDataBroker-1.1", true)
-local LDBIcon = LDB and LibStub ("LibDBIcon-1.0", true)
+local Loc = DetailsOctoLibStub ("AceLocale-3.0"):GetLocale ( "Details" )
+local SharedMedia = DetailsOctoLibStub:GetLibrary("LibSharedMedia-3.0")
+local LDB = DetailsOctoLibStub ("LibDataBroker-1.1", true)
+local LDBIcon = LDB and DetailsOctoLibStub ("LibDBIcon-1.0", true)
 local tinsert = tinsert
 
 local function CloseSelectedMeter()
@@ -140,7 +140,7 @@ function _detalhes:OpenOptionsWindow (instance, no_reopen, section)
 		instance, no_reopen, section = unpack (instance)
 	end
 
-	GameCooltip:Close()
+	DetailsOctoCooltip:Close()
 	local window = _G.DetailsOptionsWindow
 	
 	local editing_instance = instance
@@ -227,7 +227,7 @@ function _detalhes:OpenOptionsWindow (instance, no_reopen, section)
 		DetailsOptionsWindow.loading_settings = true
 		
 		window:SetHook ("OnHide", function()
-			GameCooltip:Hide()
+			DetailsOctoCooltip:Hide()
 			
 			if (window.help_popups) then
 				for _, widget in ipairs (window.help_popups) do
@@ -422,13 +422,13 @@ function _detalhes:OpenOptionsWindow (instance, no_reopen, section)
 	markPhase ("Create meter selector dropdown")
 		instances:SetPoint ("bottomright", window, "bottomright", -17, 09)
 		instances:SetHook ("OnEnter", function()
-			GameCooltip:Reset()
-			GameCooltip:Preset (2)
-			GameCooltip:AddLine (Loc ["STRING_MINITUTORIAL_OPTIONS_PANEL1"])
-			GameCooltip:ShowCooltip (instances.widget, "tooltip")
+			DetailsOctoCooltip:Reset()
+			DetailsOctoCooltip:Preset (2)
+			DetailsOctoCooltip:AddLine (Loc ["STRING_MINITUTORIAL_OPTIONS_PANEL1"])
+			DetailsOctoCooltip:ShowCooltip (instances.widget, "tooltip")
 		end)
 		instances:SetHook ("OnLeave", function()
-			GameCooltip:Hide()
+			DetailsOctoCooltip:Hide()
 		end)
 		
 		local instances_string = g:NewLabel (window, nil, "$parentInstanceDropdownLabel", "instancetext", Loc ["STRING_OPTIONS_EDITINSTANCE"], "GameFontNormal", 12)
@@ -462,14 +462,14 @@ function _detalhes:OpenOptionsWindow (instance, no_reopen, section)
 		--group_editing_help_frame:InstallCustomTexture()
 		group_editing_help_frame:SetHook ("OnEnter", function()
 			group_editing_help:SetTexture ([[Interface\GossipFrame\ActiveQuestIcon]])
-			GameCooltip:Reset()
-			GameCooltip:Preset (2)
-			GameCooltip:AddLine (Loc ["STRING_MINITUTORIAL_OPTIONS_PANEL3"])
-			GameCooltip:ShowCooltip (group_editing_help_frame, "tooltip")
+			DetailsOctoCooltip:Reset()
+			DetailsOctoCooltip:Preset (2)
+			DetailsOctoCooltip:AddLine (Loc ["STRING_MINITUTORIAL_OPTIONS_PANEL3"])
+			DetailsOctoCooltip:ShowCooltip (group_editing_help_frame, "tooltip")
 		end)
 		group_editing_help_frame:SetHook ("OnLeave", function()
 			group_editing_help:SetTexture ([[Interface\GossipFrame\IncompleteQuestIcon]])
-			GameCooltip:Hide()
+			DetailsOctoCooltip:Hide()
 		end)
 
 		instances.OnDisable = function (self)
@@ -735,7 +735,7 @@ local menus2 = {
 			else
 				self.MyObject.textcolor = selected_textcolor
 			end
-			GameCooltip:Hide()
+			DetailsOctoCooltip:Hide()
 		end
 		local button_mouse_up = function (button)
 			button = button.MyObject
@@ -3476,7 +3476,7 @@ function window:CreateFrame1()
 			_G.DetailsOptionsWindow1AvatarPreviewTexture2.MyObject.texcoord =  textureBackgroundTexCoord
 			_G.DetailsOptionsWindow1AvatarPreviewTexture2.MyObject:SetVertexColor (unpack (textureBackgroundColor))
 			
-			if (textureAvatar ~= NICKTAG_DEFAULT_AVATAR) then
+			if (textureAvatar ~= DetailsOctoNICKTAG_DEFAULT_AVATAR) then
 				_G.DetailsOptionsWindow1.ChooseAvatarLabel:SetTextColor (1, 0.93, 0.74, 0)
 				_G.DetailsOptionsWindow1.HaveAvatar = true
 			else
@@ -3484,14 +3484,14 @@ function window:CreateFrame1()
 				_G.DetailsOptionsWindow1.HaveAvatar = false
 			end
 			
-			_G.AvatarPickFrame.callback = nil
+			_G.DetailsOctoAvatarPickFrame.callback = nil
 			
 			_detalhes:SendOptionsModifiedEvent (DetailsOptionsWindow.instance)
 		end
 		
 		local openAtavarPickFrame = function()
-			_G.AvatarPickFrame.callback = avatarcallback
-			_G.AvatarPickFrame:Show()
+			_G.DetailsOctoAvatarPickFrame.callback = avatarcallback
+			_G.DetailsOctoAvatarPickFrame:Show()
 		end
 		
 		g:NewButton (frame1, _, "$parentAvatarFrame", "chooseAvatarButton", 275, 42, openAtavarPickFrame, nil, nil, nil, "", 1)
@@ -3512,9 +3512,9 @@ function window:CreateFrame1()
 				frame1.ChooseAvatarLabel:SetTextColor (1, 1, 1)
 			end
 			
-			GameCooltip:Preset (2)
-			GameCooltip:AddLine (Loc ["STRING_OPTIONS_AVATAR_DESC"])
-			GameCooltip:ShowCooltip (frame1.chooseAvatarButton.widget, "tooltip")
+			DetailsOctoCooltip:Preset (2)
+			DetailsOctoCooltip:AddLine (Loc ["STRING_OPTIONS_AVATAR_DESC"])
+			DetailsOctoCooltip:ShowCooltip (frame1.chooseAvatarButton.widget, "tooltip")
 			return true
 		end)
 		frame1.chooseAvatarButton:SetHook ("OnLeave", function()
@@ -3522,7 +3522,7 @@ function window:CreateFrame1()
 				frame1.ChooseAvatarLabel:SetTextColor (button_color_rgb)
 			end
 			
-			GameCooltip:Hide()
+			DetailsOctoCooltip:Hide()
 			return true
 		end)
 		frame1.avatarPreview.widget:SetDrawLayer("OVERLAY")
@@ -3645,8 +3645,8 @@ function window:CreateFrame1()
 	
 	--> avatar
 	
-		local avatar = NickTag:GetNicknameAvatar (UnitName ("player"), NICKTAG_DEFAULT_AVATAR, true)
-		local background, cords, color = NickTag:GetNicknameBackground (UnitName ("player"), NICKTAG_DEFAULT_BACKGROUND, NICKTAG_DEFAULT_BACKGROUND_CORDS, {1, 1, 1, 1}, true)
+		local avatar = DetailsOctoNickTag:GetNicknameAvatar (UnitName ("player"), DetailsOctoNICKTAG_DEFAULT_AVATAR, true)
+		local background, cords, color = DetailsOctoNickTag:GetNicknameBackground (UnitName ("player"), DetailsOctoNICKTAG_DEFAULT_BACKGROUND, DetailsOctoNICKTAG_DEFAULT_BACKGROUND_CORDS, {1, 1, 1, 1}, true)
 		
 		frame1.avatarPreview.texture = avatar
 		frame1.avatarPreview2.texture = background
@@ -4017,24 +4017,38 @@ function window:CreateFrame1()
 			{"dpsAbbreviateLabel", 8},
 			{"NumericalSystemLabel", 9},
 			
-			{frame1.ToolsLabel, 10, true},
-			{frame1.EraseDataLabel, 11},
-			{frame1.BookmarkButton, 12},
-			{frame1.ClassColorsButton, 13},
-			
-
-			
-			
-			--{"WindowControlsLabel", 9, true},
-			--{"LockButton", 10},
-			--{"CloseButton", 11},
-			--{"BreakSnapButton", 12},
-			--{"SetWindowColorButton", 13},
-			--{"CreateWindowButton", 14, true},
-			
 		}
-		
 		window:arrange_menu (frame1, left_side, window.left_start_at, window.top_start_at)
+
+		local tools = {
+			{frame1.ToolsLabel, 1, true},
+			{frame1.EraseDataLabel, 2},
+			{frame1.BookmarkButton, 3},
+			{frame1.ClassColorsButton, 4},
+		}
+		window:arrange_menu (frame1, tools, window.left_start_at, window.top_start_at - 240)
+
+		local announcementsTitle = g:NewLabel(frame1, nil, nil, nil, Loc["STRING_OPTIONS_AUTO_CHAT_TITLE"], "GameFontNormal")
+		announcementsTitle:SetPoint(window.left_start_at, -447)
+		frame1.autoChatToggles = {}
+		local choices = {
+			{"innervate", "STRING_OPTIONS_AUTO_CHAT_INNERVATE"},
+			{"interrupts", "STRING_OPTIONS_AUTO_CHAT_INTERRUPTS"},
+			{"dispels", "STRING_OPTIONS_AUTO_CHAT_DISPELS"},
+			{"resurrections", "STRING_OPTIONS_AUTO_CHAT_RESURRECTIONS"},
+		}
+		for index, choice in ipairs(choices) do
+			local key = choice[1]
+			local label = g:NewLabel(frame1, nil, nil, nil, Loc[choice[2]], "GameFontHighlight")
+			label:SetPoint(window.left_start_at + 26, -470 - (index - 1) * 22)
+			local toggle = g:NewSwitch(frame1, nil, nil, nil, 60, 20, nil, nil, _detalhes.auto_chat_announcements[key], nil, nil, nil, nil, options_switch_template)
+			toggle:SetAsCheckBox()
+			toggle:SetPoint("RIGHT", label, "LEFT", -5, 0)
+			toggle.OnSwitch = function(_, _, value)
+				_detalhes.auto_chat_announcements[key] = value and true or false
+			end
+			frame1.autoChatToggles[key] = toggle
+		end
 		
 end		
 		
@@ -4388,13 +4402,13 @@ function window:CreateFrame13()
 		exclamation_frame_texture:SetAllPoints()
 		exclamation_frame:SetScript ("OnEnter", function (self)
 			--show tooltip
-			GameCooltip:Preset (2)
-			GameCooltip:AddLine (Loc ["STRING_OPTIONS_PROFILE_OVERWRITTEN"])
-			GameCooltip:ShowCooltip (self, "tooltip")
+			DetailsOctoCooltip:Preset (2)
+			DetailsOctoCooltip:AddLine (Loc ["STRING_OPTIONS_PROFILE_OVERWRITTEN"])
+			DetailsOctoCooltip:ShowCooltip (self, "tooltip")
 		end)
 		exclamation_frame:SetScript ("OnLeave", function()
 			--hide tooltip
-			GameCooltip:Hide()
+			DetailsOctoCooltip:Hide()
 		end)
 		exclamation_frame:Hide()
 		exclamation_frame:SetFrameLevel (30)
@@ -6431,9 +6445,9 @@ function window:CreateFrame5()
 		
 		frame5.cutomRightTextEntry:SetHook ("OnChar", function()
 			if (frame5.cutomRightTextEntry.text:find ("{func")) then
-				GameCooltip:Reset()
-				GameCooltip:AddLine ("'func' keyword found, auto update disabled.")
-				GameCooltip:Show (frame5.cutomRightTextEntry.widget)
+				DetailsOctoCooltip:Reset()
+				DetailsOctoCooltip:AddLine ("'func' keyword found, auto update disabled.")
+				DetailsOctoCooltip:Show (frame5.cutomRightTextEntry.widget)
 			end
 		end)
 
@@ -6556,9 +6570,9 @@ function window:CreateFrame5()
 		
 		frame5.cutomLeftTextEntry:SetHook ("OnChar", function()
 			if (frame5.cutomLeftTextEntry.text:find ("{func")) then
-				GameCooltip:Reset()
-				GameCooltip:AddLine ("'func' keyword found, auto update disabled.")
-				GameCooltip:Show (frame5.cutomLeftTextEntry.widget)
+				DetailsOctoCooltip:Reset()
+				DetailsOctoCooltip:AddLine ("'func' keyword found, auto update disabled.")
+				DetailsOctoCooltip:Show (frame5.cutomLeftTextEntry.widget)
 			end
 		end)
 
@@ -9781,11 +9795,11 @@ function window:CreateFrame12()
 		if (self.plugin) then
 			local desc = self.plugin:GetPluginDescription()
 			if (desc) then
-				GameCooltip:Preset (2)
-				GameCooltip:AddLine (desc)
-				GameCooltip:SetType ("tooltip")
-				GameCooltip:SetOwner (self, "bottomleft", "topleft", 150, -2)
-				GameCooltip:Show()
+				DetailsOctoCooltip:Preset (2)
+				DetailsOctoCooltip:AddLine (desc)
+				DetailsOctoCooltip:SetType ("tooltip")
+				DetailsOctoCooltip:SetOwner (self, "bottomleft", "topleft", 150, -2)
+				DetailsOctoCooltip:Show()
 			end
 		end
  	end
@@ -9801,7 +9815,7 @@ function window:CreateFrame12()
 			self ["soloPluginsIcon" .. self.id]:SetBlendMode ("BLEND")
 		end
 
-		GameCooltip:Hide()
+		DetailsOctoCooltip:Hide()
 	end
 	
 	local y = -20
@@ -10203,6 +10217,9 @@ end --> if not window
 		DetailsOptionsWindow.loading_settings = true
 	
 		--> window 1
+		for key, toggle in pairs(window.options[1][1].autoChatToggles) do
+			toggle:SetValue(_detalhes.auto_chat_announcements[key])
+		end
 		_G.DetailsOptionsWindow1RealmNameSlider.MyObject:SetValue (_detalhes.remove_realm_from_name)
 		_G.DetailsOptionsWindow1SegmentsLockedSlider.MyObject:SetValue (_detalhes.instances_segments_locked) --locked segments
 		
@@ -10874,22 +10891,22 @@ end --> if not window
 		if (editing_instance.meu_id > _detalhes.instances_amount) then
 		else
 			_G.DetailsOptionsWindowInstanceSelectDropdown.MyObject:Select (editing_instance.meu_id, true)
-			GameCooltip:Reset()
+			DetailsOctoCooltip:Reset()
 
-			GameCooltip:SetOption ("TextFont", "Friz Quadrata TT")
-			GameCooltip:SetOption ("TextColor", "orange")
-			GameCooltip:SetOption ("TextSize", 12)
-			GameCooltip:SetOption ("FixedWidth", 220)
-			GameCooltip:SetOption ("ButtonsYMod", -4)
-			GameCooltip:SetOption ("YSpacingMod", -4)
-			GameCooltip:SetOption ("IgnoreButtonAutoHeight", true)
-			GameCooltip:SetColor (1, 0.5, 0.5, 0.5, 0.5)
+			DetailsOctoCooltip:SetOption ("TextFont", "Friz Quadrata TT")
+			DetailsOctoCooltip:SetOption ("TextColor", "orange")
+			DetailsOctoCooltip:SetOption ("TextSize", 12)
+			DetailsOctoCooltip:SetOption ("FixedWidth", 220)
+			DetailsOctoCooltip:SetOption ("ButtonsYMod", -4)
+			DetailsOctoCooltip:SetOption ("YSpacingMod", -4)
+			DetailsOctoCooltip:SetOption ("IgnoreButtonAutoHeight", true)
+			DetailsOctoCooltip:SetColor (1, 0.5, 0.5, 0.5, 0.5)
 			
-			GameCooltip:SetBackdrop (1, {edgeFile = [[Interface\Buttons\WHITE8X8]], edgeSize = 1, tileSize = 64, tile = true}, "black", "white")
+			DetailsOctoCooltip:SetBackdrop (1, {edgeFile = [[Interface\Buttons\WHITE8X8]], edgeSize = 1, tileSize = 64, tile = true}, "black", "white")
 			
-			GameCooltip:AddLine ("Editing Window:", editing_instance.meu_id)
-			GameCooltip:SetOwner (_G.DetailsOptionsWindowInstanceSelectDropdown, "bottom", "top", -212, -6)
-			GameCooltip:ShowCooltip (nil, "tooltip")
+			DetailsOctoCooltip:AddLine ("Editing Window:", editing_instance.meu_id)
+			DetailsOctoCooltip:SetOwner (_G.DetailsOptionsWindowInstanceSelectDropdown, "bottom", "top", -212, -6)
+			DetailsOctoCooltip:ShowCooltip (nil, "tooltip")
 			
 			if (_G.DetailsOptionsWindow.MyObject.is_window_settings [_G.DetailsOptionsWindow.MyObject.current_selected]) then
 				_G.DetailsOptionsWindowInstanceSelectDropdown.MyObject:Enable()
@@ -10906,15 +10923,15 @@ end --> if not window
 		
 		window:Show()
 
-		local avatar = NickTag:GetNicknameAvatar (UnitName ("player"), NICKTAG_DEFAULT_AVATAR, true)
-		local background, cords, color = NickTag:GetNicknameBackground (UnitName ("player"), NICKTAG_DEFAULT_BACKGROUND, NICKTAG_DEFAULT_BACKGROUND_CORDS, {1, 1, 1, 1}, true)
+		local avatar = DetailsOctoNickTag:GetNicknameAvatar (UnitName ("player"), DetailsOctoNICKTAG_DEFAULT_AVATAR, true)
+		local background, cords, color = DetailsOctoNickTag:GetNicknameBackground (UnitName ("player"), DetailsOctoNICKTAG_DEFAULT_BACKGROUND, DetailsOctoNICKTAG_DEFAULT_BACKGROUND_CORDS, {1, 1, 1, 1}, true)
 
 		_G.DetailsOptionsWindow1AvatarPreviewTexture.MyObject.texture = avatar
 		_G.DetailsOptionsWindow1AvatarPreviewTexture2.MyObject.texture = background
 		_G.DetailsOptionsWindow1AvatarPreviewTexture2.MyObject.texcoord = cords
 		_G.DetailsOptionsWindow1AvatarPreviewTexture2.MyObject:SetVertexColor (unpack (color))
 		
-		if (avatar ~= NICKTAG_DEFAULT_AVATAR) then
+		if (avatar ~= DetailsOctoNICKTAG_DEFAULT_AVATAR) then
 			_G.DetailsOptionsWindow1.ChooseAvatarLabel:SetTextColor (1, 0.93, 0.74, 0)
 			_G.DetailsOptionsWindow1.HaveAvatar = true
 		else

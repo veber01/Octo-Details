@@ -4,7 +4,7 @@ local GetNumGroupMembers = DetailsOctoCompat.GetNumGroupMembers
 
 
 local _detalhes	= 	_G._detalhes
-local Loc = LibStub ("AceLocale-3.0"):GetLocale ( "Details" )
+local Loc = DetailsOctoLibStub ("AceLocale-3.0"):GetLocale ( "Details" )
 
 local CreateFrame = CreateFrame
 local pairs = pairs 
@@ -171,7 +171,7 @@ function SlashCmdList.DETAILS (msg, editbox)
 			_detalhes:Msg (Loc ["STRING_OPTIONS_PROFILE_LOADED"], rest)
 			if (_G.DetailsOptionsWindow and _G.DetailsOptionsWindow:IsShown()) then
 				_G.DetailsOptionsWindow:Hide()
-				GameCooltip:Close()
+				DetailsOctoCooltip:Close()
 			end
 		else
 			_detalhes:Msg ("/details profile <profile name>")
@@ -1156,7 +1156,7 @@ Damage Update Status: @INSTANCEDAMAGESTATUS
 			["INVTYPE_RANGEDRIGHT"] = true,
 		}
 		
-		local ItemUpgradeInfo = LibStub ("LibItemUpgradeInfo-1.0")
+		local ItemUpgradeInfo = DetailsOctoLibStub ("LibItemUpgradeInfo-1.0")
 		
 		_detalhes:Msg ("======== Item Level Debug ========")
 		

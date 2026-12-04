@@ -2,8 +2,8 @@ local GetNumGroupMembers = DetailsOctoCompat.GetNumGroupMembers
 --errors ~pet
 
 local _detalhes = 		_G._detalhes
-local Loc = LibStub ("AceLocale-3.0"):GetLocale ( "Details" )
-local SharedMedia = LibStub:GetLibrary("LibSharedMedia-3.0")
+local Loc = DetailsOctoLibStub ("AceLocale-3.0"):GetLocale ( "Details" )
+local SharedMedia = DetailsOctoLibStub:GetLibrary("LibSharedMedia-3.0")
 
 local gump = 			_detalhes.gump
 local _
@@ -167,7 +167,7 @@ function _detalhes:AbreJanelaInfo (jogador, from_att_change, refresh, ShiftKeyDo
 	local serial = jogador.serial
 	local avatar
 	if (serial ~= "") then
-		avatar = NickTag:GetNicknameTable (serial)
+		avatar = DetailsOctoNickTag:GetNicknameTable (serial)
 	end
 	
 	if (avatar and avatar [1]) then
@@ -5398,7 +5398,7 @@ local row_on_leave = function (self)
 	
 	GameTooltip:Hide() 
 	
-	GameCooltip:Hide()
+	DetailsOctoCooltip:Hide()
 	
 	if (self.isMain) then
 		--> retira o zoom no icone

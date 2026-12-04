@@ -1,7 +1,7 @@
 local GetNumGroupMembers = DetailsOctoCompat.GetNumGroupMembers
 local UnitGroupRolesAssigned = DetailsOctoCompat.UnitGroupRolesAssigned
 	local _detalhes = _G._detalhes
-	local L = LibStub ("AceLocale-3.0"):GetLocale ( "Details" )
+	local L = DetailsOctoLibStub ("AceLocale-3.0"):GetLocale ( "Details" )
 	
 	--> default weaktable
 	_detalhes.weaktable = {__mode = "v"}
@@ -1799,7 +1799,7 @@ local UnitGroupRolesAssigned = DetailsOctoCompat.UnitGroupRolesAssigned
 			f:SetBackdropBorderColor (0, 0, 0, 1)
 			
 			--register to libwindow
-			local LibWindow = LibStub ("LibWindow-1.1")
+			local LibWindow = DetailsOctoLibStub ("LibWindow-1.1")
 			LibWindow.RegisterConfig (f, _detalhes.createauraframe)
 			LibWindow.RestorePosition (f)
 			LibWindow.MakeDraggable (f)
@@ -2161,7 +2161,7 @@ local UnitGroupRolesAssigned = DetailsOctoCompat.UnitGroupRolesAssigned
 					end
 				end
 				
-				for rawName, soundFile in pairs (LibStub:GetLibrary("LibSharedMedia-3.0"):HashTable ("sound")) do
+				for rawName, soundFile in pairs (DetailsOctoLibStub:GetLibrary("LibSharedMedia-3.0"):HashTable ("sound")) do
 					local name = rawName:gsub ("(%a)([%w_']*)", titlecase)
 					if (not already_added [name]) then
 						sounds [#sounds+1] = {name = name, file = soundFile}

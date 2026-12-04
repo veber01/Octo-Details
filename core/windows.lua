@@ -1,6 +1,6 @@
 	
 	local _detalhes =	_G._detalhes
-	local Loc =			LibStub ("AceLocale-3.0"):GetLocale ( "Details" )
+	local Loc =			DetailsOctoLibStub ("AceLocale-3.0"):GetLocale ( "Details" )
 	
 -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 --> local pointers
@@ -851,57 +851,57 @@
 	
 	--"Details BarBorder 3"
 	function _detalhes:CooltipPreset (preset)
-		local GameCooltip = GameCooltip
+		local DetailsOctoCooltip = DetailsOctoCooltip
 	
-		GameCooltip:Reset()
+		DetailsOctoCooltip:Reset()
 		
 		if (preset == 1) then
-			GameCooltip:SetOption ("TextFont", "Friz Quadrata TT")
-			GameCooltip:SetOption ("TextColor", "orange")
-			GameCooltip:SetOption ("TextSize", 12)
-			GameCooltip:SetOption ("ButtonsYMod", -4)
-			GameCooltip:SetOption ("YSpacingMod", -4)
-			GameCooltip:SetOption ("IgnoreButtonAutoHeight", true)
-			GameCooltip:SetColor (1, 0.5, 0.5, 0.5, 0.5)
+			DetailsOctoCooltip:SetOption ("TextFont", "Friz Quadrata TT")
+			DetailsOctoCooltip:SetOption ("TextColor", "orange")
+			DetailsOctoCooltip:SetOption ("TextSize", 12)
+			DetailsOctoCooltip:SetOption ("ButtonsYMod", -4)
+			DetailsOctoCooltip:SetOption ("YSpacingMod", -4)
+			DetailsOctoCooltip:SetOption ("IgnoreButtonAutoHeight", true)
+			DetailsOctoCooltip:SetColor (1, 0.5, 0.5, 0.5, 0.5)
 			
 		elseif (preset == 2) then
-			GameCooltip:SetOption ("TextFont", "Friz Quadrata TT")
-			GameCooltip:SetOption ("TextColor", "orange")
-			GameCooltip:SetOption ("TextSize", 12)
-			GameCooltip:SetOption ("FixedWidth", 220)
-			GameCooltip:SetOption ("ButtonsYMod", -4)
-			GameCooltip:SetOption ("YSpacingMod", -4)
-			GameCooltip:SetOption ("IgnoreButtonAutoHeight", true)
-			GameCooltip:SetColor (1, 0, 0, 0, 0)
+			DetailsOctoCooltip:SetOption ("TextFont", "Friz Quadrata TT")
+			DetailsOctoCooltip:SetOption ("TextColor", "orange")
+			DetailsOctoCooltip:SetOption ("TextSize", 12)
+			DetailsOctoCooltip:SetOption ("FixedWidth", 220)
+			DetailsOctoCooltip:SetOption ("ButtonsYMod", -4)
+			DetailsOctoCooltip:SetOption ("YSpacingMod", -4)
+			DetailsOctoCooltip:SetOption ("IgnoreButtonAutoHeight", true)
+			DetailsOctoCooltip:SetColor (1, 0, 0, 0, 0)
 			
-			GameCooltip:SetOption ("LeftBorderSize", -5)
-			GameCooltip:SetOption ("RightBorderSize", 5)
+			DetailsOctoCooltip:SetOption ("LeftBorderSize", -5)
+			DetailsOctoCooltip:SetOption ("RightBorderSize", 5)
 			
-			GameCooltip:SetBackdrop (1, preset2_backdrop, gray_table, black_table)	
+			DetailsOctoCooltip:SetBackdrop (1, preset2_backdrop, gray_table, black_table)	
 			
 		elseif (preset == 2.1) then
-			GameCooltip:SetOption ("TextFont", "Friz Quadrata TT")
-			GameCooltip:SetOption ("TextColor", "orange")
-			GameCooltip:SetOption ("TextSize", 10)
-			GameCooltip:SetOption ("FixedWidth", 220)
-			GameCooltip:SetOption ("ButtonsYMod", 0)
-			GameCooltip:SetOption ("YSpacingMod", -4)
-			GameCooltip:SetOption ("IgnoreButtonAutoHeight", true)
-			GameCooltip:SetColor (1, 0, 0, 0, 0)
+			DetailsOctoCooltip:SetOption ("TextFont", "Friz Quadrata TT")
+			DetailsOctoCooltip:SetOption ("TextColor", "orange")
+			DetailsOctoCooltip:SetOption ("TextSize", 10)
+			DetailsOctoCooltip:SetOption ("FixedWidth", 220)
+			DetailsOctoCooltip:SetOption ("ButtonsYMod", 0)
+			DetailsOctoCooltip:SetOption ("YSpacingMod", -4)
+			DetailsOctoCooltip:SetOption ("IgnoreButtonAutoHeight", true)
+			DetailsOctoCooltip:SetColor (1, 0, 0, 0, 0)
 			
-			GameCooltip:SetBackdrop (1, preset2_backdrop, gray_table, black_table)
+			DetailsOctoCooltip:SetBackdrop (1, preset2_backdrop, gray_table, black_table)
 			
 		elseif (preset == 3) then
-			GameCooltip:SetOption ("TextFont", "Friz Quadrata TT")
-			GameCooltip:SetOption ("TextColor", "orange")
-			GameCooltip:SetOption ("TextSize", 12)
-			GameCooltip:SetOption ("FixedWidth", 220)
-			GameCooltip:SetOption ("ButtonsYMod", -4)
-			GameCooltip:SetOption ("YSpacingMod", -4)
-			GameCooltip:SetOption ("IgnoreButtonAutoHeight", true)
-			GameCooltip:SetColor (1, 0.5, 0.5, 0.5, 0.5)
+			DetailsOctoCooltip:SetOption ("TextFont", "Friz Quadrata TT")
+			DetailsOctoCooltip:SetOption ("TextColor", "orange")
+			DetailsOctoCooltip:SetOption ("TextSize", 12)
+			DetailsOctoCooltip:SetOption ("FixedWidth", 220)
+			DetailsOctoCooltip:SetOption ("ButtonsYMod", -4)
+			DetailsOctoCooltip:SetOption ("YSpacingMod", -4)
+			DetailsOctoCooltip:SetOption ("IgnoreButtonAutoHeight", true)
+			DetailsOctoCooltip:SetColor (1, 0.5, 0.5, 0.5, 0.5)
 			
-			GameCooltip:SetBackdrop (1, preset3_backdrop, nil, white_table)
+			DetailsOctoCooltip:SetBackdrop (1, preset3_backdrop, nil, white_table)
 
 		end
 	end
@@ -909,8 +909,8 @@
 	--> minimap icon and hotcorner
 	function _detalhes:RegisterMinimap()
 	
-		local LDB = LibStub ("LibDataBroker-1.1", true)
-		local LDBIcon = LDB and LibStub ("LibDBIcon-1.0", true)
+		local LDB = DetailsOctoLibStub ("LibDataBroker-1.1", true)
+		local LDBIcon = LDB and DetailsOctoLibStub ("LibDBIcon-1.0", true)
 		
 		if LDB then
 
@@ -957,49 +957,49 @@
 					elseif (button == "RightButton") then
 					
 						GameTooltip:Hide()
-						local GameCooltip = GameCooltip
+						local DetailsOctoCooltip = DetailsOctoCooltip
 						
-						GameCooltip:Reset()
-						GameCooltip:SetType ("menu")
-						GameCooltip:SetOption ("ButtonsYMod", -5)
-						GameCooltip:SetOption ("HeighMod", 5)
-						GameCooltip:SetOption ("TextSize", 10)
+						DetailsOctoCooltip:Reset()
+						DetailsOctoCooltip:SetType ("menu")
+						DetailsOctoCooltip:SetOption ("ButtonsYMod", -5)
+						DetailsOctoCooltip:SetOption ("HeighMod", 5)
+						DetailsOctoCooltip:SetOption ("TextSize", 10)
 
 						--344 427 200 268 0.0009765625
 						--0.672851, 0.833007, 0.391601, 0.522460
 						
-						--GameCooltip:SetBannerImage (1, [[Interface\AddOns\Details\images\icons]], 83*.5, 68*.5, {"bottomleft", "topleft", 1, -4}, {0.672851, 0.833007, 0.391601, 0.522460}, nil)
-						--GameCooltip:SetBannerImage (2, "Interface\\PetBattles\\Weather-Windy", 512*.35, 128*.3, {"bottomleft", "topleft", -25, -4}, {0, 1, 1, 0})
-						--GameCooltip:SetBannerText (1, "Mini Map Menu", {"left", "right", 2, -5}, "white", 10)
+						--DetailsOctoCooltip:SetBannerImage (1, [[Interface\AddOns\Details\images\icons]], 83*.5, 68*.5, {"bottomleft", "topleft", 1, -4}, {0.672851, 0.833007, 0.391601, 0.522460}, nil)
+						--DetailsOctoCooltip:SetBannerImage (2, "Interface\\PetBattles\\Weather-Windy", 512*.35, 128*.3, {"bottomleft", "topleft", -25, -4}, {0, 1, 1, 0})
+						--DetailsOctoCooltip:SetBannerText (1, "Mini Map Menu", {"left", "right", 2, -5}, "white", 10)
 						
 						--> reset
-						GameCooltip:AddMenu (1, _detalhes.tabela_historico.resetar, true, nil, nil, Loc ["STRING_ERASE_DATA"], nil, true)
-						GameCooltip:AddIcon ([[Interface\COMMON\VOICECHAT-MUTED]], 1, 1, 14, 14)
+						DetailsOctoCooltip:AddMenu (1, _detalhes.tabela_historico.resetar, true, nil, nil, Loc ["STRING_ERASE_DATA"], nil, true)
+						DetailsOctoCooltip:AddIcon ([[Interface\COMMON\VOICECHAT-MUTED]], 1, 1, 14, 14)
 						
-						GameCooltip:AddLine ("$div")
+						DetailsOctoCooltip:AddLine ("$div")
 						
 						--> nova instancia
-						GameCooltip:AddMenu (1, _detalhes.CriarInstancia, true, nil, nil, Loc ["STRING_MINIMAPMENU_NEWWINDOW"], nil, true)
-						--GameCooltip:AddIcon ([[Interface\Buttons\UI-AttributeButton-Encourage-Up]], 1, 1, 10, 10, 4/16, 12/16, 4/16, 12/16)
-						GameCooltip:AddIcon ([[Interface\AddOns\Details\images\icons]], 1, 1, 12, 11, 462/512, 473/512, 1/512, 11/512)
+						DetailsOctoCooltip:AddMenu (1, _detalhes.CriarInstancia, true, nil, nil, Loc ["STRING_MINIMAPMENU_NEWWINDOW"], nil, true)
+						--DetailsOctoCooltip:AddIcon ([[Interface\Buttons\UI-AttributeButton-Encourage-Up]], 1, 1, 10, 10, 4/16, 12/16, 4/16, 12/16)
+						DetailsOctoCooltip:AddIcon ([[Interface\AddOns\Details\images\icons]], 1, 1, 12, 11, 462/512, 473/512, 1/512, 11/512)
 						
 						--> reopen all windows
-						GameCooltip:AddMenu (1, _detalhes.ReabrirTodasInstancias, true, nil, nil, Loc ["STRING_MINIMAPMENU_REOPENALL"], nil, true)
-						GameCooltip:AddIcon ([[Interface\Buttons\UI-MicroStream-Green]], 1, 1, 14, 14, 0.1875, 0.8125, 0.84375, 0.15625)
+						DetailsOctoCooltip:AddMenu (1, _detalhes.ReabrirTodasInstancias, true, nil, nil, Loc ["STRING_MINIMAPMENU_REOPENALL"], nil, true)
+						DetailsOctoCooltip:AddIcon ([[Interface\Buttons\UI-MicroStream-Green]], 1, 1, 14, 14, 0.1875, 0.8125, 0.84375, 0.15625)
 						--> close all windows
-						GameCooltip:AddMenu (1, _detalhes.ShutDownAllInstances, true, nil, nil, Loc ["STRING_MINIMAPMENU_CLOSEALL"], nil, true)
-						GameCooltip:AddIcon ([[Interface\Buttons\UI-MicroStream-Red]], 1, 1, 14, 14, 0.1875, 0.8125, 0.15625, 0.84375)
+						DetailsOctoCooltip:AddMenu (1, _detalhes.ShutDownAllInstances, true, nil, nil, Loc ["STRING_MINIMAPMENU_CLOSEALL"], nil, true)
+						DetailsOctoCooltip:AddIcon ([[Interface\Buttons\UI-MicroStream-Red]], 1, 1, 14, 14, 0.1875, 0.8125, 0.15625, 0.84375)
 
-						GameCooltip:AddLine ("$div")
+						DetailsOctoCooltip:AddLine ("$div")
 						
 						--> lock
-						GameCooltip:AddMenu (1, _detalhes.TravasInstancias, true, nil, nil, Loc ["STRING_MINIMAPMENU_LOCK"], nil, true)
-						GameCooltip:AddIcon ([[Interface\PetBattles\PetBattle-LockIcon]], 1, 1, 14, 14, 0.0703125, 0.9453125, 0.0546875, 0.9453125)
+						DetailsOctoCooltip:AddMenu (1, _detalhes.TravasInstancias, true, nil, nil, Loc ["STRING_MINIMAPMENU_LOCK"], nil, true)
+						DetailsOctoCooltip:AddIcon ([[Interface\PetBattles\PetBattle-LockIcon]], 1, 1, 14, 14, 0.0703125, 0.9453125, 0.0546875, 0.9453125)
 						
-						GameCooltip:AddMenu (1, _detalhes.DestravarInstancias, true, nil, nil, Loc ["STRING_MINIMAPMENU_UNLOCK"], nil, true)
-						GameCooltip:AddIcon ([[Interface\PetBattles\PetBattle-LockIcon]], 1, 1, 14, 14, 0.0703125, 0.9453125, 0.0546875, 0.9453125, "gray")
+						DetailsOctoCooltip:AddMenu (1, _detalhes.DestravarInstancias, true, nil, nil, Loc ["STRING_MINIMAPMENU_UNLOCK"], nil, true)
+						DetailsOctoCooltip:AddIcon ([[Interface\PetBattles\PetBattle-LockIcon]], 1, 1, 14, 14, 0.0703125, 0.9453125, 0.0546875, 0.9453125, "gray")
 						
-						GameCooltip:AddLine ("$div")
+						DetailsOctoCooltip:AddLine ("$div")
 						
 						--> disable minimap icon
 						local disable_minimap = function()
@@ -1012,16 +1012,16 @@
 								LDBIcon:Show ("Details")
 							end
 						end
-						GameCooltip:AddMenu (1, disable_minimap, true, nil, nil, Loc ["STRING_MINIMAPMENU_HIDEICON"], nil, true)
-						GameCooltip:AddIcon ([[Interface\Buttons\UI-Panel-HideButton-Disabled]], 1, 1, 14, 14, 7/32, 24/32, 8/32, 24/32, "gray")
+						DetailsOctoCooltip:AddMenu (1, disable_minimap, true, nil, nil, Loc ["STRING_MINIMAPMENU_HIDEICON"], nil, true)
+						DetailsOctoCooltip:AddIcon ([[Interface\Buttons\UI-Panel-HideButton-Disabled]], 1, 1, 14, 14, 7/32, 24/32, 8/32, 24/32, "gray")
 						
 						--
 						
-						GameCooltip:SetBackdrop (1, _detalhes.tooltip_backdrop, nil, _detalhes.tooltip_border_color)
-						GameCooltip:SetWallpaper (1, [[Interface\SPELLBOOK\Spellbook-Page-1]], {.6, 0.1, 0.64453125, 0}, {.8, .8, .8, 0.2}, true)
+						DetailsOctoCooltip:SetBackdrop (1, _detalhes.tooltip_backdrop, nil, _detalhes.tooltip_border_color)
+						DetailsOctoCooltip:SetWallpaper (1, [[Interface\SPELLBOOK\Spellbook-Page-1]], {.6, 0.1, 0.64453125, 0}, {.8, .8, .8, 0.2}, true)
 						
-						GameCooltip:SetOwner (self, "topright", "bottomleft")
-						GameCooltip:ShowCooltip()
+						DetailsOctoCooltip:SetOwner (self, "topright", "bottomleft")
+						DetailsOctoCooltip:ShowCooltip()
 						
 
 					end
@@ -1354,11 +1354,11 @@
 			end
 			local on_enter = function (self, capsule)
 				--_detalhes:CooltipPreset (1)
-				--GameCooltip:AddLine ("right click to reset")
-				--GameCooltip:Show (self)
+				--DetailsOctoCooltip:AddLine ("right click to reset")
+				--DetailsOctoCooltip:Show (self)
 			end
 			local on_leave = function (self, capsule)
-			--GameCooltip:Hide()
+			--DetailsOctoCooltip:Hide()
 			end
 			
 			local reset = gump:NewLabel (panel, panel, nil, nil, "|TInterface\\TUTORIALFRAME\\UI-TUTORIAL-FRAME:" .. 20 .. ":" .. 20 .. ":0:1:512:512:8:70:328:409|t " .. Loc ["STRING_OPTIONS_CLASSCOLOR_RESET"])
@@ -1437,18 +1437,18 @@
 			local cooltip_color = {.1, .1, .1, .3}
 			local set_att = function (self, button, id)
 				panel.selecting_slot = id
-				GameCooltip:Reset()
-				GameCooltip:SetType (3)
-				GameCooltip:SetOwner (self)
+				DetailsOctoCooltip:Reset()
+				DetailsOctoCooltip:SetType (3)
+				DetailsOctoCooltip:SetOwner (self)
 				_detalhes:MontaAtributosOption (_detalhes:GetInstance(1), select_attribute)
-				GameCooltip:SetColor (1, cooltip_color)
-				GameCooltip:SetColor (2, cooltip_color)
-				GameCooltip:SetOption ("HeightAnchorMod", -7)
-				GameCooltip:SetOption ("TextSize", _detalhes.font_sizes.menus)
-				GameCooltip:SetBackdrop (1, _detalhes.tooltip_backdrop, nil, _detalhes.tooltip_border_color)
-				GameCooltip:SetBackdrop (2, _detalhes.tooltip_backdrop, nil, _detalhes.tooltip_border_color)
+				DetailsOctoCooltip:SetColor (1, cooltip_color)
+				DetailsOctoCooltip:SetColor (2, cooltip_color)
+				DetailsOctoCooltip:SetOption ("HeightAnchorMod", -7)
+				DetailsOctoCooltip:SetOption ("TextSize", _detalhes.font_sizes.menus)
+				DetailsOctoCooltip:SetBackdrop (1, _detalhes.tooltip_backdrop, nil, _detalhes.tooltip_border_color)
+				DetailsOctoCooltip:SetBackdrop (2, _detalhes.tooltip_backdrop, nil, _detalhes.tooltip_border_color)
 				
-				GameCooltip:ShowCooltip()
+				DetailsOctoCooltip:ShowCooltip()
 			end
 			
 			local button_backdrop = {bgFile = [[Interface\AddOns\Details\images\background]], tile = true, tileSize = 64, insets = {left=0, right=0, top=0, bottom=0}}

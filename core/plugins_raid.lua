@@ -3,7 +3,7 @@ local GetNumGroupMembers = DetailsOctoCompat.GetNumGroupMembers
 -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 	local _detalhes = _G._detalhes
-	local Loc = LibStub ("AceLocale-3.0"):GetLocale ( "Details" )
+	local Loc = DetailsOctoLibStub ("AceLocale-3.0"):GetLocale ( "Details" )
 	local _
 	
 -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -213,7 +213,7 @@ local GetNumGroupMembers = DetailsOctoCompat.GetNumGroupMembers
 			_detalhes:SendEvent ("DETAILS_INSTANCE_CHANGEATTRIBUTE", nil, instance, instance.atributo, instance.sub_atributo)
 			
 			if (update_menu) then
-				GameCooltip:ExecFunc (instance.baseframe.cabecalho.atributo)
+				DetailsOctoCooltip:ExecFunc (instance.baseframe.cabecalho.atributo)
 				--instance _detalhes.popup:ExecFunc (DeleteButton)
 			end
 		else

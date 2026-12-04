@@ -1,4 +1,4 @@
-local L = LibStub("AceLocale-3.0"):NewLocale("Details", "esES") 
+local L = DetailsOctoLibStub("AceLocale-3.0"):NewLocale("Details", "esES") 
 if not L then return end 
 
 L["ABILITY_ID"] = "ID de habilidad"

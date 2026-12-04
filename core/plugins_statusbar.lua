@@ -3,8 +3,8 @@ local UnitGroupRolesAssigned = DetailsOctoCompat.UnitGroupRolesAssigned
 -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 	local _detalhes = _G._detalhes
-	local Loc = LibStub ("AceLocale-3.0"):GetLocale ( "Details" )
-	local SharedMedia = LibStub:GetLibrary ("LibSharedMedia-3.0")
+	local Loc = DetailsOctoLibStub ("AceLocale-3.0"):GetLocale ( "Details" )
+	local SharedMedia = DetailsOctoLibStub:GetLibrary ("LibSharedMedia-3.0")
 	
 	local DEFAULT_CHILD_WIDTH = 60
 	local DEFAULT_CHILD_HEIGHT = 16
@@ -214,7 +214,7 @@ local UnitGroupRolesAssigned = DetailsOctoCompat.UnitGroupRolesAssigned
 	--> select a new plugin in for an instance anchor
 	local ChoosePlugin = function (_, _, index, current_child, anchor)
 	
-		GameCooltip:Close()
+		DetailsOctoCooltip:Close()
 		
 		local byuser = false
 		
@@ -314,17 +314,17 @@ local UnitGroupRolesAssigned = DetailsOctoCompat.UnitGroupRolesAssigned
 		frame:SetBackdrop (on_enter_backdrop)
 		frame:SetBackdropColor (0.7, 0.7, 0.7, 0.6)
 
-		GameCooltip:Reset()
-		GameCooltip:AddFromTable (onEnterCooltipTexts)
-		GameCooltip:SetOption ("TextSize", 9)
-		GameCooltip:SetWallpaper (1, [[Interface\SPELLBOOK\Spellbook-Page-1]], {.6, 0.1, 0, 0.64453125}, {1, 1, 1, 0.1}, true)
+		DetailsOctoCooltip:Reset()
+		DetailsOctoCooltip:AddFromTable (onEnterCooltipTexts)
+		DetailsOctoCooltip:SetOption ("TextSize", 9)
+		DetailsOctoCooltip:SetWallpaper (1, [[Interface\SPELLBOOK\Spellbook-Page-1]], {.6, 0.1, 0, 0.64453125}, {1, 1, 1, 0.1}, true)
 		
-		GameCooltip:SetOption ("ButtonHeightMod", -4)
-		GameCooltip:SetOption ("ButtonsYMod", -4)
-		GameCooltip:SetOption ("YSpacingMod", -4)
-		GameCooltip:SetOption ("FixedHeight", 46)
+		DetailsOctoCooltip:SetOption ("ButtonHeightMod", -4)
+		DetailsOctoCooltip:SetOption ("ButtonsYMod", -4)
+		DetailsOctoCooltip:SetOption ("YSpacingMod", -4)
+		DetailsOctoCooltip:SetOption ("FixedHeight", 46)
 		
-		GameCooltip:ShowCooltip (frame, "tooltip")
+		DetailsOctoCooltip:ShowCooltip (frame, "tooltip")
 
 		return true
 	end
@@ -350,15 +350,15 @@ local UnitGroupRolesAssigned = DetailsOctoCompat.UnitGroupRolesAssigned
 			end
 			frame.child:Setup()
 		else
-			GameCooltip:Reset()
-			GameCooltip:SetType ("menu")
+			DetailsOctoCooltip:Reset()
+			DetailsOctoCooltip:SetType ("menu")
 			
-			GameCooltip:AddMenu (1, ChoosePlugin, -1, frame.child, frame.child.anchor, Loc ["STRING_PLUGIN_CLEAN"], [[Interface\Buttons\UI-GroupLoot-Pass-Down]], true)
+			DetailsOctoCooltip:AddMenu (1, ChoosePlugin, -1, frame.child, frame.child.anchor, Loc ["STRING_PLUGIN_CLEAN"], [[Interface\Buttons\UI-GroupLoot-Pass-Down]], true)
 			
 			local current
 			
 			for index, _name_and_icon in _ipairs (_detalhes.StatusBar.Menu) do 
-				GameCooltip:AddMenu (1, ChoosePlugin, {index, frame.child, frame.child.anchor}, nil, nil, _name_and_icon [1], _name_and_icon [2], true)
+				DetailsOctoCooltip:AddMenu (1, ChoosePlugin, {index, frame.child, frame.child.anchor}, nil, nil, _name_and_icon [1], _name_and_icon [2], true)
 				
 				local pluginMestre = _detalhes.StatusBar.Plugins [index]
 				
@@ -368,15 +368,15 @@ local UnitGroupRolesAssigned = DetailsOctoCompat.UnitGroupRolesAssigned
 			end
 			
 			if (current) then
-				GameCooltip:SetLastSelected (1, current)
+				DetailsOctoCooltip:SetLastSelected (1, current)
 			else
-				GameCooltip:SetOption ("NoLastSelectedBar", true)
+				DetailsOctoCooltip:SetOption ("NoLastSelectedBar", true)
 			end
 
 			
-			GameCooltip:SetOption ("HeightAnchorMod", -12)
-			GameCooltip:SetWallpaper (1, [[Interface\SPELLBOOK\Spellbook-Page-1]], {.6, 0.1, 0, 0.64453125}, {1, 1, 1, 0.1}, true)
-			GameCooltip:ShowCooltip (frame, "menu")
+			DetailsOctoCooltip:SetOption ("HeightAnchorMod", -12)
+			DetailsOctoCooltip:SetWallpaper (1, [[Interface\SPELLBOOK\Spellbook-Page-1]], {.6, 0.1, 0, 0.64453125}, {1, 1, 1, 0.1}, true)
+			DetailsOctoCooltip:ShowCooltip (frame, "menu")
 		end
 		return true
 	end

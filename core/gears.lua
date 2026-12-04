@@ -4,7 +4,7 @@ local Ambiguate = DetailsOctoCompat.Ambiguate
 local UnitGroupRolesAssigned = DetailsOctoCompat.UnitGroupRolesAssigned
 local _detalhes = 		_G._detalhes
 local Details = _detalhes
-local Loc = LibStub ("AceLocale-3.0"):GetLocale ( "Details" )
+local Loc = DetailsOctoLibStub ("AceLocale-3.0"):GetLocale ( "Details" )
 
 local UnitName = UnitName
 local UnitGUID = UnitGUID
@@ -14,8 +14,8 @@ local floor = floor
 
 local GetNumGroupMembers = GetNumGroupMembers
 
-local ItemUpgradeInfo = LibStub ("LibItemUpgradeInfo-1.0")
---local LibGroupInSpecT = LibStub ("LibGroupInSpecT-1.1") --disabled due to classic wow
+local ItemUpgradeInfo = DetailsOctoLibStub ("LibItemUpgradeInfo-1.0")
+--local LibGroupInSpecT = DetailsOctoLibStub ("LibGroupInSpecT-1.1") --disabled due to classic wow
 local ItemUpgradeInfo
 local LibGroupInSpecT
 
@@ -2902,8 +2902,8 @@ end)
 local printableCommPrefix = "~DTL1:"
 
 function Details:CompressData (data, dataType)
-	local LibDeflate = LibStub:GetLibrary ("LibDeflate", true)
-	local LibAceSerializer = LibStub:GetLibrary ("AceSerializer-3.0")
+	local LibDeflate = DetailsOctoLibStub:GetLibrary ("LibDeflate", true)
+	local LibAceSerializer = DetailsOctoLibStub:GetLibrary ("AceSerializer-3.0")
 	
 	if (LibDeflate and LibAceSerializer) then
 		local dataSerialized = LibAceSerializer:Serialize (data)
@@ -2927,8 +2927,8 @@ function Details:CompressData (data, dataType)
 end
 
 function Details:DecompressData (data, dataType)
-	local LibDeflate = LibStub:GetLibrary ("LibDeflate", true)
-	local LibAceSerializer = LibStub:GetLibrary ("AceSerializer-3.0")
+	local LibDeflate = DetailsOctoLibStub:GetLibrary ("LibDeflate", true)
+	local LibAceSerializer = DetailsOctoLibStub:GetLibrary ("AceSerializer-3.0")
 	
 	if (LibDeflate and LibAceSerializer) then
 		

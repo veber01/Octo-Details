@@ -1,6 +1,6 @@
 
 local _detalhes = 		_G._detalhes
-local SharedMedia = LibStub:GetLibrary("LibSharedMedia-3.0")
+local SharedMedia = DetailsOctoLibStub:GetLibrary("LibSharedMedia-3.0")
 
 function _detalhes:ResetInstanceConfig (maintainsnap)
 	for key, value in pairs (_detalhes.instance_defaults) do 

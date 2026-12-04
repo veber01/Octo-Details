@@ -649,13 +649,13 @@ local ButtonMetaFunctions = _G [DF.GlobalWidgetControlNames ["button"]]
 		end
 		
 		if (button.MyObject.have_tooltip) then 
-			GameCooltip2:Preset (2)
+			DetailsOctoCooltip2:Preset (2)
 			if (type (button.MyObject.have_tooltip) == "function") then
-				GameCooltip2:AddLine (button.MyObject.have_tooltip() or "")
+				DetailsOctoCooltip2:AddLine (button.MyObject.have_tooltip() or "")
 			else
-				GameCooltip2:AddLine (button.MyObject.have_tooltip)
+				DetailsOctoCooltip2:AddLine (button.MyObject.have_tooltip)
 			end
-			GameCooltip2:ShowCooltip (button, "tooltip")
+			DetailsOctoCooltip2:ShowCooltip (button, "tooltip")
 		end
 	end
 	
@@ -699,8 +699,8 @@ local ButtonMetaFunctions = _G [DF.GlobalWidgetControlNames ["button"]]
 		end
 		
 		if (button.MyObject.have_tooltip) then
-			if (GameCooltip2:GetText (1) == button.MyObject.have_tooltip or type (button.MyObject.have_tooltip) == "function") then
-				GameCooltip2:Hide()
+			if (DetailsOctoCooltip2:GetText (1) == button.MyObject.have_tooltip or type (button.MyObject.have_tooltip) == "function") then
+				DetailsOctoCooltip2:Hide()
 			end
 		end
 	end
@@ -1105,7 +1105,7 @@ function DF:NewButton (parent, container, name, member, w, h, func, param1, para
 			ButtonObject.button.text:SetTextColor (r, g, b, a)
 		end
 		if (text_template.font) then
-			local SharedMedia = LibStub:GetLibrary ("LibSharedMedia-3.0")
+			local SharedMedia = DetailsOctoLibStub:GetLibrary ("LibSharedMedia-3.0")
 			local font = SharedMedia:Fetch ("font", text_template.font)
 			DF:SetFontFace (ButtonObject.button.text, font)
 		end

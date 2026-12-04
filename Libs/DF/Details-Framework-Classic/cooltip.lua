@@ -4,7 +4,7 @@ if not DF then
 	return 
 end
 
-local SharedMedia = LibStub:GetLibrary("LibSharedMedia-3.0")
+local SharedMedia = DetailsOctoLibStub:GetLibrary("LibSharedMedia-3.0")
 local _
 --lua locals
 local _math_floor= math.floor
@@ -31,7 +31,7 @@ function DF:CreateCoolTip()
 ----------------------------------------------------------------------
 
 	--> if a cooltip is already created with a higher version
-	if (_G.GameCooltip2 and _G.GameCooltip2.version >= version) then
+	if (_G.DetailsOctoCooltip2 and _G.DetailsOctoCooltip2.version >= version) then
 		return
 	end
 
@@ -39,7 +39,7 @@ function DF:CreateCoolTip()
 		local CoolTip = {
 			version = version
 		}
-		_G.GameCooltip2 = CoolTip
+		_G.DetailsOctoCooltip2 = CoolTip
 	
 	--> containers
 		CoolTip.LeftTextTable = {}
@@ -271,10 +271,10 @@ function DF:CreateCoolTip()
 	
 		--> main frame
 		local frame1
-		if (not GameCooltipFrame1) then
-			frame1 = CreateFrame ("Frame", "GameCooltipFrame1", UIParent)
+		if (not DetailsOctoCooltipFrame1) then
+			frame1 = CreateFrame ("Frame", "DetailsOctoCooltipFrame1", UIParent)
 			
-			tinsert (UISpecialFrames, "GameCooltipFrame1")
+			tinsert (UISpecialFrames, "DetailsOctoCooltipFrame1")
 			
 			--removing the border makes the cooltip much more clear
 			if (DF.CreateBorder) then
@@ -282,25 +282,25 @@ function DF:CreateCoolTip()
 				frame1:SetBorderAlpha (0, 0, 0)
 			end
 		else
-			frame1 = GameCooltipFrame1
+			frame1 = DetailsOctoCooltipFrame1
 		end
 		
 		--> build widgets for frame
 		build_main_frame (frame1)
 		
-		GameCooltipFrame1_FrameBackgroundCenter:SetTexture (DF.folder .. "cooltip_background")
-		GameCooltipFrame1_FrameBackgroundCenter:SetTexCoord (0.10546875, 0.89453125, 0, 1)
-		GameCooltipFrame1_FrameBackgroundLeft:SetTexture (DF.folder .. "cooltip_background")
-		GameCooltipFrame1_FrameBackgroundLeft:SetTexCoord (0, 0.103515625, 0, 1)
-		GameCooltipFrame1_FrameBackgroundRight:SetTexture (DF.folder .. "cooltip_background")
-		GameCooltipFrame1_FrameBackgroundRight:SetTexCoord (0.896484375, 1, 0, 1)
+		DetailsOctoCooltipFrame1_FrameBackgroundCenter:SetTexture (DF.folder .. "cooltip_background")
+		DetailsOctoCooltipFrame1_FrameBackgroundCenter:SetTexCoord (0.10546875, 0.89453125, 0, 1)
+		DetailsOctoCooltipFrame1_FrameBackgroundLeft:SetTexture (DF.folder .. "cooltip_background")
+		DetailsOctoCooltipFrame1_FrameBackgroundLeft:SetTexCoord (0, 0.103515625, 0, 1)
+		DetailsOctoCooltipFrame1_FrameBackgroundRight:SetTexture (DF.folder .. "cooltip_background")
+		DetailsOctoCooltipFrame1_FrameBackgroundRight:SetTexCoord (0.896484375, 1, 0, 1)
 		
 		--> secondary frame
 		local frame2
-		if (not GameCooltipFrame2) then
-			frame2 = CreateFrame ("Frame", "GameCooltipFrame2", UIParent)
+		if (not DetailsOctoCooltipFrame2) then
+			frame2 = CreateFrame ("Frame", "DetailsOctoCooltipFrame2", UIParent)
 			
-			tinsert (UISpecialFrames, "GameCooltipFrame2")
+			tinsert (UISpecialFrames, "DetailsOctoCooltipFrame2")
 			frame2:SetClampedToScreen (true)
 			
 			--removing the border makes the cooltip much more clear
@@ -309,7 +309,7 @@ function DF:CreateCoolTip()
 				frame2:SetBorderAlpha (0, 0, 0)
 			end
 		else
-			frame2 = GameCooltipFrame2
+			frame2 = DetailsOctoCooltipFrame2
 		end
 		
 		--> build widgets for frame
@@ -317,12 +317,12 @@ function DF:CreateCoolTip()
 
 		frame2:SetPoint ("bottomleft", frame1, "bottomright", 4, 0)
 		
-		GameCooltipFrame2_FrameBackgroundCenter:SetTexture (DF.folder .. "cooltip_background")
-		GameCooltipFrame2_FrameBackgroundCenter:SetTexCoord (0.10546875, 0.89453125, 0, 1)
-		GameCooltipFrame2_FrameBackgroundLeft:SetTexture (DF.folder .. "cooltip_background")
-		GameCooltipFrame2_FrameBackgroundLeft:SetTexCoord (0, 0.103515625, 0, 1)
-		GameCooltipFrame2_FrameBackgroundRight:SetTexture (DF.folder .. "cooltip_background")
-		GameCooltipFrame2_FrameBackgroundRight:SetTexCoord (0.896484375, 1, 0, 1)
+		DetailsOctoCooltipFrame2_FrameBackgroundCenter:SetTexture (DF.folder .. "cooltip_background")
+		DetailsOctoCooltipFrame2_FrameBackgroundCenter:SetTexCoord (0.10546875, 0.89453125, 0, 1)
+		DetailsOctoCooltipFrame2_FrameBackgroundLeft:SetTexture (DF.folder .. "cooltip_background")
+		DetailsOctoCooltipFrame2_FrameBackgroundLeft:SetTexCoord (0, 0.103515625, 0, 1)
+		DetailsOctoCooltipFrame2_FrameBackgroundRight:SetTexture (DF.folder .. "cooltip_background")
+		DetailsOctoCooltipFrame2_FrameBackgroundRight:SetTexCoord (0.896484375, 1, 0, 1)
 	
 		CoolTip.frame1 = frame1
 		CoolTip.frame2 = frame2
@@ -639,18 +639,18 @@ function DF:CreateCoolTip()
 			self.statusbar2:SetValue (0)
 			
 			--> scripts
-			self:SetScript ("OnMouseDown", GameCooltipButtonMouseDown)
-			self:SetScript ("OnMouseUp", GameCooltipButtonMouseUp)
+			self:SetScript ("OnMouseDown", DetailsOctoCooltipButtonMouseDown)
+			self:SetScript ("OnMouseUp", DetailsOctoCooltipButtonMouseUp)
 			
 		end
 	
-		function GameCooltipButtonMouseDown (button)
+		function DetailsOctoCooltipButtonMouseDown (button)
 			local mod = CoolTip.OptionsTable.TextHeightMod or 0
 			button.leftText:SetPoint ("center", button.leftIcon, "center", 0, 0+mod)
 			button.leftText:SetPoint ("left", button.leftIcon, "right", 4, -1+mod)
 		end
 		
-		function GameCooltipButtonMouseUp (button)
+		function DetailsOctoCooltipButtonMouseUp (button)
 			local mod = CoolTip.OptionsTable.TextHeightMod or 0
 			button.leftText:SetPoint ("center", button.leftIcon, "center", 0, 0+mod)
 			button.leftText:SetPoint ("left", button.leftIcon, "right", 3, 0+mod)
@@ -772,7 +772,7 @@ function DF:CreateCoolTip()
 		end
 		
 		function CoolTip:NewMainButton (i)
-			local newButton = CoolTip:CreateButton (i, frame1, "GameCooltipMainButton"..i)
+			local newButton = CoolTip:CreateButton (i, frame1, "DetailsOctoCooltipMainButton"..i)
 			
 			--> serach key: ~onenter
 			newButton.ID = i
@@ -852,7 +852,7 @@ function DF:CreateCoolTip()
 		end
 		
 		function CoolTip:NewSecondaryButton (i)
-			local newButton = CoolTip:CreateButton (i, frame2, "GameCooltipSecButton"..i)
+			local newButton = CoolTip:CreateButton (i, frame2, "DetailsOctoCooltipSecButton"..i)
 			
 			newButton.ID = i
 			newButton:SetScript ("OnEnter", OnEnterSecondaryButton)
@@ -2473,7 +2473,7 @@ function DF:CreateCoolTip()
 					
 					if (CoolTip.SubIndexes == 0) then
 						if (not indexUp or not leftText) then
-							print ("GameCooltip Error: Attempt to add a submenu with a parent")
+							print ("DetailsOctoCooltip Error: Attempt to add a submenu with a parent")
 							return --> error
 						end
 					end
@@ -2483,7 +2483,7 @@ function DF:CreateCoolTip()
 						CoolTip.IndexesSub [CoolTip.Indexes] = CoolTip.IndexesSub [CoolTip.Indexes] + 1
 						
 					elseif (indexUp and not leftText) then
-						print ("GameCooltip Error: Attempt to add a submenu with a parent")
+						print ("DetailsOctoCooltip Error: Attempt to add a submenu with a parent")
 						return --> error [leftText can't be nil if indexUp are true]
 					end
 					
