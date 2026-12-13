@@ -118,42 +118,48 @@ function atributo_heal:NovaTabela (serial, nome, link)
 end
 
 
+local function SortDesc (t, key, groupFirst)
+    for i = 2, #t do
+        local item = t[i]
+        local v = tonumber(item[key]) or 0
+        local g = item.grupo and true or false
+        local j = i - 1
+        while j >= 1 do
+            local other = t[j]
+            local ov = tonumber(other[key]) or 0
+            local og = other.grupo and true or false
+            local otherIsBefore
+            if groupFirst and og ~= g then
+                otherIsBefore = og          -- group members come first
+            else
+                otherIsBefore = ov >= v
+            end
+            if otherIsBefore then break end
+            t[j + 1] = other
+            j = j - 1
+        end
+        t[j + 1] = item
+    end
+end
+
 function _detalhes.SortGroupHeal (container, keyName2)
-	keyName = keyName2
-	return _table_sort (container, _detalhes.SortKeyGroupHeal)
-end
-
-function _detalhes.SortKeyGroupHeal (table1, table2)
-	if (table1.grupo and table2.grupo) then
-		return table1 [keyName] > table2 [keyName]
-	elseif (table1.grupo and not table2.grupo) then
-		return true
-	elseif (not table1.grupo and table2.grupo) then
-		return false
-	else
-		return table1 [keyName] > table2 [keyName]
-	end
-end
-
-function _detalhes.SortKeySimpleHeal (table1, table2)
-	return table1 [keyName] > table2 [keyName]
+    SortDesc (container, keyName2, true)
 end
 
 function _detalhes:ContainerSortHeal (container, amount, keyName2)
-	keyName = keyName2
-	_table_sort (container, _detalhes.SortKeySimpleHeal)
+    SortDesc (container, keyName2, false)
 
-	if (amount) then 
-		for i = amount, 1, -1 do --> de tr�s pra frente
-			if (container[i][keyName] < 1) then
-				amount = amount-1
-			else
-				break
-			end
-		end
-		
-		return amount
-	end
+    if (amount) then
+        for i = amount, 1, -1 do
+            local actor = container[i]
+            if (not actor or (tonumber(actor[keyName2]) or 0) < 1) then
+                amount = amount - 1
+            else
+                break
+            end
+        end
+        return amount
+    end
 end
 
 function atributo_heal:ContainerRefreshHps (container, combat_time)
@@ -265,7 +271,7 @@ function atributo_heal:RefreshWindow (instancia, tabela_do_combate, forcar, expo
 		amount = _detalhes:ContainerSortHeal (conteudo, amount, keyName)
 		
 		--> grava o total
-		instancia.top = conteudo[1][keyName]
+		--instancia.top = conteudo[1][keyName]
 	
 	elseif (instancia.modo == modo_ALL or sub_atributo == 5 or sub_atributo == 7) then --> mostrando ALL
 
@@ -280,7 +286,7 @@ function atributo_heal:RefreshWindow (instancia, tabela_do_combate, forcar, expo
 		end
 
 		--> grava o total
-		instancia.top = conteudo[1][keyName]
+		--instancia.top = conteudo[1][keyName]
 		
 	elseif (instancia.modo == modo_GROUP) then --> mostrando GROUP
 	
@@ -302,9 +308,9 @@ function atributo_heal:RefreshWindow (instancia, tabela_do_combate, forcar, expo
 			end
 		
 			amount = _detalhes:ContainerSortHeal (conteudo, #conteudo, keyName)
-			if amount > 0 then
-				instancia.top = conteudo[1][keyName]
-			end
+			--if amount > 0 then
+			--	instancia.top = conteudo[1][keyName]
+			--end
 			
 			for i = 1, amount do 
 				total = total + conteudo[i][keyName]
@@ -321,27 +327,37 @@ function atributo_heal:RefreshWindow (instancia, tabela_do_combate, forcar, expo
 		--
 		if (not using_cache) then
 			for index, player in _ipairs (conteudo) do
-				if (player.grupo) then --> � um player e esta em grupo
-					if (player[keyName] < 1) then --> dano menor que 1, interromper o loop
-						amount = index - 1
-						break
-					elseif (index == 1) then --> esse IF aqui, precisa mesmo ser aqui? n�o daria pra pega-lo com uma chave [1] nad grupo == true?
-						instancia.top = conteudo[1][keyName]
-					end
-					
-					total = total + player[keyName]
+				if (player.grupo) then
+    			if ((player[keyName] or 0) < 1) then
+			        amount = index - 1
+			        break
+ 			   end
+
+ 			   total = total + player[keyName]
 				else
-					amount = index-1
-					break
+ 				   amount = index - 1
+				    break
 				end
 			end
 		end
 		
 	end
 	
-	--> refaz o mapa do container
-	--> se for cache n�o precisa remapear
-	showing:remapear()
+	local top = 0
+for i = 1, amount do
+    local actor = conteudo[i]
+    local v = actor and tonumber(actor[keyName]) or 0
+    if v ~= v then v = 0 end   -- NaN guard
+    if v > top then top = v end
+end
+instancia.top = top
+
+
+
+--> refaz o mapa do container
+if (not using_cache) then
+    showing:remapear()
+end
 	
 	if (exportar) then 
 		return total, keyName, instancia.top, amount
@@ -588,11 +604,13 @@ function atributo_heal:AtualizaBarra (instancia, barras_container, qual_barra, l
 	--local porcentagem = self [keyName] / total * 100
 	local porcentagem
 	local esta_porcentagem
+	local top = instancia.top
+	if not top or top < 1 then top = 1 end
 	
 	if (percentage_type == 1) then
 		porcentagem = _cstr ("%.1f", self [keyName] / total * 100)
 	elseif (percentage_type == 2) then
-		porcentagem = _cstr ("%.1f", self [keyName] / instancia.top * 100)
+		porcentagem = _cstr ("%.1f", self [keyName] / top * 100)
 	end
 
 	if ((_detalhes.time_type == 2 and self.grupo) or (not _detalhes:CaptureGet ("heal") and not _detalhes:CaptureGet ("aura")) or instancia.segmento == -1) then
@@ -627,7 +645,7 @@ function atributo_heal:AtualizaBarra (instancia, barras_container, qual_barra, l
 	-- >>>>>>>>>>>>>>> texto da direita
 	if (instancia.atributo == 5) then --> custom
 		esta_barra.texto_direita:SetText (_detalhes:ToK (self.custom) .. " (" .. porcentagem .. "%)")
-		esta_porcentagem = _math_floor ((self.custom/instancia.top) * 100)
+		esta_porcentagem = _math_min (100, _math_floor ((self.custom / top) * 100))
 		
 	else	
 		if (sub_atributo == 1) then --> mostrando healing done
@@ -655,7 +673,7 @@ function atributo_heal:AtualizaBarra (instancia, barras_container, qual_barra, l
 			else
 				esta_barra.texto_direita:SetText (rightText)
 			end
-			esta_porcentagem = _math_floor ((healing_total/instancia.top) * 100)
+			esta_porcentagem = _math_min (100, _math_floor ((healing_total / top) * 100))
 			
 		elseif (sub_atributo == 2) then --> mostrando hps
 		
@@ -683,7 +701,7 @@ function atributo_heal:AtualizaBarra (instancia, barras_container, qual_barra, l
 				esta_barra.texto_direita:SetText (rightText)
 			end
 			
-			esta_porcentagem = _math_floor ((hps/instancia.top) * 100)
+			esta_porcentagem = _math_min (100, _math_floor ((hps / top) * 100))
 			
 		elseif (sub_atributo == 3) then --> mostrando overall
 		
@@ -712,7 +730,7 @@ function atributo_heal:AtualizaBarra (instancia, barras_container, qual_barra, l
 				esta_barra.texto_direita:SetText (rightText)
 			end
 			
-			esta_porcentagem = _math_floor ((self.totalover/instancia.top) * 100)
+			esta_porcentagem = _math_min (100, _math_floor ((self.totalover / top) * 100))
 			
 		elseif (sub_atributo == 4) then --> mostrando healing taken
 		
@@ -734,7 +752,7 @@ function atributo_heal:AtualizaBarra (instancia, barras_container, qual_barra, l
 				esta_barra.texto_direita:SetText (rightText)
 			end
 			
-			esta_porcentagem = _math_floor ((self.healing_taken/instancia.top) * 100)
+			esta_porcentagem = _math_min (100, _math_floor ((self.healing_taken / top) * 100))
 		
 		elseif (sub_atributo == 5) then --> mostrando enemy heal
 		
@@ -755,7 +773,7 @@ function atributo_heal:AtualizaBarra (instancia, barras_container, qual_barra, l
 			else
 				esta_barra.texto_direita:SetText (rightText)
 			end
-			esta_porcentagem = _math_floor ((self.heal_enemy_amt/instancia.top) * 100)
+			esta_porcentagem = _math_min (100, _math_floor ((self.heal_enemy_amt / top) * 100))
 			
 		elseif (sub_atributo == 6) then --> mostrando damage prevented
 		
@@ -776,7 +794,7 @@ function atributo_heal:AtualizaBarra (instancia, barras_container, qual_barra, l
 			else
 				esta_barra.texto_direita:SetText (rightText)
 			end
-			esta_porcentagem = _math_floor ((self.totalabsorb/instancia.top) * 100)
+			esta_porcentagem = _math_min (100, _math_floor ((self.totalabsorb / top) * 100))
 			
 		elseif (sub_atributo == 7) then --> mostrando cura negada
 			
@@ -797,7 +815,7 @@ function atributo_heal:AtualizaBarra (instancia, barras_container, qual_barra, l
 			else
 				esta_barra.texto_direita:SetText (rightText)
 			end
-			esta_porcentagem = _math_floor ((self.totaldenied/instancia.top) * 100)
+			esta_porcentagem = _math_min (100, _math_floor ((self.totaldenied / top) * 100))
 			
 		end
 	end

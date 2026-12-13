@@ -1082,9 +1082,9 @@ end
 
 local BGFrame_scripts_onmousedown = function (self, button)
 	-- /run Details.disable_stretch_from_toolbar = true
-	if (self.is_toolbar and self._instance.baseframe.isLocked and button == "LeftButton" and not _detalhes.disable_stretch_from_toolbar) then
-		return self._instance.baseframe.button_stretch:GetScript ("OnMouseDown") (self._instance.baseframe.button_stretch, "LeftButton")
-	end
+	if (self.is_toolbar and self._instance.baseframe.isLocked and button == "LeftButton") then
+    return
+end
 
 	if (self._instance.baseframe.isMoving) then
 		move_janela (self._instance.baseframe, false, self._instance)
@@ -1115,11 +1115,11 @@ end
 local BGFrame_scripts_onmouseup = function (self, button)
 
 	if (self.is_toolbar and self._instance.baseframe.isLocked and button == "LeftButton") then
-		if (DetailsWindowLockPopUp1 and DetailsWindowLockPopUp1:IsShown()) then
-			_G ["DetailsWindowLockPopUp1"]:Hide()
-		end
-		return self._instance.baseframe.button_stretch:GetScript ("OnMouseUp") (self._instance.baseframe.button_stretch, "LeftButton")
-	end
+    if (DetailsWindowLockPopUp1 and DetailsWindowLockPopUp1:IsShown()) then
+        _G ["DetailsWindowLockPopUp1"]:Hide()
+    end
+    return
+end
 	
 	if (self._instance.baseframe.isMoving) then
 		move_janela (self._instance.baseframe, false, self._instance) --> novo movedor da janela
@@ -2590,13 +2590,17 @@ local function button_stretch_scripts (baseframe, backgrounddisplay, instancia)
 
 	button:SetScript ("OnMouseDown", function (self, button)
 
-		if (button ~= "LeftButton") then
-			return
-		end
-	
-		if (instancia:IsSoloMode()) then
-			return
-		end
+    if (button ~= "LeftButton") then
+        return
+    end
+
+    if (baseframe.isLocked or instancia.isLocked) then
+        return
+    end
+
+    if (instancia:IsSoloMode()) then
+        return
+    end
 	
 		instancia:EsconderScrollBar (true)
 		baseframe._place = instancia:SaveMainWindowPosition()
@@ -2690,11 +2694,11 @@ local function button_stretch_scripts (baseframe, backgrounddisplay, instancia)
 			return
 		end
 	
-		if (baseframe.isResizing) then 
-			baseframe:StopMovingOrSizing()
-			baseframe.isResizing = false
-			instancia:RestoreMainWindowPosition (baseframe._place)
-			instancia:ReajustaGump()
+if (baseframe.isResizing) then 
+    baseframe:StopMovingOrSizing()
+    baseframe.isResizing = false
+    instancia:RestoreMainWindowPosition (baseframe._place)
+    instancia:ReajustaGump()
 			baseframe.isStretching = false
 			if (instancia.need_rolagem) then
 				instancia:MostrarScrollBar (true)
