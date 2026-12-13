@@ -66,7 +66,7 @@ function AceComm:RegisterComm(prefix, method)
 	if #prefix > 16 then -- TODO: 15?
 		error("AceComm:RegisterComm(prefix,method): prefix length is limited to 16 characters")
 	end
-	if C_ChatInfo then
+	if C_ChatInfo and C_ChatInfo.RegisterAddonMessagePrefix then
 		C_ChatInfo.RegisterAddonMessagePrefix(prefix)
 	elseif RegisterAddonMessagePrefix then
 		RegisterAddonMessagePrefix(prefix)
@@ -97,7 +97,8 @@ function AceComm:SendCommMessage(prefix, text, distribution, target, prio, callb
 	end
 
 	local textlen = #text
-	local maxtextlen = (C_ChatInfo or RegisterAddonMessagePrefix) and 255 or (254 - #prefix)  -- Yes, the max is 255 even if the dev post said 256. I tested. Char 256+ get silently truncated. /Mikk, 20110327
+	local hasPrefixAPI = (C_ChatInfo and C_ChatInfo.RegisterAddonMessagePrefix) or RegisterAddonMessagePrefix
+	local maxtextlen = hasPrefixAPI and 255 or (254 - #prefix)  -- Yes, the max is 255 even if the dev post said 256. I tested. Char 256+ get silently truncated. /Mikk, 20110327
 	local queueName = prefix..distribution..(target or "")
 
 	local ctlCallback = nil
