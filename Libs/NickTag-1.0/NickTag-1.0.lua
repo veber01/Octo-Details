@@ -262,9 +262,8 @@ end
 --> basic functions
 
 	--> trim from from http://lua-users.org/wiki/StringTrim
-	function trim (s)
-		local from = s:match"^%s*()"
-		return from > #s and "" or s:match(".*%S", from)
+	local function trim (s)
+		return (string.gsub (s, "^%s*(.-)%s*$", "%1"))
 	end
 	--
 	local titlecase = function (first, rest)
@@ -294,7 +293,7 @@ end
 			return false, DetailsOctoLibStub ("AceLocale-3.0"):GetLocale ("NickTag-1.0")["STRING_ERROR_4"] --> error 4 = name isn't a valid string
 		end
 		
-		name = trim (name)
+		name = trim (name) or name
 		
 		--> limit nickname to 12 characters, same as wow.
 		local len = string.len (name)
